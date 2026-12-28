@@ -56,7 +56,7 @@
       '<h3>' + esc(title(src)) + '</h3>' + (desc ? '<p class="zd-lead">' + esc(desc) + '</p>' : '') +
       (win ? '<p class="zd-win"><span aria-hidden="true">&#9733;</span> ' + esc(win) + '</p>' : '') + more +
       (tags ? '<ul class="zd-tags">' + tags + '</ul>' : '') +
-      (link ? '<a class="zd-cta" href="' + esc(link.href) + '" target="_blank" rel="noopener">View repository <span aria-hidden="true">&#8599;</span></a>' : '') + '</div>';
+      (link ? '<a class="zd-cta" href="' + esc(link.href) + '" target="_blank" rel="noopener">' + esc(link.textContent.replace('\u2197', '').trim()) + ' <span aria-hidden="true">&#8599;</span></a>' : '') + '</div>';
     return card;
   }
 
