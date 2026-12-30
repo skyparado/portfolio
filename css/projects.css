@@ -53,3 +53,15 @@
 .project-workshop [hidden]{display:none!important}
 @media(max-width:850px){.project-grid-small{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.project-grid,.project-grid-small{grid-template-columns:1fr;gap:16px}.work-card{padding:20px}.work-card h3{font-size:22px}.project-browser{padding:16px}.project-filters button{padding:9px 12px}.project-browser-label{font-size:14px}.project-workshop .section-title{align-items:start}.project-workshop .section-title>span{max-width:110px}}
+
+/* networking events, after the projects */
+.networking{margin-top:44px}
+.quest-events{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.quest-events li{display:grid;grid-template-columns:72px minmax(0,1fr);gap:18px;align-items:start;padding:20px;background:var(--panel);border:2px solid var(--line-2)}
+.quest-events li>:is([data-item],img){display:block;box-sizing:border-box;width:72px;height:72px;padding:12px;background:var(--bg-2);border:1px solid var(--line-2)}
+.quest-events li>img{padding:0;object-fit:cover;cursor:zoom-in}
+.quest-date{font:500 14px/1.5 "IBM Plex Sans",sans-serif;color:var(--accent)}
+.quest-events h3{margin:2px 0 6px;font:600 18px/1.35 "IBM Plex Sans",sans-serif;color:var(--fg)}
+.quest-events p{margin:0;font:400 16px/1.6 "IBM Plex Sans",sans-serif;color:var(--fg-dim)}
+.quest-more{margin:16px 0 0;font:500 16px/1.6 "IBM Plex Sans",sans-serif}
+@media(max-width:850px){.quest-events{grid-template-columns:1fr}}

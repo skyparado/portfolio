@@ -69,16 +69,14 @@
 @media(prefers-reduced-motion:reduce){.experience-entry,.entry-heading :is([data-item],.org-logo),.honor-item,.chip-x{transition:none!important;transform:none!important}.experience-entry.is-now .entry-period::after{animation:none}}
 
 /* ---------- logo badges, filter and pictures ---------- */
-.org-logo{image-rendering:pixelated;object-fit:contain}
-.entry-heading .org-logo{height:56px;padding:3px}
+.org-logo{object-fit:contain}
+.entry-heading .org-logo{height:56px;padding:0}
 .experience-entry.is-next .entry-period::after{content:"\25B6  INCOMING";border-color:var(--amber);color:var(--amber)}
-.org-filter{--ring:var(--fg);display:flex;flex-wrap:wrap;align-items:center;gap:14px 18px}
-.org-filter button{position:relative;min-width:56px;min-height:56px;padding:4px;border:0;border-radius:0;background:none;color:var(--fg);font:500 18px/1.2 var(--pixel-font);cursor:pointer}
+.org-filter{--ring:var(--line-2);display:flex;flex-wrap:wrap;align-items:center;gap:14px}
+.org-filter button{position:relative;min-width:60px;min-height:60px;padding:0;border:0;border-radius:0;background:none;color:var(--fg);font:500 18px/1.2 var(--pixel-font);cursor:pointer}
 /* a pixel outline that follows the shape of the logo */
-.org-filter .org-logo[src*="cyberph"]{width:78px}
-.sum-tiles .org-logo[src*="cyberph"]{width:60px;max-width:none;margin-left:-8px}
-:where(.org-filter) :is(.org-logo,[data-item]){display:block;width:48px;height:48px;filter:drop-shadow(1px 0 var(--ring)) drop-shadow(-1px 0 var(--ring)) drop-shadow(0 1px var(--ring)) drop-shadow(0 -1px var(--ring))}
-.org-filter [data-item]{padding:4px}.org-filter svg{display:block;width:100%;height:100%}
+.org-filter :is(.org-logo,[data-item]){display:block;box-sizing:border-box;width:60px;height:60px;border:1px solid var(--ring);background:var(--panel)}
+.org-filter [data-item]{padding:10px}.org-filter svg{display:block;width:100%;height:100%}
 .org-filter button:first-child{padding:4px 8px}
 .org-filter button:hover,.org-filter button[aria-pressed="true"]{--ring:var(--amber);color:var(--amber)}
 .org-filter button[aria-pressed="true"]::before{content:"";position:absolute;left:8px;right:8px;bottom:-6px;height:4px;background:var(--amber)}
@@ -115,10 +113,10 @@
 /* ---------- summary page ---------- */
 .notebook-tabs a:nth-child(4){border-top:4px solid var(--amber)}
 .sum-tiles{list-style:none;margin:4px 0 26px;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 20px}
-.sum-tiles a{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:center;min-height:64px;padding:8px;color:var(--paper-ink);text-decoration:none}
+.sum-tiles a{display:grid;grid-template-columns:48px minmax(0,1fr);gap:14px;align-items:center;min-height:64px;padding:8px;color:var(--paper-ink);text-decoration:none}
 .sum-tiles a:hover{background:color-mix(in srgb,var(--accent) 16%,transparent)}
-.sum-tiles :is(.org-logo,[data-item]){display:block;width:44px;height:44px;filter:drop-shadow(1px 0 var(--fg)) drop-shadow(-1px 0 var(--fg)) drop-shadow(0 1px var(--fg)) drop-shadow(0 -1px var(--fg))}
-.sum-tiles [data-item]{padding:4px}.sum-tiles svg{display:block;width:100%;height:100%}
+.sum-tiles :is(.org-logo,[data-item]){display:block;box-sizing:border-box;width:48px;height:48px;border:1px solid var(--line-2);background:var(--panel)}
+.sum-tiles [data-item]{padding:8px}.sum-tiles svg{display:block;width:100%;height:100%}
 .sum-tiles b,.sum-tiles small{display:block;font-family:"IBM Plex Sans",sans-serif}
 .sum-tiles b{font-size:16px;line-height:1.35;font-weight:600}.sum-tiles small{margin-top:2px;font-size:14px;line-height:1.4;color:var(--paper-muted)}
 .sum-certs{columns:3;column-gap:32px}.sum-certs>div{break-inside:avoid;margin-bottom:22px}

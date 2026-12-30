@@ -296,6 +296,7 @@
     ['.cert', 'main', el => ({ src: el.dataset.full, alt: $('img', el).alt, title: el.dataset.cap, meta: el.dataset.cap.includes(words(el, '.yr')) ? '' : words(el, '.yr') })],
     ['.entry-photos a', '.entry-photos', el => { const card = el.closest('.experience-entry'); return { src: el.href, title: words(card, 'h4'), meta: words(card, '.entry-period'), text: $('img', el).alt }; }],
     ['.sum-certs a', '.sum-certs', el => ({ src: el.href, title: el.textContent, meta: words(el.closest('div'), 'h4') })],
+    ['.quest-events img', '.quest-events', el => { const li = el.closest('li'); return { src: el.src, title: words(li, 'h3'), meta: words(li, '.quest-date'), text: el.alt }; }],
     ['.zd-shot img', '.zd-shot', el => ({ src: el.src, alt: el.alt, title: words(el.closest('.zd'), 'h3'), text: words(el.closest('.zd'), '.zd-lead') })]
   ];
   let viewer, group, at, kind;
