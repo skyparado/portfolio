@@ -83,7 +83,7 @@
     { id: 'events', chip: 'Events',
       keywords: ['event', 'events', 'networking', 'hackforgov', 'hack4gov', 'camp', 'huawei', 'packet capture', 'meet the sector', 'conference', 'talk', 'talks', 'attended', 'hackfest', 'hackercup'],
       reply: "Recent ones: HackForGov 5 (December 14, 2026), where Sky's team placed 4th in the NCR Qualifiers, the Huawei Future Innovators Camp (November 4 to 5, 2026) and Packet Capture: Beneath the Network (October 4, 2026), where Sky represented the Information Security Organization. Next is Meet the Sector, an online ISO event that is looking for speakers.",
-      actions: [{ label: 'All events', href: 'events.html' }], next: ['CTF wins', 'Hire Sky'] },
+      actions: [{ label: 'Open the journal', href: 'experience.html' }], next: ['CTF wins', 'Hire Sky'] },
 
     { id: 'contact', chip: 'Hire Sky',
       keywords: ['hire', 'hiring', 'contact', 'reach', 'email', 'mail', 'available', 'availability', 'recruit', 'recruiter', 'opportunity', 'internship', 'intern', 'ojt', 'work with', 'collaborate', 'message'],
@@ -104,7 +104,7 @@
       actions: [{ label: 'Show me', go: '#classes' }], next: ['Experience', 'Skills'] },
 
     { id: 'site', keywords: ['this site', 'website', 'this page', 'pages', 'navigate', 'trophy room', 'skill garden', 'journal', 'workshop', 'explore'],
-      reply: "This page is the quick tour. For more: the Workshop has every project, the Trophy Room has all 30 certificates, Events lists talks, camps and competitions, the Journal covers the full story from junior high on, and the Skill Garden is an interactive toolkit.",
+      reply: "This page is the quick tour. For more: the Workshop has every project, the Trophy Room has all 30 certificates, the Journal covers roles, events and competitions from junior high on, and the Skill Garden is an interactive toolkit.",
       actions: [{ label: 'Trophy room', href: 'certs.html' }, { label: 'Journal', href: 'experience.html' }, { label: 'Skill garden', href: 'skills.html' }], next: ['Projects', 'Hire Sky'] },
     { id: 'secret', keywords: ['secret', 'easter egg', 'hidden', 'parado world', 'map', 'game', 'konami', 'cheat'],
       reply: "Psst... there's a little world hidden on this site. Old-school gamers know the code (think up, up, down, down...). Or tap my heart logo on the home page a few times. 🤫",

@@ -52,10 +52,10 @@
 .experience-page .notebook-page .experience-entry:nth-child(4n+2){--q:var(--purple)}
 .experience-page .notebook-page .experience-entry:nth-child(4n+3){--q:var(--cyan)}
 .experience-page .notebook-page .experience-entry:hover{transform:translateX(6px);border-color:var(--q)}
-.entry-heading:has([data-item]){display:grid;grid-template-columns:56px minmax(0,1fr);column-gap:14px;align-content:start}
-.entry-heading [data-item]{grid-row:1 / span 4;align-self:start;display:block;width:56px;padding:7px;background:var(--paper);border:2px solid var(--paper-border);transition:transform .15s steps(3,end)}
+.entry-heading:has([data-item],.org-logo){display:grid;grid-template-columns:56px minmax(0,1fr);column-gap:14px;align-content:start}
+.entry-heading :is([data-item],.org-logo){grid-row:1 / span 4;align-self:start;display:block;width:56px;padding:7px;background:var(--paper);border:2px solid var(--paper-border);transition:transform .15s steps(3,end)}
 .entry-heading [data-item]>svg{display:block;width:100%;height:auto}
-.experience-entry:hover .entry-heading [data-item]{transform:translateY(-4px) rotate(-6deg)}
+.experience-entry:hover .entry-heading :is([data-item],.org-logo){transform:translateY(-4px) rotate(-6deg)}
 .experience-page .notebook-page .entry-heading h4{font:600 23px/1.2 var(--pixel-font);margin:4px 0 6px}
 .entry-heading .entry-period{font:11px/1.6 "JetBrains Mono",monospace}
 .entry-heading .entry-period::after{content:"CLEARED";margin-left:8px;padding:0 6px;border:2px solid var(--paper-border);font:700 9px/1.7 "JetBrains Mono",monospace;letter-spacing:.08em}
@@ -66,4 +66,22 @@
 .experience-page .notebook-page .chip-x{border:2px solid var(--paper-border);font:11px/1.6 "JetBrains Mono",monospace;transition:transform .15s steps(2,end)}
 .experience-page .notebook-page .chip-x:hover{transform:translateY(-2px);border-color:var(--accent)}
 @media(max-width:600px){.notebook-tabs a{font-size:14px}.notebook-chapter-heading .chapter-title{font-size:28px}.notebook-chapter-heading .chapter-date{margin-left:0}}
-@media(prefers-reduced-motion:reduce){.experience-entry,.entry-heading [data-item],.honor-item,.chip-x{transition:none!important;transform:none!important}.experience-entry.is-now .entry-period::after{animation:none}}
+@media(prefers-reduced-motion:reduce){.experience-entry,.entry-heading :is([data-item],.org-logo),.honor-item,.chip-x{transition:none!important;transform:none!important}.experience-entry.is-now .entry-period::after{animation:none}}
+
+/* ---------- logo badges, filter and pictures ---------- */
+.org-logo{image-rendering:pixelated;object-fit:contain}
+.entry-heading .org-logo{height:56px;padding:3px}
+.experience-entry.is-next .entry-period::after{content:"\25B6  INCOMING";border-color:var(--amber);color:var(--amber)}
+.org-filter{display:flex;flex-wrap:wrap;gap:8px}
+.org-filter button{display:flex;align-items:center;gap:9px;min-height:48px;padding:5px 12px 5px 6px;border:2px solid var(--paper-border);border-radius:0;background:var(--panel);color:var(--fg);font:500 14px/1.25 "IBM Plex Sans",sans-serif;text-align:left;cursor:pointer}
+.org-filter button:first-child{padding-left:12px}
+.org-filter button:hover{border-color:var(--accent)}
+.org-filter button[aria-pressed="true"]{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 24%,var(--panel));box-shadow:inset 0 -3px var(--accent)}
+.org-filter :is(.org-logo,[data-item]){display:block;flex:none;width:36px;height:36px}
+.org-filter [data-item]{padding:3px}.org-filter svg{display:block;width:100%;height:100%}
+.notebook-page .org-filter-status{min-height:24px;margin:8px 0;font:12px/2 "JetBrains Mono",monospace;color:var(--paper-muted)}
+.notebook-page :is(.experience-entry,.org-grid)[hidden],.is-filtered :is(.era-sum,.era-skills,.honors,.chips,.sub-label:not(.has-entries)){display:none!important}
+.entry-photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,200px));gap:10px;margin-top:14px}
+.entry-photos img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border:2px solid var(--paper-border)}
+.entry-photos a:hover img{border-color:var(--accent)}
+@media(max-width:600px){.org-filter{display:grid;grid-template-columns:1fr 1fr;gap:6px}.org-filter button{min-height:44px;font-size:13px;gap:7px;padding:5px 4px}.org-filter :is(.org-logo,[data-item]){width:30px;height:30px}.entry-photos{grid-template-columns:1fr 1fr}}
