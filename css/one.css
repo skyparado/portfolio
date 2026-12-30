@@ -81,7 +81,6 @@ html{scroll-padding-top:104px}
 .one-sec .section-title{margin-top:0}
 .one-cmd{font:11px/1.6 "JetBrains Mono",monospace;color:var(--fg-dim)}
 .one-when{font:11px/1.6 "JetBrains Mono",monospace;color:var(--fg-dim);white-space:nowrap}
-.one-sec .trophy-details{min-height:170px}
 
 /* ---------- "view more": a wooden signpost into the full page ---------- */
 .one-more{position:relative;display:grid;gap:5px;width:max-content;max-width:100%;margin:34px auto 44px;padding:13px 30px 15px;

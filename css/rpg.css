@@ -104,7 +104,6 @@
 .pixel-post .chan{border-left:5px solid var(--channel);padding:17px}.pixel-post .chan .ic{background:var(--panel)}.pixel-post .post-status{border-bottom:2px solid var(--line)}
 .post-stamp{transform:none}.pixel-post .btn{font:500 19px var(--pixel-font);box-shadow:none}.pixel-post .btn:hover{box-shadow:none}
 .pixel-post .field input,.pixel-post .field textarea{font-size:14px}.post-menu-title{margin-bottom:8px}
-.lb img{border:3px solid var(--line-2);box-shadow:none}.lb .x,.lb .arw{border-radius:0;border-width:2px}.lb .cap{background:var(--panel);padding:10px 20px;bottom:0;border-top:2px solid var(--line)}
 .rpg-site .modal-box{border:3px solid var(--line-2);box-shadow:none}
 .rpg-site #palette .pal-box{border-radius:0;border:3px solid var(--line-2);box-shadow:none}.rpg-site #palette .pal-list li,.rpg-site #palette .pk{border-radius:0}
 #toast{border-radius:0;border:2px solid var(--accent-dim);box-shadow:none;bottom:145px}
