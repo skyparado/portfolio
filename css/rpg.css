@@ -271,5 +271,5 @@
 
 /* Six destinations keep a comfortable target size on narrow screens. */
 @media(max-width:600px){.rpg-site .nav-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;gap:4px}.rpg-site .nav-links a{font-size:17px;min-height:40px}.rpg-site .nav-links a svg{display:block;width:14px;height:14px}}
-/* Seven nav links: drop the icons where the row is too tight to hold them. */
+/* Drop the nav icons where the row is too tight to hold them. */
 @media(min-width:601px) and (max-width:860px),(min-width:1051px) and (max-width:1370px){.nav-inner{gap:14px}.nav-links a{padding:8px 7px}.nav-links a svg{display:none}}

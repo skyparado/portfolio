@@ -21,7 +21,7 @@
   var TOPICS = [
     { id: 'about', chip: 'Who is Sky?',
       keywords: ['who is sky', 'about sky', 'tell me about sky', 'tell me about yourself', 'introduce', 'summary', 'background', 'sky parado', 'sky hannah', 'overview', 'who'],
-      reply: "Sky Hannah Parado is a Computer Science student at De La Salle University, majoring in Network & Information Security. Sky is President of DLSU's Information Security Organization, an ISC2 CC exam passer and a CTF champion. Sky builds web apps, tests them for security holes, and automates workflows, with internships in security operations, ethical hacking, AI application security and web maintenance.",
+      reply: "Sky Hannah Parado is a Computer Science student at De La Salle University, majoring in Network & Information Security. Sky is President of DLSU's Information Security Organization, ISC2 Certified in Cybersecurity and a CTF champion. Sky builds web apps, tests them for security holes, and automates workflows, with internships in security operations, ethical hacking, AI application security and web maintenance.",
       actions: [{ label: 'Show me', go: '#character' }], next: ['Projects', 'CTF wins', 'Experience'] },
 
     { id: 'projects', chip: 'Projects',
@@ -57,7 +57,7 @@
 
     { id: 'certs', chip: 'Certifications',
       keywords: ['cert', 'certs', 'certificate', 'certificates', 'certification', 'certifications', 'isc2', 'cc', 'vapt', 'credential', 'credentials', 'pentest', 'penetration'],
-      reply: "Sky passed the ISC2 Certified in Cybersecurity (CC) exam in March 2026 and became a Junior VAPT Practitioner in August 2026: recon, enumeration, controlled exploitation, privilege escalation, CVSS v3.1 scoring and technical reporting. In December 2026 Sky completed SOC Analyst, Ethical Hacking and Machine Learning internships. The trophy room has all 30 certificates.",
+      reply: "Sky holds the ISC2 Certified in Cybersecurity (CC) certification, valid through November 2029, and became a Junior VAPT Practitioner in August 2026: recon, enumeration, controlled exploitation, privilege escalation, CVSS v3.1 scoring and technical reporting. In December 2026 Sky completed SOC Analyst, Ethical Hacking and Machine Learning internships. The trophy room has all 30 certificates.",
       actions: [{ label: 'Show me', go: '#trophies' }, { label: 'All 30 →', href: 'certs.html' }], next: ['CTF wins', 'Skills'] },
 
     { id: 'experience', chip: 'Experience',
@@ -83,7 +83,7 @@
     { id: 'events', chip: 'Events',
       keywords: ['event', 'events', 'networking', 'hackforgov', 'hack4gov', 'camp', 'huawei', 'packet capture', 'meet the sector', 'conference', 'talk', 'talks', 'attended', 'hackfest', 'hackercup'],
       reply: "Recent ones: HackForGov 5 (December 14, 2026), where Sky's team placed 4th in the NCR Qualifiers, the Huawei Future Innovators Camp (November 4 to 5, 2026) and Packet Capture: Beneath the Network (October 4, 2026), where Sky represented the Information Security Organization. Next is Meet the Sector, an online ISO event that is looking for speakers.",
-      actions: [{ label: 'All events', href: 'events.html' }], next: ['CTF wins', 'Hire Sky'] },
+      actions: [{ label: 'Open the journal', href: 'experience.html' }], next: ['CTF wins', 'Hire Sky'] },
 
     { id: 'contact', chip: 'Hire Sky',
       keywords: ['hire', 'hiring', 'contact', 'reach', 'email', 'mail', 'available', 'availability', 'recruit', 'recruiter', 'opportunity', 'internship', 'intern', 'ojt', 'work with', 'collaborate', 'message'],
@@ -104,7 +104,7 @@
       actions: [{ label: 'Show me', go: '#classes' }], next: ['Experience', 'Skills'] },
 
     { id: 'site', keywords: ['this site', 'website', 'this page', 'pages', 'navigate', 'trophy room', 'skill garden', 'journal', 'workshop', 'explore'],
-      reply: "This page is the quick tour. For more: the Workshop has every project, the Trophy Room has all 30 certificates, Events lists talks, camps and competitions, the Journal covers the full story from junior high on, and the Skill Garden is an interactive toolkit.",
+      reply: "This page is the quick tour. For more: the Workshop has every project, the Trophy Room has all 30 certificates, the Journal covers roles, events and competitions from junior high on, and the Skill Garden is an interactive toolkit.",
       actions: [{ label: 'Trophy room', href: 'certs.html' }, { label: 'Journal', href: 'experience.html' }, { label: 'Skill garden', href: 'skills.html' }], next: ['Projects', 'Hire Sky'] },
     { id: 'secret', keywords: ['secret', 'easter egg', 'hidden', 'parado world', 'map', 'game', 'konami', 'cheat'],
       reply: "Psst... there's a little world hidden on this site. Old-school gamers know the code (think up, up, down, down...). Or tap my heart logo on the home page a few times. 🤫",

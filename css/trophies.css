@@ -28,3 +28,16 @@
 .trophy-announcement{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;margin:0}
 @media(max-width:700px){.trophy-gallery{grid-template-columns:repeat(6,minmax(0,1fr));padding:14px 6px 0}.trophy-slot:nth-last-child(-n+2){grid-column:span 3}.trophy-slot{min-height:190px;padding:12px 5px 10px}.trophy-object{height:95px}.trophy-object svg{width:80px;height:84px}.trophy-plaque strong{font-size:13px}.trophy-plaque>span{font-size:10px}.trophy-details{padding:20px;min-height:270px}.trophy-info h3{font-size:22px}.trophy-case-top{flex-wrap:wrap;padding:12px;font-size:17px}.trophy-case-count{font-size:9px}.trophy-case-help{font-size:10px}}
 @media(prefers-reduced-motion:reduce){.trophy-object{transition:none}.trophy-slot:hover .trophy-object,.trophy-slot:focus-visible .trophy-object{transform:none}}
+
+/* ---------- one picture format: the whole certificate on an even mat ---------- */
+.rpg-site .cert{padding:0;gap:0;overflow:hidden;box-shadow:none}
+.rpg-site .cert::before,.rpg-site .cert .thumb::after{display:none}
+.rpg-site .cert .thumb,.pic-frame{display:block;position:relative;aspect-ratio:4/3;border:0;background:color-mix(in srgb,var(--fg) 9%,var(--panel))}
+.rpg-site .cert .thumb{border-bottom:2px solid var(--line-2)}
+.rpg-site .cert .thumb img,.pic-frame img{position:absolute;inset:0;margin:auto;width:auto;height:auto;max-width:calc(100% - 32px);max-height:calc(100% - 32px);box-shadow:0 3px 10px #0005}
+.rpg-site .cert .meta{padding:16px 18px 18px}.rpg-site .cert .meta .yr{margin-top:auto}.rpg-site .cert .meta .sub{margin-bottom:12px}
+@media(min-width:900px){.cert-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.trophy-certificate{padding:0 0 10px;text-align:center}.trophy-certificate .pic-frame{margin-bottom:10px;border-bottom:2px solid var(--line)}
+.trophy-certificate .pic-frame img{display:block;margin:auto}
+@media(max-width:700px){.trophy-certificate{width:100%}}
+@media(min-width:701px){.trophy-info:has(.trophy-certificate):not([hidden]){display:grid;grid-template-columns:320px 1fr;grid-template-rows:auto auto 1fr;column-gap:28px}.trophy-info .trophy-certificate{grid-column:1;grid-row:1/4}.trophy-info:has(.trophy-certificate)>:not(.trophy-certificate){grid-column:2}.trophy-details:has(.trophy-certificate){min-height:340px}}
