@@ -1,17 +1,17 @@
 ﻿/* SKY'S LITTLE WORLD — shared RPG design system. Loaded after component styles. */
 :root,:root:not([data-theme="light"]){
-  --bg:#0f111a;--bg-2:#141724;--panel:#2c3149;--panel-2:#232839;
-  --line:#4a5070;--line-2:#7d83a8;--fg:#fffaf0;--fg-dim:#ebe8f3;--comment:#d2cfe0;
-  --accent:#e0c8f7;--accent-dim:#a88cbf;--accent-glow:transparent;
-  --cyan:#a5d7d4;--purple:#efb5d0;--amber:#f2d297;--red:#efaaaa;
-  --radius:0px;--maxw:1180px;--shadow:none;--frame-light:#9f9dbb;
+  --bg:#2b2740;--bg-2:#332e49;--panel:#433d59;--panel-2:#393448;
+  --line:#6b6283;--line-2:#a99bb8;--fg:#fffaf3;--fg-dim:#efe8f2;--comment:#ded4e4;
+  --accent:#dcc6ee;--accent-dim:#b79cc9;--accent-glow:transparent;
+  --cyan:#b9e0da;--purple:#f3c1d6;--amber:#f5dfae;--red:#f2b8b8;
+  --radius:0px;--maxw:1180px;--shadow:none;--frame-light:#c3b4c6;
   --pixel-font:"Pixelify Sans","Courier New",monospace;
 }
 :root[data-theme="light"]{
-  --bg:#e9e0e8;--bg-2:#efe6ec;--panel:#fffdf8;--panel-2:#fff9ef;
-  --line:#cdbdd2;--line-2:#8b7794;--fg:#2c2739;--fg-dim:#423b4f;--comment:#534a5e;
-  --accent:#775091;--accent-dim:#aa8abb;--cyan:#316f72;--purple:#9b4c75;--amber:#7a4e17;
-  --red:#ab444e;--frame-light:#d8c9da;
+  --bg:#e8e0f0;--bg-2:#f2ebf4;--panel:#fffdf9;--panel-2:#faf4f4;
+  --line:#d5c8dc;--line-2:#a692b0;--fg:#393448;--fg-dim:#4a4358;--comment:#574e66;
+  --accent:#775091;--accent-dim:#c3b4c6;--cyan:#35706f;--purple:#97507a;--amber:#7d5526;
+  --red:#a5495a;--frame-light:#d8c9da;
 }
 .rpg-site{background:radial-gradient(circle,var(--line) 1px,transparent 1px) 0 0/24px 24px,var(--bg);font-size:15px;line-height:1.7}
 .rpg-site::before,.rpg-site::after,.hud-frame::before,.hud-frame::after{display:none}
@@ -133,9 +133,7 @@
   background:
     var(--bg);
 }
-.rpg-site::before{content:"";display:block;position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.22;animation:none;background:url('../assets/pixel-horizon.svg') center bottom/cover no-repeat}
 :root[data-theme="light"] .rpg-site{background:var(--bg)}
-:root[data-theme="light"] .rpg-site::before{opacity:.19}
 .rpg-site .nav{background:linear-gradient(180deg,var(--panel),var(--bg-2));box-shadow:0 5px 14px -9px var(--depth-shadow),inset 0 1px var(--edge-light)}
 .rpg-site :is(.page-banner,.hero){background:radial-gradient(ellipse at 0 0,color-mix(in srgb,var(--accent) 13%,transparent),transparent 70%),linear-gradient(145deg,var(--panel),var(--panel-2));border-top-color:var(--frame-light);box-shadow:inset 0 0 0 3px var(--bg-2),inset 0 5px var(--edge-light),0 10px 26px -15px var(--depth-shadow)}
 .rpg-site :is(.panel,.tile,.mission,.pcard,.cert,.org-card,.era-skills,.era-sum,.school,.log-row,.honor-item,.term,.chan,.quest-banner),
@@ -157,7 +155,6 @@
 .rpg-site .section-title h2{text-shadow:0 2px var(--bg)}
 .rpg-site .quest-dialog{background:radial-gradient(ellipse at 5% 0,#6b526533,transparent 60%),linear-gradient(145deg,#33354e,#292d42 75%);box-shadow:inset 0 0 0 4px #363a52,0 10px 24px -14px var(--depth-shadow)}
 .rpg-site .sky-walkway{box-shadow:0 -6px 20px -12px var(--depth-shadow)}
-@media(max-width:600px){.rpg-site::before{background-size:auto 100%;background-position:20% bottom}}
 
 /* Readable content, with pixel lettering reserved for the game interface. */
 .rpg-site .ach-grid .ach h3,.rpg-site .cert .meta h4,.rpg-site .pc-bar .m-title,.rpg-site .tile h3{
@@ -270,26 +267,43 @@
 /* Drop the nav icons where the row is too tight to hold them. */
 @media(min-width:601px) and (max-width:860px),(min-width:1051px) and (max-width:1370px){.nav-inner{gap:14px}.nav-links a{padding:8px 7px}.nav-links a svg{display:none}}
 
-/* ---------- clear areas: every section sits on its own full-width colour band with a stepped pixel edge ---------- */
-:root{--label-font:"IBM Plex Sans",sans-serif}
+/* ---------- night to dawn: each section is one stretch of sky; its scenery is cut from the next section's colour ---------- */
+:root{--label-font:"IBM Plex Sans",sans-serif;--strip:180px;--px:3}
+:root{--s0:#35335f;--i0:url(../assets/scene/d0.png);--t0:url(../assets/scene/dt0.png);--s1:#443d75;--i1:url(../assets/scene/d1.png);--t1:url(../assets/scene/dt1.png);--s2:#574884;--i2:url(../assets/scene/d2.png);--t2:url(../assets/scene/dt2.png);--s3:#6b5088;--i3:url(../assets/scene/d3.png);--t3:url(../assets/scene/dt3.png);--s4:#7d5683;--i4:url(../assets/scene/d4.png);--t4:url(../assets/scene/dt4.png);--s5:#8c5c78;--i5:url(../assets/scene/d5.png);--t5:url(../assets/scene/dt5.png);--s6:#965f6b;--i6:url(../assets/scene/d6.png);--t6:url(../assets/scene/dt6.png);--s7:#54735f}
+[data-theme="light"]{--s0:#cfd2f3;--i0:url(../assets/scene/l0.png);--t0:url(../assets/scene/lt0.png);--s1:#d8d0f2;--i1:url(../assets/scene/l1.png);--t1:url(../assets/scene/lt1.png);--s2:#e4cff0;--i2:url(../assets/scene/l2.png);--t2:url(../assets/scene/lt2.png);--s3:#f0cfe6;--i3:url(../assets/scene/l3.png);--t3:url(../assets/scene/lt3.png);--s4:#f8d3da;--i4:url(../assets/scene/l4.png);--t4:url(../assets/scene/lt4.png);--s5:#fcdcca;--i5:url(../assets/scene/l5.png);--t5:url(../assets/scene/lt5.png);--s6:#fdeac2;--i6:url(../assets/scene/l6.png);--t6:url(../assets/scene/lt6.png);--s7:#bfdcb4}
 html{overflow-x:clip}
-.rpg-site main>:is(.sec,.one-sec,.project-group,.networking),.project-workshop>.sec>:is(.project-group,.networking){--band:#2b2552;position:relative;margin:0!important;padding:56px 0 64px}
-.rpg-site main>.sec:has(>.page-banner){--band:transparent;padding:30px 0 48px}
-.rpg-site main>:is(.sec,.one-sec):not(:has(>.page-banner))::before,.project-workshop>.sec>:is(.project-group,.networking)::before{content:"";position:absolute;z-index:-1;inset:0 calc(50% - 50vw);background:var(--band);
-  --s:14px;clip-path:polygon(0 var(--s),12% var(--s),12% 0,27% 0,27% calc(var(--s)/2),41% calc(var(--s)/2),41% var(--s),58% var(--s),58% 0,70% 0,70% calc(var(--s)/2),86% calc(var(--s)/2),86% var(--s),100% var(--s),100% 100%,0 100%)}
-#classes{--band:#2b2552}#experience{--band:#123a4c}#projects{--band:#3b2352}#skills{--band:#164239}#trophies{--band:#4a2a40}#contact{--band:#222c62}
-main>.sec+.sec{--band:#123a4c}main>.sec+.sec+.sec{--band:#3b2352}
-.project-group{--band:#123a4c!important}.project-group+.project-group{--band:#3b2352!important}.networking{--band:#164239!important}
-[data-theme="light"] :is(#classes,main>.sec){--band:#ded0e6}
-[data-theme="light"] :is(#experience,main>.sec+.sec,.project-group:not(.project-group+.project-group)){--band:#cfe0e4!important}
-[data-theme="light"] :is(#projects,main>.sec+.sec+.sec,.project-group+.project-group){--band:#e4d3e6!important}
-[data-theme="light"] :is(#skills,.networking){--band:#d3e3d6!important}
-[data-theme="light"] #trophies{--band:#efdcd0}[data-theme="light"] #contact{--band:#d6d8ee}
+.rpg-site main>.sec,.project-workshop .project-browser{--sky:var(--s0);--scene:var(--i0);--tile:var(--t0)}
+#character{--sky:var(--s0);--scene:var(--i0);--tile:var(--t0)}
+#classes,.rpg-site main>.sec+.sec,.project-group{--sky:var(--s1)!important;--scene:var(--i1)!important;--tile:var(--t1)!important}
+#experience,.rpg-site main>.sec+.sec+.sec,.project-group+.project-group,.rpg-site .experience-page>.sec{--sky:var(--s2)!important;--scene:var(--i2)!important;--tile:var(--t2)!important}
+#projects,.networking{--sky:var(--s3)!important;--scene:var(--i3)!important;--tile:var(--t3)!important}
+#skills,.rpg-site .skills-page>.sec{--sky:var(--s4)!important;--scene:var(--i4)!important;--tile:var(--t4)!important}
+#trophies,.rpg-site .pixel-post>.sec{--sky:var(--s5)!important;--scene:var(--i5)!important;--tile:var(--t5)!important}
+#contact{--sky:var(--s6);--scene:var(--i6);--tile:var(--t6)}
+/* the ground under the last scene runs on below the footer */
+.rpg-site{background:var(--s3)!important}.rpg-site:has(#character){background:var(--s7)!important}
+.rpg-site:has(.project-workshop){background:var(--s4)!important}.rpg-site:has(.skills-page){background:var(--s5)!important}.rpg-site:has(.pixel-post){background:var(--s6)!important}
+.rpg-site main>:is(.sec,.one-sec),.project-workshop>.sec>:is(.project-group,.networking){position:relative;margin:0!important;padding:56px 0 calc(var(--strip) + 48px)}
+.rpg-site main>.sec:has(>.page-banner){padding-top:4px}
+#character{position:relative;overflow:visible;margin-bottom:calc(var(--strip) + 48px)}
+.rpg-site main>:is(.sec,.one-sec,.cc)::before,.project-workshop .sec>:is(.project-group,.networking,.project-browser)::before{content:"";display:block;position:absolute;z-index:-1;inset:0 calc(50% - 50vw);width:auto;height:auto;image-rendering:pixelated;
+  background:var(--scene) 50% 100%/calc(640px*var(--px)) var(--strip) repeat-x,var(--tile) 50% 0/calc(96px*var(--px)) calc(96px*var(--px)),var(--sky)}
+.rpg-site main.hud-frame{margin-top:0;padding-top:30px}
+.rpg-site main>:first-child::before{top:-30px!important}
+.rpg-site .one-tabs button{background:var(--panel-2)}.rpg-site .one-tabs [aria-selected="true"]{background:var(--panel)}
+#character::before{top:-90px!important;bottom:calc(-1*var(--strip) - 53px)!important}
+.project-workshop>.sec{padding-bottom:0!important}
+.project-workshop .project-browser{position:relative;margin-bottom:calc(var(--strip) + 48px)}
+.project-workshop .project-browser::before{top:100%!important;bottom:calc(-1*var(--strip) - 48px)!important}
+.project-workshop .networking~p{position:relative;margin:0!important;padding:36px 0 8px}
+.project-workshop .networking~p::before{content:"";position:absolute;z-index:-1;inset:0 calc(50% - 50vw) -400px;background:var(--s4)}
+.rpg-site .footer{margin:0;padding:26px 0;border:0}.rpg-site .footer,.rpg-site .footer *,.rpg-site .sec-head .out,.networking>a,.networking>p a{color:var(--fg)!important}
+/* section titles are solid signs, so they read on any sky */
+.rpg-site .section-title{margin:0 0 22px;padding:12px 18px;border:2px solid var(--line-2);background:var(--panel)}
 /* headings read first, borders step back */
-.rpg-site .section-title{margin:0 0 26px;padding-bottom:0;border-bottom:0}
-.rpg-site .section-title h2{font-size:32px;text-shadow:none;color:var(--fg)}
+.rpg-site .section-title h2{font-size:28px;text-shadow:none;color:var(--fg)}
 .rpg-site .page-banner-copy>p{font-size:18px;line-height:1.65;color:var(--fg);max-width:52ch}
-@media(max-width:600px){.rpg-site main>:is(.sec,.one-sec),.project-workshop>.sec>:is(.project-group,.networking){padding:40px 0 46px}.rpg-site .section-title h2{font-size:26px}}
+@media(max-width:600px){:root{--strip:120px;--px:2}.rpg-site main>:is(.sec,.one-sec),.project-workshop>.sec>:is(.project-group,.networking){padding-top:36px}.rpg-site .section-title h2{font-size:24px}}
 /* pixel letters stay on big headings; names and numbers people need to read are plain (the pixel 5 and 2 look like S and 8) */
 .rpg-site .experience-page .notebook-page .entry-heading h4,.experience-page .notebook-page .experience-entry .entry-heading h4{font-family:"IBM Plex Sans",sans-serif;font-size:20px}
 .cc-stats dd,.inv a>b{font-family:"IBM Plex Sans",sans-serif!important;font-weight:600!important}

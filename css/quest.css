@@ -148,7 +148,7 @@ body.quest-playing .sky-walkway{visibility:hidden}
 /* A tiny social garden around Sky's walking path. */
 body.has-sky-walkway{padding-bottom:calc(136px + env(safe-area-inset-bottom,0px))}
 html:has(.sky-walkway){scroll-padding-bottom:calc(146px + env(safe-area-inset-bottom,0px))}
-.sky-walkway{height:calc(126px + env(safe-area-inset-bottom,0px));border-top:2px solid #877293;background:linear-gradient(180deg,#24263c,#34354a 76%,#456554 76%,#456554 88%,#2b403b 88%)}
+.sky-walkway{height:calc(126px + env(safe-area-inset-bottom,0px));border-top:2px solid #c3b4c6;background:linear-gradient(180deg,#393448,#4a4360 76%,#7d9f87 76%,#7d9f87 88%,#5d7c69 88%)}
 .sky-walkway::after{height:8px;border-color:#acc69a;background:repeating-linear-gradient(90deg,#8d788b 0 18px,#74657b 18px 20px);z-index:3}
 .sky-walkway .sky-companion{top:auto;bottom:env(safe-area-inset-bottom,0px);z-index:2}
 .sky-garden-scenery{position:absolute;inset:0 0 env(safe-area-inset-bottom,0px);overflow:hidden}
@@ -164,13 +164,13 @@ html:has(.sky-walkway){scroll-padding-bottom:calc(146px + env(safe-area-inset-bo
 .garden-caption{display:block;font:13px/1.5 var(--label-font);letter-spacing:.06em;color:#e0cfdf;margin-bottom:5px}
 .garden-social-links{display:flex;gap:13px;justify-content:center}
 .garden-social{position:relative;display:flex;align-items:center;flex-direction:column;gap:4px;min-width:46px;min-height:58px;padding:0;border:0;background:none;color:#f6e8ec;text-decoration:none;font:13px/1.3 var(--label-font);cursor:pointer}
-.garden-icon{display:grid;place-items:center;width:35px;height:33px;border:2px solid var(--social-color);background:#343347;box-shadow:3px 3px 0 #141a2b;color:var(--social-color);transition:transform .25s var(--m-ease),background .18s}
+.garden-icon{display:grid;place-items:center;width:35px;height:33px;border:2px solid var(--social-color);background:#343347;box-shadow:none;color:var(--social-color);transition:transform .25s var(--m-ease),background .18s}
 .garden-icon svg{width:21px;height:21px;fill:currentColor}
 .garden-social:hover .garden-icon,.garden-social:focus-visible .garden-icon{transform:translateY(-3px);background:#51425e}
 .garden-social:focus-visible{outline:2px dashed #ffe2a5;outline-offset:4px}
 .garden-social[aria-disabled="true"]{cursor:default}
 .garden-soon{position:absolute;top:24px;right:-3px;background:#efcbd8;color:#403346;font-size:12px;padding:1px 3px;border:1px solid #403346}
-[data-theme="light"] .sky-walkway{background:linear-gradient(180deg,#eee0ef,#e4ddea 76%,#a8c6a0 76%,#a8c6a0 88%,#75998a 88%)}
+[data-theme="light"] .sky-walkway{background:linear-gradient(180deg,#faf4fa,#f0e6f4 76%,#c3dfba 76%,#c3dfba 88%,#a3c7a8 88%)}
 [data-theme="light"] .garden-caption,[data-theme="light"] .garden-social{color:#50405e}
 @media(min-width:1400px){.garden-trees-left{left:14%}.garden-trees-right{right:14%}}
 @media(max-width:700px){.garden-trees-left{left:-90px}.garden-trees-right{right:-100px}.garden-trees{opacity:.6}.garden-social-links{gap:9px}.garden-sparkle.one{left:6%}.garden-sparkle.two{right:6%}.garden-mushroom{left:8%}.garden-mushroom.second{right:8%}}
