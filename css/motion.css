@@ -1,33 +1,43 @@
 /* Shared motion for every page: the page arriving and leaving, blocks drifting into focus as
-   they scroll into view, and the class picker's little ceremony. Smooth easing with a soft
-   blur-to-sharp focus. Uses the `translate`/`scale` properties (not `transform`) so tilted
+   they scroll into view, and the class picker's little ceremony. Short, eased moves with a slight
+   overshoot, on position, size and opacity only, so phones keep up. Uses the `translate`/`scale` properties (not `transform`) so tilted
    cards and hover effects keep theirs. Off for visitors who ask for reduced motion. */
-:root{--m-ease:cubic-bezier(.22,1,.36,1);--m-spring:cubic-bezier(.34,1.56,.64,1)}
+:root{--m-ease:cubic-bezier(.22,1,.36,1);--m-spring:cubic-bezier(.2,.9,.3,1.25)}
 @media (prefers-reduced-motion:no-preference){
-  /* arriving: the nav slides down, the page comes into focus from a slight zoom */
-  .nav{animation:mNavIn .6s var(--m-ease) both}
-  main{animation:mPageFade .5s ease-out both}
-  html.m-arrive-zoom main{animation:mPageIn .8s var(--m-ease) both} /* only after a zooming link (motion.js) */
-  main.m-enter{animation:mPageIn2 .8s var(--m-ease) both}
-  @keyframes mNavIn{from{opacity:0;translate:0 -24px}}
-  @keyframes mPageFade{from{opacity:0}}
-  @keyframes mPageIn{from{opacity:0;scale:1.035;filter:blur(10px)}}
-  @keyframes mPageIn2{from{opacity:0;scale:1.035;filter:blur(10px)}}
+  /* changing page: the browser crossfades old and new while the nav and garden stay put */
+  @view-transition{navigation:auto}
+  .nav{view-transition-name:nav}.sky-walkway{view-transition-name:garden}
+  ::view-transition-group(*){animation-duration:.3s}
+  ::view-transition-old(root){animation:mFadeOut .18s ease-out both}
+  ::view-transition-new(root){animation:mRise .4s var(--m-ease) both}
+  @keyframes mFadeOut{to{opacity:0}}
+  @keyframes mRise{from{opacity:0;translate:0 18px}}
 
-  /* leaving: the page blurs and falls back while the clicked thing zooms forward (motion.js) */
-  html.m-leave .nav,html.m-leave main{opacity:.15;scale:.97;filter:blur(8px);transition:opacity .45s var(--m-ease),scale .45s var(--m-ease),filter .45s var(--m-ease)}
-  html.m-leave-plain main{opacity:0;transition:opacity .22s ease-out}
-  .m-ghost{position:fixed!important;z-index:3000;margin:0!important;pointer-events:none;box-sizing:border-box;rotate:none!important;translate:none!important}
+  /* the Journal turns like paper on its left edge (notebook.js) */
+  html.nb-next::view-transition-old(root),html.nb-prev::view-transition-new(root){z-index:1;mix-blend-mode:normal;transform-origin:0 50%;backface-visibility:hidden}
+  html.nb-next::view-transition-old(root){animation:mTurn .6s cubic-bezier(.45,.05,.35,1) both}
+  html.nb-next::view-transition-new(root),html.nb-prev::view-transition-old(root){animation:mUnder .6s ease-out both;mix-blend-mode:normal}
+  html.nb-prev::view-transition-old(root){animation-direction:reverse}
+  html.nb-prev::view-transition-new(root){animation:mTurn .6s cubic-bezier(.35,0,.45,1) reverse both}
+  @keyframes mTurn{from{transform:perspective(2200px) rotateY(0)}85%{opacity:1}to{transform:perspective(2200px) rotateY(-100deg);opacity:0}}
+  @keyframes mUnder{from{filter:brightness(.72)}}
 
-  /* blocks drift up into focus as they scroll into view (motion.js sets --m-d for a stagger) */
-  .m-pop{opacity:0;translate:0 40px;scale:.96;filter:blur(6px)}
-  .m-pop.m-above{translate:0 -40px}
-  .m-pop.m-in{opacity:1;translate:none;scale:none;filter:none;
-    transition:opacity .7s var(--m-ease) var(--m-d,0s),translate .8s var(--m-ease) var(--m-d,0s),scale .8s var(--m-ease) var(--m-d,0s),filter .6s var(--m-ease) var(--m-d,0s)}
+  /* blocks glide up as they scroll into view (motion.js sets --m-d for a stagger) */
+  .m-pop{opacity:0;translate:0 22px;scale:.985}
+  .m-pop.m-in{opacity:1;translate:none;scale:none;
+    transition:opacity .22s ease var(--m-d,0s),translate .4s var(--m-ease) var(--m-d,0s),scale .4s var(--m-ease) var(--m-d,0s)}
+  .reveal{transition:opacity .22s ease,transform .4s var(--m-ease)}
+
+  /* pictures fly from their thumbnail (main.js) */
+  .pic-view[open]{animation:mFadeIn .25s ease-out both}
+  .pic-view[open] .pic-cap{animation:mCap .4s var(--m-ease) both}
+  .pic-view.is-closing{animation:mFadeOut .2s ease-in both}
+  @keyframes mFadeIn{from{opacity:0}}
+  @keyframes mCap{from{translate:0 40px}}
 
   /* items that appear when the class changes */
   .m-swap{animation:mSwap .6s var(--m-ease) both}
-  @keyframes mSwap{from{opacity:0;translate:0 18px;filter:blur(6px)}}
+  @keyframes mSwap{from{opacity:0;translate:0 14px}}
 
   /* class picker: cards float in, the chosen one springs, then the screen dissolves */
   .cls-gate:not([hidden]) .cls-gate-box h2{animation:mPop .6s var(--m-ease) both}
@@ -38,12 +48,12 @@
   .cls-gate:not([hidden]) .cls-card:nth-child(3){animation-delay:.28s}
   .cls-gate:not([hidden]) .cls-card:nth-child(4){animation-delay:.36s}
   .cls-gate .cls-card.is-picked{animation:mPick .45s var(--m-spring) both}
-  .cls-gate.is-picking .cls-card:not(.is-picked){opacity:.3;filter:blur(2px);scale:.96;transition:opacity .3s var(--m-ease),filter .3s var(--m-ease),scale .3s var(--m-ease)}
+  .cls-gate.is-picking .cls-card:not(.is-picked){opacity:.3;scale:.96;transition:opacity .3s var(--m-ease),scale .3s var(--m-ease)}
   .cls-gate.is-leaving{animation:mGateOut .35s var(--m-ease) both}
-  @keyframes mPop{from{opacity:0;scale:.92;filter:blur(6px)}}
+  @keyframes mPop{from{opacity:0;scale:.94}}
   @keyframes mDeal{from{opacity:0;translate:0 36px;scale:.9}}
   @keyframes mPick{50%{scale:1.1}}
-  @keyframes mGateOut{to{opacity:0;scale:1.06;filter:blur(8px)}}
+  @keyframes mGateOut{to{opacity:0;scale:1.04}}
 
   /* gentle hover lift and press on buttons */
   :is(.btn,.quest-button,.cls-change,.cls-switch,.theme-btn,.one-tabs [role="tab"],.project-filters button,.secret-door){transition:translate .25s var(--m-ease),border-color .2s,color .2s,background-color .2s}
@@ -54,9 +64,9 @@
   dialog.quest-dialog[open]{animation:mPop .6s var(--m-ease) both}
 
   /* ---- hover: cards light up with a pixel shadow, icons hop ---- */
-  :is(.one-proj,.work-card,.cert,.trophy-slot,.chan,.cls-quest,.experience-entry,.honor-item,.term,.home-win){transition:box-shadow .2s var(--m-ease),border-color .2s}
-  :is(.one-proj,.work-card,.cert,.trophy-slot,.chan,.cls-quest,.experience-entry,.honor-item,.term,.home-win):hover{box-shadow:6px 6px 0 var(--accent)}
-  :is(.one-proj,.work-card,.cert,.trophy-slot,.chan,.cls-quest,.experience-entry,.home-win):hover :is([data-item],.work-icon,.trophy-object,.one-sticker){animation:mHop .5s var(--m-spring)}
+  :is(.one-proj,.work-card,.cert,.trophy-slot,.chan,.cls-quest,.term,.home-win){transition:box-shadow .25s ease,border-color .25s ease,transform .25s var(--m-spring)}
+  :is(.one-proj,.work-card,.cert,.trophy-slot,.chan,.cls-quest,.term,.home-win):hover{box-shadow:6px 6px 0 var(--accent)}
+  :is(.one-proj,.work-card,.cert,.trophy-slot,.chan,.cls-quest,.home-win):hover :is([data-item],.work-icon,.trophy-object,.one-sticker){animation:mHop .5s var(--m-spring)}
   :is(a,button):hover>[data-item]{animation:mHop .5s var(--m-spring)}
   .page-vignette:hover,.hero-vignette:hover{animation:mWiggle .6s ease-in-out}
   @keyframes mHop{40%{translate:0 -6px;rotate:-8deg}70%{translate:0 1px;rotate:4deg}}

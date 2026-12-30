@@ -160,14 +160,14 @@
       padding:16px 18px;font-size:14px;outline:none}
     .pal-list{list-style:none;margin:0;padding:6px;max-height:44vh;overflow:auto}
     .pal-list li{display:flex;align-items:center;gap:12px;padding:11px 13px;border-radius:8px;cursor:pointer}
-    .pal-list li .pt{font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--fg)}
-    .pal-list li .pd{font-size:11.5px;color:var(--fg-dim);margin-left:2px}
-    .pal-list li .pk{margin-left:auto;font-family:"JetBrains Mono",monospace;font-size:10px;color:var(--comment);
+    .pal-list li .pt{font-size:13px;color:var(--fg)}
+    .pal-list li .pd{font-size:13px;color:var(--fg-dim);margin-left:2px}
+    .pal-list li .pk{margin-left:auto;font-size:13px;color:var(--comment);
       border:1px solid var(--line);border-radius:4px;padding:1px 6px}
     .pal-list li.sel,.pal-list li:hover{background:color-mix(in srgb,var(--accent) 12%,transparent)}
     .pal-list li.sel .pt{color:var(--accent)}
     .pal-foot{display:flex;gap:16px;justify-content:center;padding:10px;border-top:1px solid var(--line);
-      font-size:10.5px;color:var(--comment)}`;
+      font-size:13px;color:var(--comment)}`;
   document.head.appendChild(palStyle);
   const palInput = $('.pal-input', pal), palList = $('.pal-list', pal);
   let sel = 0, filtered = pages;
@@ -309,6 +309,19 @@
     $('.pic-title', viewer).textContent = pic.title;
     $('.pic-text', viewer).textContent = pic.text || '';
   };
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  const glide = (node, frames, duration) => calm.matches ? null : node.animate(frames, { duration, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'backwards' });
+  const slidePic = step => { showPic(at + step); glide($('.pic-stage', viewer).firstChild, [{ opacity: 0, translate: step * 40 + 'px 0' }, { opacity: 1, translate: '0 0' }], 300); };
+  const flyPic = el => { // the picture grows out of the thumbnail that was clicked
+    const node = $('.pic-stage', viewer).firstChild, from = ($('img, svg', el) || el).getBoundingClientRect();
+    const run = () => { const to = node.getBoundingClientRect(); if (from.width && to.width) glide(node, [{ transformOrigin: '0 0', transform: `translate(${from.left - to.left}px,${from.top - to.top}px) scale(${from.width / to.width},${from.height / to.height})`, opacity: .4 }, { transformOrigin: '0 0', transform: 'none', opacity: 1 }], 380); };
+    if (node.decode) node.decode().then(run, () => {}); else run();
+  };
+  const closePic = () => {
+    if (calm.matches) return viewer.close();
+    viewer.classList.add('is-closing');
+    setTimeout(() => { viewer.classList.remove('is-closing'); viewer.close(); }, 190);
+  };
   const openPic = (el, k) => {
     if (!viewer) {
       viewer = document.createElement('dialog');
@@ -317,14 +330,15 @@
       viewer.innerHTML = '<button class="x" type="button" aria-label="Close">&times;</button><button class="arw prev" type="button" aria-label="Previous picture">&#8249;</button><div class="pic-stage"></div><button class="arw next" type="button" aria-label="Next picture">&#8250;</button><div class="pic-cap" aria-live="polite"><span class="pic-meta"></span><strong class="pic-title" id="pic-title"></strong><p class="pic-text"></p></div>';
       document.body.append(viewer);
       viewer.addEventListener('click', e => {
-        if (e.target.closest('.prev')) showPic(at - 1);
-        else if (e.target.closest('.next')) showPic(at + 1);
-        else if (!e.target.closest('img,.pic-cap')) viewer.close();
+        if (e.target.closest('.prev')) slidePic(-1);
+        else if (e.target.closest('.next')) slidePic(1);
+        else if (!e.target.closest('img,.pic-cap')) closePic();
       });
+      viewer.addEventListener('cancel', e => { e.preventDefault(); closePic(); });
       viewer.addEventListener('keydown', e => {
         e.stopPropagation(); // page shortcuts and the project card underneath stay quiet
-        if (group.length > 1 && e.key === 'ArrowRight') showPic(at + 1);
-        else if (group.length > 1 && e.key === 'ArrowLeft') showPic(at - 1);
+        if (group.length > 1 && e.key === 'ArrowRight') slidePic(1);
+        else if (group.length > 1 && e.key === 'ArrowLeft') slidePic(-1);
       });
     }
     kind = k;
@@ -332,6 +346,7 @@
     viewer.classList.toggle('is-single', group.length < 2);
     showPic(group.indexOf(el));
     viewer.showModal();
+    flyPic(el);
   };
   document.addEventListener('click', e => {
     if (e.ctrlKey || e.metaKey || e.shiftKey) return; // still opens in a new tab

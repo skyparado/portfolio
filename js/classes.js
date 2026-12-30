@@ -1,5 +1,5 @@
-/* Choose your class. Every load of the home page opens a full-screen picker (the last pick is
-   marked); the pick is saved and shapes the home view until changed from the nav button. */
+/* Class views. The home page shows the All-Rounder view; the class button in the nav opens the picker,
+   and a pick is saved and shapes the home view until changed. */
 (function () {
   'use strict';
   var KEY = 'sky.class';
@@ -28,7 +28,7 @@
     if (tab && !tab.offsetParent) document.getElementById('tab-work').click();
     // skill tree counts follow what is visible
     var br = [].filter.call(document.querySelectorAll('.tree-br'), function (b) { return b.offsetParent; });
-    var nodes = br.reduce(function (n, b) { return n + b.querySelectorAll('li').length; }, 0);
+    var nodes = br.reduce(function (n, b) { return n + parseInt(b.dataset.hint, 10); }, 0);
     var cmd = document.querySelector('#skills .one-cmd'), count = document.querySelector('.tree-count');
     if (cmd) cmd.textContent = nodes + ' nodes \u00b7 ' + br.length + ' branches';
     if (count) count.textContent = br.length + ' BRANCHES \u00b7 CLICK A BRANCH';
@@ -53,7 +53,6 @@
     });
   }
   function close() {
-    if (!valid(load())) return; // nothing chosen yet: the gate stays until a class is picked
     gate.hidden = true;
     document.documentElement.style.overflow = '';
     if (opener && opener.focus) opener.focus();
@@ -93,5 +92,4 @@
 
   var saved = load();
   apply(valid(saved) ? saved : 'all');
-  open(); // the class select is the loader: it greets every page load, last pick pre-marked
 })();

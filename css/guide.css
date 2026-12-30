@@ -27,7 +27,7 @@
   display:grid;place-items:center;
   background:var(--g-bg);border:2px solid var(--g-line-2);border-radius:0;
   box-shadow:inset 0 0 0 3px var(--g-ring),var(--g-shadow);
-  transition:transform .15s steps(2,end),border-color .15s steps(2,end);
+  transition:transform .25s var(--m-ease),border-color .25s var(--m-ease);
   touch-action:manipulation;
 }
 .guide-launch svg{width:40px;height:40px}
@@ -37,7 +37,7 @@
 .guide-badge{
   position:absolute;top:-7px;right:-7px;min-width:20px;height:20px;padding:0 5px;border-radius:0;
   display:grid;place-items:center;background:var(--g-pink);color:var(--g-on);
-  font:700 11px/1 "JetBrains Mono",monospace;border:2px solid var(--g-bg);
+  font:700 13px/1 var(--label-font);border:2px solid var(--g-bg);
 }
 .guide-badge[hidden]{display:none}
 
@@ -60,7 +60,7 @@
 .guide-quip{
   position:absolute;right:76px;bottom:10px;white-space:nowrap;padding:10px 14px;pointer-events:none;
   background:var(--g-pink);border:2px solid var(--g-on);box-shadow:4px 4px 0 rgba(0,0,0,.25);
-  font:600 15px/1.3 "Pixelify Sans","JetBrains Mono",monospace;color:var(--g-on);
+  font:600 15px/1.3 "Pixelify Sans",var(--label-font);color:var(--g-on);
   animation:gPop .2s steps(3,end) both;
 }
 /* the little tail pointing at her */
@@ -83,7 +83,7 @@
 .guide-bubble p{margin:0 22px 10px 0;font-size:14.5px;color:var(--g-fg)}
 .guide-bubble-x{position:absolute;top:6px;right:6px;width:28px;height:28px;border:0;background:transparent;border-radius:0;cursor:pointer;color:var(--g-dim);font-size:18px;line-height:1}
 .guide-bubble-x:hover{color:var(--g-fg);background:var(--g-raise)}
-.guide-bubble-go{padding:0;border:0;background:none;cursor:pointer;font:600 13px/1.2 "JetBrains Mono",monospace;color:var(--g-pink)}
+.guide-bubble-go{padding:0;border:0;background:none;cursor:pointer;font:600 14px/1.2 var(--label-font);color:var(--g-pink)}
 .guide-bubble-go:hover{text-decoration:underline;text-underline-offset:3px}
 
 /* ---------- panel ---------- */
@@ -106,8 +106,8 @@
 .guide-ava{width:38px;height:38px;flex-shrink:0;display:grid;place-items:center;border:2px solid var(--g-line);border-radius:0;background:var(--g-bg)}
 .guide-ava svg{width:28px;height:28px}
 .guide-title{flex:1;min-width:0}
-.guide-title b{display:block;font:600 20px/1.1 "Pixelify Sans","JetBrains Mono",monospace;letter-spacing:.02em}
-.guide-title span{display:flex;align-items:center;gap:6px;font:500 11.5px/1.3 "JetBrains Mono",monospace;color:var(--g-dim)}
+.guide-title b{display:block;font:600 20px/1.1 "Pixelify Sans",var(--label-font);letter-spacing:.02em}
+.guide-title span{display:flex;align-items:center;gap:6px;font:500 14px/1.3 var(--label-font);color:var(--g-dim)}
 .guide-title span::before{content:"";width:7px;height:7px;border-radius:0;background:#9be5a8;flex-shrink:0}
 .guide-icon{width:34px;height:34px;display:grid;place-items:center;border:0;border-radius:0;background:transparent;color:var(--g-dim);cursor:pointer}
 .guide-icon:hover{color:var(--g-fg);background:var(--g-raise)}
@@ -122,7 +122,7 @@
 .guide .g-act{
   display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:0 11px;cursor:pointer;text-decoration:none;
   border:2px solid var(--g-line-2);border-radius:0;background:var(--g-bg);
-  font:600 12.5px/1 "JetBrains Mono",monospace;color:var(--g-fg);
+  font:600 14px/1 var(--label-font);color:var(--g-fg);
   transition:border-color .15s ease,color .15s ease;
 }
 .g-act:hover{border-color:var(--g-pink);color:var(--g-pink)}
@@ -136,7 +136,7 @@
 .guide .guide-chip{
   flex-shrink:0;min-height:32px;padding:0 12px;cursor:pointer;
   border:2px solid var(--g-line);border-radius:0;background:transparent;
-  font:500 12.5px/1 "JetBrains Mono",monospace;color:var(--g-muted);
+  font:500 14px/1 var(--label-font);color:var(--g-muted);
   transition:border-color .15s ease,color .15s ease,background-color .15s ease;
 }
 .guide-chip:hover{border-color:var(--g-lav);color:var(--g-fg)}
@@ -152,7 +152,7 @@
 .guide-send{width:42px;height:42px;flex-shrink:0;display:grid;place-items:center;border:0;border-radius:0;background:var(--g-pink);color:var(--g-on);cursor:pointer}
 .guide-send svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .guide-send:active{transform:scale(.95)}
-.guide-note{margin:0;padding:0 14px 10px;background:var(--g-bg-2);font:400 11px/1.4 "JetBrains Mono",monospace;color:var(--g-dim)}
+.guide-note{margin:0;padding:0 14px 10px;background:var(--g-bg-2);font:400 13px/1.4 var(--label-font);color:var(--g-dim)}
 
 /* brief highlight on whatever the guide scrolled you to */
 .guide-flash{animation:gFlash 1.8s ease-out 1}
