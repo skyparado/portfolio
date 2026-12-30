@@ -47,7 +47,7 @@
       const button=document.createElement('button'),source=entries.find(e=>groups(e)[0]===key)||entries.find(e=>groups(e).includes(key));
       button.type='button';button.setAttribute('aria-pressed',String(!key));
       if(key)button.append(source.querySelector('.entry-heading>:is(img,i)').cloneNode(true));
-      button.append(key?GROUPS[key]:'Show all');
+      if(key)button.setAttribute('aria-label',GROUPS[key]);else button.textContent='Show all';
       button.addEventListener('click',()=>filter(button.getAttribute('aria-pressed')==='true'?'':key));
       bar.append(button);return button;
     });
