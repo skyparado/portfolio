@@ -36,9 +36,10 @@
   function fromHash(){const i=pages.findIndex(p=>p.id===location.hash.slice(1));show(i<0?0:i);if(i>=0)requestAnimationFrame(()=>book.scrollIntoView({block:'start'}));}
   window.addEventListener('hashchange',fromHash);
   /* logo filter: one button per group named in the chapter's data-org attributes */
-  const GROUPS={iso:'Information Security Organization',lscs:'La Salle Computer Society',csg:'Computer Studies Government',arcg:'Archers Consulting Group',nexlevr:'NEXLEVR',techbiz:'TechBiz',flyrank:'FlyRank',ahead:'AHEAD','good-trade':'The Good Trade PH',dataannotation:'DataAnnotation',cida:'CIDA','ateneo-de-cebu':'Ateneo de Cebu',interact:'Interact Metro Mandaue',uratex:'Uratex',debate:'Debate',publications:'Publications',community:'Community projects',events:'Events',competitions:'Competitions'};
+  const GROUPS={iso:'Information Security Organization',lscs:'La Salle Computer Society',csg:'Computer Studies Government',cyberph:'CyberPH',gdfa:'Global Digital Forensics Association',greyhawk:'Greyhawk Manila',fgwb:'For Girls Who Build PH',arcg:'Archers Consulting Group',nexlevr:'NEXLEVR',techbiz:'TechBiz',flyrank:'FlyRank',ahead:'AHEAD','good-trade':'The Good Trade PH',dataannotation:'DataAnnotation',cida:'CIDA','ateneo-de-cebu':'Ateneo de Cebu',interact:'Interact Metro Mandaue',uratex:'Uratex',debate:'Debate',publications:'Publications',community:'Community projects',events:'Events',competitions:'Competitions'};
   pages.forEach(page=>{
     const entries=[...page.querySelectorAll('.experience-entry[data-org]')],groups=e=>e.dataset.org.split(' ');
+    if(!entries.length)return;
     const keys=Object.keys(GROUPS).filter(key=>entries.some(e=>groups(e).includes(key)));
     const bar=document.createElement('div'),status=document.createElement('p');
     bar.className='org-filter';bar.setAttribute('role','group');bar.setAttribute('aria-label','Filter entries');
@@ -63,13 +64,16 @@
       status.textContent=key?n+(n===1?' entry':' entries')+' for '+GROUPS[key]:'';
     }
     page.querySelector('.chapter-content').prepend(bar,status);
+    /* a tile on the summary page flips to its chapter, already filtered */
+    book.querySelectorAll('[data-pick][href="#'+page.id+'"]').forEach(link=>link.addEventListener('click',event=>{event.preventDefault();filter(link.dataset.pick);show(pages.indexOf(page),true,true);}));
   });
   /* entry text: opens beside the card on hover or keyboard focus; on phones it opens under it on tap */
   const beside=matchMedia('(hover:hover) and (min-width:701px)');
-  const cards=[...book.querySelectorAll('.experience-entry')];
+  const cards=[...book.querySelectorAll('.experience-entry:has(.entry-work)')];
   book.classList.add('has-peek');
   function peek(card,open){
     if(open&&beside.matches)cards.forEach(other=>{if(other!==card&&other.classList.contains('is-open'))peek(other,false)});
+    card.classList.toggle('is-right',card.offsetLeft>card.parentElement.offsetWidth/3);
     card.classList.toggle('is-open',open);
     card.querySelector('.entry-peek').setAttribute('aria-expanded',String(open));
     const work=card.querySelector('.entry-work');work.style.marginTop='';
@@ -93,7 +97,7 @@
   });
   beside.addEventListener('change',()=>cards.forEach(card=>peek(card,false)));
   /* quest tally under each chapter title */
-  pages.forEach(page=>{const all=page.querySelectorAll('.experience-entry:not(.is-next)').length,now=page.querySelectorAll('.experience-entry.is-now').length,copy=page.querySelector('.chapter-summary-copy');
+  pages.forEach(page=>{const all=page.querySelectorAll('.experience-entry:not(.is-next)').length,now=page.querySelectorAll('.experience-entry.is-now').length,copy=page.querySelector('.chapter-summary-copy');if(!all)return;
     if(copy&&all)copy.insertAdjacentHTML('beforeend','<span class="quest-tally">'+(now?now+' ACTIVE \u00b7 ':'')+(all-now)+' CLEARED</span>');});
   book.classList.add('is-paged');fromHash();
 })();

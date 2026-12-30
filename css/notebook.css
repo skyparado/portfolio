@@ -75,7 +75,9 @@
 .org-filter{--ring:var(--fg);display:flex;flex-wrap:wrap;align-items:center;gap:14px 18px}
 .org-filter button{position:relative;min-width:56px;min-height:56px;padding:4px;border:0;border-radius:0;background:none;color:var(--fg);font:500 18px/1.2 var(--pixel-font);cursor:pointer}
 /* a pixel outline that follows the shape of the logo */
-.org-filter :is(.org-logo,[data-item]){display:block;width:48px;height:48px;filter:drop-shadow(2px 0 var(--ring)) drop-shadow(-2px 0 var(--ring)) drop-shadow(0 2px var(--ring)) drop-shadow(0 -2px var(--ring))}
+.org-filter .org-logo[src*="cyberph"]{width:78px}
+.sum-tiles .org-logo[src*="cyberph"]{width:60px;max-width:none;margin-left:-8px}
+:where(.org-filter) :is(.org-logo,[data-item]){display:block;width:48px;height:48px;filter:drop-shadow(1px 0 var(--ring)) drop-shadow(-1px 0 var(--ring)) drop-shadow(0 1px var(--ring)) drop-shadow(0 -1px var(--ring))}
 .org-filter [data-item]{padding:4px}.org-filter svg{display:block;width:100%;height:100%}
 .org-filter button:first-child{padding:4px 8px}
 .org-filter button:hover,.org-filter button[aria-pressed="true"]{--ring:var(--amber);color:var(--amber)}
@@ -108,4 +110,34 @@
   .experience-page .notebook-page .experience-entry:has(.entry-peek){grid-template-columns:minmax(0,1fr);gap:8px;cursor:pointer}
   .entry-peek{justify-self:stretch;display:flex;justify-content:space-between;align-items:center;padding:6px 0}
   .has-peek .entry-work{border-left:0;border-top:1px solid var(--line);padding:16px 0 0;cursor:auto}.has-peek .entry-work h5{display:none}
+}
+
+/* ---------- summary page ---------- */
+.notebook-tabs a:nth-child(4){border-top:4px solid var(--amber)}
+.sum-tiles{list-style:none;margin:4px 0 26px;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 20px}
+.sum-tiles a{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:center;min-height:64px;padding:8px;color:var(--paper-ink);text-decoration:none}
+.sum-tiles a:hover{background:color-mix(in srgb,var(--accent) 16%,transparent)}
+.sum-tiles :is(.org-logo,[data-item]){display:block;width:44px;height:44px;filter:drop-shadow(1px 0 var(--fg)) drop-shadow(-1px 0 var(--fg)) drop-shadow(0 1px var(--fg)) drop-shadow(0 -1px var(--fg))}
+.sum-tiles [data-item]{padding:4px}.sum-tiles svg{display:block;width:100%;height:100%}
+.sum-tiles b,.sum-tiles small{display:block;font-family:"IBM Plex Sans",sans-serif}
+.sum-tiles b{font-size:16px;line-height:1.35;font-weight:600}.sum-tiles small{margin-top:2px;font-size:14px;line-height:1.4;color:var(--paper-muted)}
+.sum-certs{columns:3;column-gap:32px}.sum-certs>div{break-inside:avoid;margin-bottom:22px}
+.sum-certs h4{margin:0 0 6px;font:600 15px/1.4 "IBM Plex Sans",sans-serif;color:var(--cyan)}
+.sum-certs ul{list-style:none;margin:0;padding:0}.sum-certs li a{display:block;padding:4px 0;font:400 15px/1.45 "IBM Plex Sans",sans-serif;color:var(--paper-ink);text-decoration:none}
+.sum-certs li a:hover{color:var(--accent);text-decoration:underline}
+.notebook-summary .sum-more{margin:0;font:500 15px/1.5 "IBM Plex Sans",sans-serif}
+@media(max-width:1000px){.sum-tiles{grid-template-columns:1fr 1fr}.sum-certs{columns:2}}
+@media(max-width:600px){.sum-tiles{grid-template-columns:1fr}.sum-certs{columns:1}.sum-certs li a{padding:9px 0}}
+
+/* ---------- chapter pages: two short cards per row, text opens over the card beside it ---------- */
+@media(min-width:1001px){.experience-page .org-grid{grid-template-columns:1fr 1fr;gap:12px}}
+@media(hover:hover) and (min-width:1001px){
+  .experience-page .notebook-page .experience-entry{padding:16px 14px 16px 20px;gap:10px}
+  .experience-page .notebook-page .experience-entry:hover{transform:none}
+  .entry-peek{font-size:0;min-width:32px;text-align:center;padding:6px 0}.entry-peek::after{margin:0}
+  .has-peek .entry-work{left:calc(100% + 10px);right:auto;width:calc(100% + 4px);padding:18px 22px}
+  .has-peek .experience-entry.is-right .entry-work{left:auto;right:calc(100% + 10px)}
+  /* bridges the gap so the mouse can cross into the text */
+  .has-peek .entry-work::before{content:"";position:absolute;top:0;bottom:0;left:-14px;width:14px}
+  .has-peek .is-right .entry-work::before{left:auto;right:-14px}
 }

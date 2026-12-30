@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/quest.css">
 <link rel="stylesheet" href="css/rpg.css">
-<link rel="stylesheet" href="css/notebook.css?v=4">
+<link rel="stylesheet" href="css/notebook.css?v=5">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' shape-rendering='crispEdges'><path fill='%23775091' d='M3 4h6v3h6V4h6v9h-3v3h-3v3H9v-3H6v-3H3z'/></svg>">
 <link rel="stylesheet" href="css/motion.css">
 <link rel="stylesheet" href="css/guide.css?v=5">
@@ -38,19 +38,32 @@
 <main id="main-content" class="wrap hud-frame experience-page">
   <section class="sec" style="margin-top:34px">
     <header class="page-banner"><div class="page-banner-copy"><div class="eyebrow">WORLD 04 / THE ADVENTURE JOURNAL</div><h1>Experience &amp; leadership</h1><p>My roles, contributions, and results across university, school organizations, events, and community projects.</p></div><img src="assets/pixel-journal.svg" alt="" class="page-vignette" aria-hidden="true"></header>
-    <div class="section-title"><h2>The story so far</h2><span>College / senior high / junior high</span></div>
+    <div class="section-title"><h2>The story so far</h2><span>Summary first, then flip through</span></div>
     <div class="experience-notebook" id="experience-notebook">
 <!-- Journal entries: data-org names the group(s) an entry belongs to; the first one is its badge.
      The filter bar is built from these in js/notebook.js, which also holds the names.
      To add photos, put the files in assets/photos/ and paste this inside .entry-work, after the bullets:
      <div class="entry-photos"><a href="assets/photos/huawei-1.jpg" target="_blank" rel="noopener"><img src="assets/photos/huawei-1.jpg" alt="Say who and what is in the photo" loading="lazy"></a></div> -->
 <div class="notebook-topline"><span>SKY’S FIELD NOTES</span><span>Experience &amp; leadership</span></div>
-<nav class="notebook-tabs" aria-label="Notebook chapters"><a href="#college">College</a><a href="#senior-high">Senior high</a><a href="#junior-high">Junior high</a></nav>
+<nav class="notebook-tabs" aria-label="Notebook chapters"><a href="#summary">Summary</a><a href="#college">College</a><a href="#senior-high">Senior high</a><a href="#junior-high">Junior high</a></nav>
 <div class="notebook-controls" hidden><button type="button" data-notebook-prev><span aria-hidden="true">&#8592;</span> Previous page</button><span class="notebook-page-number" aria-live="polite"></span><button type="button" data-notebook-next>Next page <span aria-hidden="true">&#8594;</span></button></div>
+
+    <section class="notebook-page notebook-summary" id="summary">
+      <header class="notebook-chapter-heading"><span class="badge">page 01</span><div class="chapter-summary-copy"><h2 class="chapter-title">Everything so far</h2><span class="chapter-preview">Computer Science at De La Salle University, majoring in Network &amp; Information Security. Three times on the Dean’s List.</span></div></header>
+      <div class="chapter-content">
+      <h3 class="sub-label">Organizations</h3>
+      <ul class="sum-tiles"><li><a href="#college" data-pick="iso"><img class="org-logo" src="assets/orgs/iso.png" alt=""><span><b>Information Security Organization</b><small>President</small></span></a></li><li><a href="#college" data-pick="csg"><img class="org-logo" src="assets/orgs/csg.png" alt=""><span><b>Computer Studies Government</b><small>Web Developer</small></span></a></li><li><a href="#college" data-pick="arcg"><img class="org-logo" src="assets/orgs/arcg.png" alt=""><span><b>DLSU Archers Consulting Group</b><small>Assistant Manager</small></span></a></li><li><a href="#college" data-pick="lscs"><img class="org-logo" src="assets/orgs/lscs.png" alt=""><span><b>La Salle Computer Society</b><small>Junior Officer</small></span></a></li><li><a href="#college" data-pick="cyberph"><img class="org-logo" src="assets/orgs/cyberph.png" alt=""><span><b>CyberPH</b><small>Member</small></span></a></li><li><a href="#college" data-pick="gdfa"><img class="org-logo" src="assets/orgs/gdfa.png" alt=""><span><b>Global Digital Forensics Association</b><small>Member</small></span></a></li><li><a href="#college" data-pick="greyhawk"><img class="org-logo" src="assets/orgs/greyhawk.png" alt=""><span><b>Greyhawk Manila</b><small>Member</small></span></a></li><li><a href="#college" data-pick="fgwb"><i data-item="code" aria-hidden="true"></i><span><b>For Girls Who Build PH</b><small>Member</small></span></a></li><li><a href="#senior-high" data-pick="cida"><img class="org-logo" src="assets/orgs/cida.png" alt=""><span><b>CIDA</b><small>Vice President</small></span></a></li><li><a href="#senior-high" data-pick="interact"><img class="org-logo" src="assets/orgs/interact.png" alt=""><span><b>Interact Metro Mandaue</b><small>Marketing Director</small></span></a></li><li><a href="#senior-high" data-pick="ateneo-de-cebu"><img class="org-logo" src="assets/orgs/ateneo-de-cebu.png" alt=""><span><b>Ateneo de Cebu</b><small>ISLC board, Gavel Club, Debate League</small></span></a></li><li><a href="#senior-high" data-pick="community"><i data-item="star" aria-hidden="true"></i><span><b>World Vision</b><small>Project Head</small></span></a></li><li><a href="#junior-high" data-pick="debate"><i data-item="chat" aria-hidden="true"></i><span><b>Hijas and Cebu Debate Societies</b><small>Treasurer</small></span></a></li><li><a href="#junior-high" data-pick="publications"><i data-item="doc" aria-hidden="true"></i><span><b>School publications</b><small>Graphics and photography</small></span></a></li></ul>
+      <h3 class="sub-label">Internships &amp; work</h3>
+      <ul class="sum-tiles"><li><a href="#college" data-pick="nexlevr"><img class="org-logo" src="assets/orgs/nexlevr.png" alt=""><span><b>NEXLEVR</b><small>AI Application Security Intern</small></span></a></li><li><a href="#college" data-pick="techbiz"><img class="org-logo" src="assets/orgs/techbiz.png" alt=""><span><b>TechBiz Security</b><small>SOC Analyst and Ethical Hacking Intern</small></span></a></li><li><a href="#college" data-pick="flyrank"><img class="org-logo" src="assets/orgs/flyrank.png" alt=""><span><b>FlyRank</b><small>Machine Learning Intern</small></span></a></li><li><a href="#college" data-pick="ahead"><i data-item="web" aria-hidden="true"></i><span><b>AHEAD</b><small>IT and Web Maintenance Intern</small></span></a></li><li><a href="#senior-high" data-pick="uratex"><i data-item="crate" aria-hidden="true"></i><span><b>Uratex</b><small>Work immersion</small></span></a></li><li><a href="#college" data-pick="good-trade"><i data-item="cart" aria-hidden="true"></i><span><b>The Good Trade PH</b><small>Lead Web Developer</small></span></a></li><li><a href="#college" data-pick="dataannotation"><i data-item="ai" aria-hidden="true"></i><span><b>DataAnnotation</b><small>Analyst / AI Trainer</small></span></a></li></ul>
+      <h3 class="sub-label">Certificates</h3>
+      <div class="sum-certs"><div><h4>Cybersecurity &amp; Technical</h4><ul><li><a href="assets/certs/isc2-cc-2026.jpg" target="_blank" rel="noopener">Certified in Cybersecurity (CC)</a></li><li><a href="assets/certs/nexlevr-ai-security.jpg" target="_blank" rel="noopener">AI Application Security Internship</a></li><li><a href="assets/certs/techbiz-soc-analyst.jpg" target="_blank" rel="noopener">SOC Analyst Internship</a></li><li><a href="assets/certs/techbiz-ethical-hacking.jpg" target="_blank" rel="noopener">Ethical Hacking Internship</a></li><li><a href="assets/certs/flyrank-machine-learning.jpg" target="_blank" rel="noopener">Machine Learning Internship</a></li><li><a href="assets/certs/packet-capture-2026.jpg" target="_blank" rel="noopener">Packet Capture: Beneath the Network</a></li><li><a href="assets/certs/iso-ctf-2026-second-place.png" target="_blank" rel="noopener">2nd Place &mdash; ISO CTF 2026</a></li><li><a href="assets/certs/ctf-champion-2026.jpg" target="_blank" rel="noopener">CTF Champion 2026</a></li><li><a href="assets/certs/vapt-practitioner.jpg" target="_blank" rel="noopener">Junior VAPT Practitioner</a></li></ul></div><div><h4>La Salle Computer Society</h4><ul><li><a href="assets/certs/lscs-completion.jpg" target="_blank" rel="noopener">Junior Officer Training — Completed</a></li><li><a href="assets/certs/lscs-clearance.jpg" target="_blank" rel="noopener">AVP Interview Exemption</a></li></ul></div><div><h4>Academic Awards</h4><ul><li><a href="assets/certs/year-end-silver-fortes.jpg" target="_blank" rel="noopener">Year-End Academic Award — Silver</a></li><li><a href="assets/certs/academic-merit-silver.jpg" target="_blank" rel="noopener">Academic Merit Award — Silver</a></li><li><a href="assets/certs/registrar-stem-rank16.jpg" target="_blank" rel="noopener">Top 10% — STEM Strand</a></li><li><a href="assets/certs/registrar-top10-batch.jpg" target="_blank" rel="noopener">Top 10% — Grade 12 Batch</a></li><li><a href="assets/certs/magisfest-research.jpg" target="_blank" rel="noopener">Research Presentation</a></li></ul></div><div><h4>Debate &amp; Tournament Organizing</h4><ul><li><a href="assets/certs/cida-novice-cup-2024.jpg" target="_blank" rel="noopener">CIDA Novice Cup 2024</a></li><li><a href="assets/certs/cida-visayas-intervarsity.jpg" target="_blank" rel="noopener">CIDA Visayas Intervarsity</a></li><li><a href="assets/certs/cida-novice-cup-2023.jpg" target="_blank" rel="noopener">CIDA Novice Cup 2023</a></li><li><a href="assets/certs/ateneo-debate-camp-2021.jpg" target="_blank" rel="noopener">Ateneo Debate Camp 2021</a></li></ul></div><div><h4>Organizations &amp; Leadership</h4><ul><li><a href="assets/certs/ignatian-debate-league.jpg" target="_blank" rel="noopener">Ignatian Debate League</a></li><li><a href="assets/certs/gavel-club.jpg" target="_blank" rel="noopener">The Gavel Club</a></li><li><a href="assets/certs/islc-appreciation.jpg" target="_blank" rel="noopener">Ignatian Servant Leaders Council</a></li><li><a href="assets/certs/ignatian-stem-society.jpg" target="_blank" rel="noopener">Ignatian STEM Society</a></li><li><a href="assets/certs/sap-service-award.jpg" target="_blank" rel="noopener">SAP Service Award</a></li></ul></div><div><h4>Volunteer &amp; Community</h4><ul><li><a href="assets/certs/drr-youth-ambassador.jpg" target="_blank" rel="noopener">DRR Youth Ambassador</a></li><li><a href="assets/certs/drr-orientation-training.jpg" target="_blank" rel="noopener">DRR Program Orientation</a></li><li><a href="assets/certs/archcon-2023-hosting.jpg" target="_blank" rel="noopener">ArchCon 2023 — Host</a></li><li><a href="assets/certs/jb-interacts-rotary.jpg" target="_blank" rel="noopener">JB Interacts: Know Your Rights</a></li><li><a href="assets/certs/worldvision-fundraiser.jpg" target="_blank" rel="noopener">World Vision Fundraiser</a></li></ul></div></div>
+      <p class="sum-more"><a href="certs.html">See all 30 certificates with pictures</a></p>
+      </div>
+    </section>
 
     <!-- ===================== COLLEGE ===================== -->
     <section class="notebook-page" id="college">
-      <header class="notebook-chapter-heading"><span class="badge">chapter 01</span><div class="chapter-summary-copy"><h2 class="chapter-title">College</h2><span class="chapter-preview">De La Salle University &middot; 6 work roles &middot; 4 organizations &middot; 3 Dean’s List honors</span></div><span class="chapter-date">2024 — Present</span></header>
+      <header class="notebook-chapter-heading"><span class="badge">page 02</span><div class="chapter-summary-copy"><h2 class="chapter-title">College</h2><span class="chapter-preview">De La Salle University &middot; 6 work roles &middot; 8 organizations &middot; 3 Dean’s List honors</span></div><span class="chapter-date">2024 — Present</span></header>
       <div class="chapter-content">
 
       <p style="color:var(--fg-dim);font-size:14px;margin:0 0 4px"><b style="color:var(--fg)">De La Salle University</b> — BS Computer Science, Major in Network &amp; Information Security · Manila, PH</p>
@@ -58,28 +71,25 @@
       <div class="era-grid">
       <div class="era-main">
 
-      <div class="era-sum reveal">
-        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 15 3-4 3 3 4-6"/></svg>At a glance</h3>
-        <ol class="sum-nums">
-          <li><span class="num">3</span><span class="lbl">Dean's List honors</span></li>
-          <li><span class="num">6</span><span class="lbl">work roles</span></li>
-          <li><span class="num">4</span><span class="lbl">organizations</span></li>
-          <li><span class="num">CC + VAPT</span><span class="lbl">Cybersecurity credentials</span></li>
-        </ol>
-      </div>
-
-      <h3 class="sub-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>Organizations &amp; Work</h3>
+      <h3 class="sub-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>Internships &amp; Work</h3>
       <div class="org-grid">
         <article class="experience-entry reveal" data-org="nexlevr"><header class="entry-heading"><img class="org-logo" src="assets/orgs/nexlevr.png" alt=""><span class="entry-period">Dec 2026</span><h4>NEXLEVR</h4><p class="entry-role">AI Application Security Intern</p><span class="entry-context">Remote</span></header><div class="entry-work"><h5>What I contributed</h5><ul><li>Raised the security test score of an AI chatbot from 46/50 to 50/50, and from 11/15 to 14/15 on cases it had not seen.</li><li>Completed all 8 quests of the AI Application Security track.</li></ul><div class="entry-photos"><a href="assets/certs/nexlevr-ai-security.jpg" target="_blank" rel="noopener"><img src="assets/certs/nexlevr-ai-security.jpg" alt="NEXLEVR internship certificate" loading="lazy"></a></div></div></article>
-        <article class="experience-entry reveal is-now" data-org="iso"><header class="entry-heading"><img class="org-logo" src="assets/orgs/iso.png" alt=""><span class="entry-period">Sep 2026 – Present</span><h4>Information Security Organization</h4><p class="entry-role">President</p><span class="entry-context">School organization</span></header><div class="entry-work"><h5>What I contributed</h5><ul><li><strong>Lead five departments</strong>, coordinating 30+ officers and 100+ members to drive cybersecurity initiatives and organizational growth.</li><li>Initiated collaboration with ISC2 and other cybersecurity professionals to expand learning and professional opportunities.</li><li>Spearhead CyberQuests, CyberPath, Open Projects and NIS to Know, alongside technical workshops and student-friendly security activities.</li></ul></div></article>
         <article class="experience-entry reveal" data-org="techbiz"><header class="entry-heading"><img class="org-logo" src="assets/orgs/techbiz.png" alt=""><span class="entry-period">Nov – Dec 2026</span><h4>TechBiz Security</h4><p class="entry-role">SOC Analyst &amp; Ethical Hacking Intern</p><span class="entry-context">Remote</span></header><div class="entry-work"><h5>What I contributed</h5><ul><li>Completed two internships: SOC Analyst and Ethical Hacking.</li><li>Finished a full penetration test and report under mentor review.</li><li>Both certificates issued December 22, 2026.</li></ul><div class="entry-photos"><a href="assets/certs/techbiz-soc-analyst.jpg" target="_blank" rel="noopener"><img src="assets/certs/techbiz-soc-analyst.jpg" alt="TechBiz SOC Analyst internship certificate" loading="lazy"></a><a href="assets/certs/techbiz-ethical-hacking.jpg" target="_blank" rel="noopener"><img src="assets/certs/techbiz-ethical-hacking.jpg" alt="TechBiz Ethical Hacking internship certificate" loading="lazy"></a></div></div></article>
         <article class="experience-entry reveal" data-org="flyrank"><header class="entry-heading"><img class="org-logo" src="assets/orgs/flyrank.png" alt=""><span class="entry-period">Jul – Dec 2026</span><h4>FlyRank</h4><p class="entry-role">Machine Learning Intern</p><span class="entry-context">Internship program</span></header><div class="entry-work"><h5>What I contributed</h5><ul><li>Completed the six-month Machine Learning internship program.</li><li>Wrote a research paper on which web pages an editor should review first. 46 of the first 50 pages my model picked really declined, against 38 for a plain rule. <a href="https://skyparado.github.io/FlyRankInternship/" target="_blank" rel="noopener">Read the paper</a>.</li></ul><div class="entry-photos"><a href="assets/certs/flyrank-machine-learning.jpg" target="_blank" rel="noopener"><img src="assets/certs/flyrank-machine-learning.jpg" alt="FlyRank machine learning internship certificate" loading="lazy"></a></div></div></article>
         <article class="experience-entry reveal is-now" data-org="ahead"><header class="entry-heading"><i data-item="web" aria-hidden="true"></i><span class="entry-period">Sep 2026 – Present</span><h4>AHEAD Tutorial and Review Center</h4><p class="entry-role">IT &amp; Web Maintenance Intern</p><span class="entry-context">Remote</span></header><div class="entry-work"><h5>What I contributed</h5><ul><li><strong>Own day-to-day upkeep and quality assurance</strong> of review.ahead.edu.ph, the public-facing site prospective reviewees use to explore programs, schedules and enrollment.</li><li>Led the UI design of schedule timetables for a six-page program overhaul in Figma, and pitched a footer redesign to streamline site navigation.</li></ul></div></article>
         <article class="experience-entry reveal is-now" data-org="good-trade"><header class="entry-heading"><i data-item="cart" aria-hidden="true"></i><span class="entry-period">Oct 2026 – Present</span><h4>The Good Trade PH</h4><p class="entry-role">Lead Web Developer</p><span class="entry-context">Remote</span></header><div class="entry-work"><h5>What I contributed</h5><ul><li><strong>Automated the end-to-end merchant application pipeline</strong>, removing repetitive manual work by syncing data across Google Forms, Sheets, Gmail and Drive with Google Apps Script.</li></ul></div></article>
         <article class="experience-entry reveal" data-org="dataannotation"><header class="entry-heading"><i data-item="ai" aria-hidden="true"></i><span class="entry-period">Sep – Dec 2026</span><h4>DataAnnotation</h4><p class="entry-role">Analyst / AI Trainer</p><span class="entry-context">Remote</span></header><div class="entry-work"><h5>What I contributed</h5><ul><li>Evaluated LLM-generated Python code against correctness and quality standards, with detailed feedback used to train AI models.</li></ul></div></article>
+      </div>
+
+      <h3 class="sub-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>Organizations</h3>
+      <div class="org-grid">
+        <article class="experience-entry reveal is-now" data-org="iso"><header class="entry-heading"><img class="org-logo" src="assets/orgs/iso.png" alt=""><span class="entry-period">Sep 2026 – Present</span><h4>Information Security Organization</h4><p class="entry-role">President</p><span class="entry-context">School organization</span></header><div class="entry-work"><h5>What I contributed</h5><ul><li><strong>Lead five departments</strong>, coordinating 30+ officers and 100+ members to drive cybersecurity initiatives and organizational growth.</li><li>Initiated collaboration with ISC2 and other cybersecurity professionals to expand learning and professional opportunities.</li><li>Spearhead CyberQuests, CyberPath, Open Projects and NIS to Know, alongside technical workshops and student-friendly security activities.</li></ul></div></article>
         <article class="experience-entry reveal is-now" data-org="csg"><header class="entry-heading"><img class="org-logo" src="assets/orgs/csg.png" alt=""><span class="entry-period">Nov 2026 – Present</span><h4>Computer Studies Government</h4><p class="entry-role">Web Developer</p><span class="entry-context">Student government</span></header><div class="entry-work"><h5>What I contributed</h5><ul><li><strong>Lead end-to-end web development</strong> for the College of Computer Studies, developing and maintaining student-facing platforms used by over 3,000 students.</li><li>Handle both frontend and backend development, ensuring functionality, usability and reliability.</li></ul></div></article>
         <article class="experience-entry reveal is-now" data-org="arcg"><header class="entry-heading"><img class="org-logo" src="assets/orgs/arcg.png" alt=""><span class="entry-period">Sep 2026 – Present</span><h4>DLSU Archers Consulting Group</h4><p class="entry-role">Assistant Manager, Culture &amp; Internal Development</p><span class="entry-context">School organization</span></header><div class="entry-work"><h5>What I contributed</h5><ul><li>Plan culture-building and engagement initiatives that strengthen team relationships across the organization.</li><li>Junior Associate before that, from September 2025.</li></ul></div></article>
-        <article class="experience-entry reveal" data-org="lscs events"><header class="entry-heading"><img class="org-logo" src="assets/orgs/lscs.png" alt=""><span class="entry-period">Jan – Jul 2026</span><h4>HackerCup 2026</h4><p class="entry-role">Corporate Relations Asst. Team Lead</p><span class="entry-context">La Salle Computer Society</span></header><div class="entry-work"><h5>What I contributed</h5><ul><li><strong>Secured corporate sponsorships and industry partnerships</strong> for DLSU's flagship hackathon.</li><li>Coordinated corporate relations, marketing and technical teams to deliver a hackathon for participants across Manila.</li></ul></div></article>
+        <article class="experience-entry reveal is-now" data-org="cyberph"><header class="entry-heading"><img class="org-logo" src="assets/orgs/cyberph.png" alt=""><span class="entry-period">Current</span><h4>CyberPH</h4><p class="entry-role">Member</p></header></article>
+        <article class="experience-entry reveal is-now" data-org="gdfa"><header class="entry-heading"><img class="org-logo" src="assets/orgs/gdfa.png" alt=""><span class="entry-period">Current</span><h4>Global Digital Forensics Association</h4><p class="entry-role">Member</p></header></article>
+        <article class="experience-entry reveal is-now" data-org="greyhawk"><header class="entry-heading"><img class="org-logo" src="assets/orgs/greyhawk.png" alt=""><span class="entry-period">Current</span><h4>Greyhawk Manila</h4><p class="entry-role">Member</p></header></article>
+        <article class="experience-entry reveal is-now" data-org="fgwb"><header class="entry-heading"><i data-item="code" aria-hidden="true"></i><span class="entry-period">Current</span><h4>For Girls Who Build PH</h4><p class="entry-role">Member</p></header></article>
         <article class="experience-entry reveal" data-org="iso"><header class="entry-heading"><img class="org-logo" src="assets/orgs/iso.png" alt=""><span class="entry-period">Sep 2025 – Sep 2026</span><h4>Information Security Organization</h4><p class="entry-role">Organization Development Officer</p><span class="entry-context">School organization</span></header><div class="entry-work"><h5>What I contributed</h5><ul><li>Developed culture-building and team-bonding activities to strengthen officer engagement and internal relationships.</li></ul></div></article>
         <article class="experience-entry reveal" data-org="lscs"><header class="entry-heading"><img class="org-logo" src="assets/orgs/lscs.png" alt=""><span class="entry-period">Sep 2025 – Aug 2026</span><h4>La Salle Computer Society</h4><p class="entry-role">Junior Officer</p><span class="entry-context">School organization</span></header><div class="entry-work"><h5>What I contributed</h5><ul><li><strong>Completed the 40th LSCS Junior Officer Training Program.</strong></li><li>Contributed to officer-led organizational projects and participated in technical trainings and workshops.</li></ul><div class="entry-photos"><a href="assets/certs/lscs-completion.jpg" target="_blank" rel="noopener"><img src="assets/certs/lscs-completion.jpg" alt="LSCS Junior Officer Training Program certificate" loading="lazy"></a></div></div></article>
       </div>
@@ -99,6 +109,7 @@
         <article class="experience-entry reveal" data-org="iso events competitions"><header class="entry-heading"><img class="org-logo" src="assets/orgs/iso.png" alt=""><span class="entry-period">Oct 4, 2026</span><h4>Packet Capture: Beneath the Network</h4><p class="entry-role">Represented ISO as its President</p><span class="entry-context">Huawei Technologies, BGC</span></header><div class="entry-work"><ul><li>A network and security Capture the Flag competition by Huawei Cloud Developer Group Philippines and Macquarie University.</li><li>ISO was a partner organization.</li></ul><div class="entry-photos"><a href="assets/certs/packet-capture-2026.jpg" target="_blank" rel="noopener"><img src="assets/certs/packet-capture-2026.jpg" alt="Packet Capture certificate of participation" loading="lazy"></a></div></div></article>
         <article class="experience-entry reveal" data-org="competitions"><header class="entry-heading"><i data-item="flag" aria-hidden="true"></i><span class="entry-period">Sep 2026</span><h4>K17 CTF 2026</h4><p class="entry-role">Competitor, team SlayTheFlagII</p><span class="entry-context">Capture the Flag</span></header><div class="entry-work"><ul><li>Placed 152nd of 682 teams with 2,700 points.</li></ul></div></article>
         <article class="experience-entry reveal" data-org="iso competitions"><header class="entry-heading"><img class="org-logo" src="assets/orgs/iso.png" alt=""><span class="entry-period">Aug 2026</span><h4>ISO CTF 2026: Uncharted Knowledge</h4><p class="entry-role">2nd place</p><span class="entry-context">Information Security Organization, DLSU</span></header><div class="entry-work"><ul><li>Placed second in ISO&rsquo;s Capture the Flag.</li></ul><div class="entry-photos"><a href="assets/certs/iso-ctf-2026-second-place.png" target="_blank" rel="noopener"><img src="assets/certs/iso-ctf-2026-second-place.png" alt="ISO CTF 2026 second place certificate" loading="lazy"></a></div></div></article>
+        <article class="experience-entry reveal" data-org="lscs events"><header class="entry-heading"><img class="org-logo" src="assets/orgs/lscs.png" alt=""><span class="entry-period">Jan – Jul 2026</span><h4>HackerCup 2026</h4><p class="entry-role">Corporate Relations Asst. Team Lead</p><span class="entry-context">La Salle Computer Society</span></header><div class="entry-work"><h5>What I contributed</h5><ul><li><strong>Secured corporate sponsorships and industry partnerships</strong> for DLSU's flagship hackathon.</li><li>Coordinated corporate relations, marketing and technical teams to deliver a hackathon for participants across Manila.</li></ul></div></article>
         <article class="experience-entry reveal" data-org="competitions"><header class="entry-heading"><i data-item="trophy" aria-hidden="true"></i><span class="entry-period">Jul 2026</span><h4>DLSU Capture the Flag 2026</h4><p class="entry-role">Champion, team Prompt Patrol</p><span class="entry-context">Department of Computer Technology, DLSU</span></header><div class="entry-work"><ul><li>Won as a team of five.</li></ul><div class="entry-photos"><a href="assets/certs/ctf-champion-2026.jpg" target="_blank" rel="noopener"><img src="assets/certs/ctf-champion-2026.jpg" alt="DLSU Capture the Flag 2026 champion certificate" loading="lazy"></a></div></div></article>
         <article class="experience-entry reveal" data-org="competitions"><header class="entry-heading"><i data-item="code" aria-hidden="true"></i><span class="entry-period">Mar 2026</span><h4>HackFest 2026: Axis</h4><p class="entry-role">Participant, team Sentinels</p><span class="entry-context">GDG Loyola &times; Accenture</span></header><div class="entry-work"><ul><li>Joined the hackathon as part of team Sentinels.</li></ul></div></article>
       </div>
@@ -110,20 +121,6 @@
       </div>
 
       </div>
-      <aside class="era-skills reveal">
-        <h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m13 2-3 7h5l-3 7"/><circle cx="12" cy="12" r="9"/></svg>Skills used in this chapter</h4>
-        <div class="chips">
-          <span class="chip-x">Offensive Security</span>
-          <span class="chip-x">VAPT</span>
-          <span class="chip-x">Python</span>
-          <span class="chip-x">C++ / Java</span>
-          <span class="chip-x">Full-stack Web</span>
-          <span class="chip-x">Secure SDLC</span>
-          <span class="chip-x">Networking · TCP/IP</span>
-          <span class="chip-x">Corporate Relations</span>
-          <span class="chip-x">Git / GitHub</span>
-        </div>
-      </aside>
       </div>
 
       </div>
@@ -131,22 +128,13 @@
 
     <!-- ===================== SENIOR HIGH ===================== -->
     <section class="notebook-page" id="senior-high">
-      <header class="notebook-chapter-heading"><span class="badge">chapter 02</span><div class="chapter-summary-copy"><h2 class="chapter-title">Senior High</h2><span class="chapter-preview">Ateneo de Cebu &middot; Leadership, debate & community projects</span></div><span class="chapter-date">Grades 11–12</span></header>
+      <header class="notebook-chapter-heading"><span class="badge">page 03</span><div class="chapter-summary-copy"><h2 class="chapter-title">Senior High</h2><span class="chapter-preview">Ateneo de Cebu &middot; Leadership, debate & community projects</span></div><span class="chapter-date">Grades 11–12</span></header>
       <div class="chapter-content">
 
       <p style="color:var(--fg-dim);font-size:14px;margin:0 0 4px"><b style="color:var(--fg)">Sacred Heart School – Ateneo de Cebu</b> — STEM Strand · Cebu, PH · Top 10% of strand &amp; batch (GPA 96.40)</p>
 
       <div class="era-grid">
       <div class="era-main">
-
-      <div class="era-sum reveal">
-        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 15 3-4 3 3 4-6"/></svg>At a glance</h3>
-        <ol class="sum-nums">
-          <li><span class="num">2</span><span class="lbl">academic honors</span></li>
-          <li><span class="num">6</span><span class="lbl">organizations</span></li>
-          <li><span class="num">4</span><span class="lbl">volunteer projects</span></li>
-        </ol>
-      </div>
 
       <h3 class="sub-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>Leadership &amp; Organizations</h3>
       <div class="org-grid">
@@ -213,19 +201,6 @@
       </div>
 
       </div>
-      <aside class="era-skills reveal">
-        <h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m13 2-3 7h5l-3 7"/><circle cx="12" cy="12" r="9"/></svg>Skills used in this chapter</h4>
-        <div class="chips">
-          <span class="chip-x">Competitive Debate</span>
-          <span class="chip-x">Hosting / Emcee</span>
-          <span class="chip-x">Event Management</span>
-          <span class="chip-x">Fundraising · ₱100k+</span>
-          <span class="chip-x">Graphics &amp; Layout</span>
-          <span class="chip-x">Video / Photo</span>
-          <span class="chip-x">Public Speaking</span>
-          <span class="chip-x">Team Leadership</span>
-        </div>
-      </aside>
       </div>
 
       </div>
@@ -233,22 +208,13 @@
 
     <!-- ===================== JUNIOR HIGH ===================== -->
     <section class="notebook-page" id="junior-high">
-      <header class="notebook-chapter-heading"><span class="badge">chapter 03</span><div class="chapter-summary-copy"><h2 class="chapter-title">Junior High</h2><span class="chapter-preview">Debate, publications, finance & school service</span></div><span class="chapter-date">Grades 7–10</span></header>
+      <header class="notebook-chapter-heading"><span class="badge">page 04</span><div class="chapter-summary-copy"><h2 class="chapter-title">Junior High</h2><span class="chapter-preview">Debate, publications, finance & school service</span></div><span class="chapter-date">Grades 7–10</span></header>
       <div class="chapter-content">
 
       <p style="color:var(--fg-dim);font-size:14px;margin:0 0 4px">Foundations in debate, publications &amp; service — Cebu, PH.</p>
 
       <div class="era-grid">
       <div class="era-main">
-
-      <div class="era-sum reveal">
-        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 15 3-4 3 3 4-6"/></svg>At a glance</h3>
-        <ol class="sum-nums">
-          <li><span class="num">7</span><span class="lbl">debate tournaments</span></li>
-          <li><span class="num">4</span><span class="lbl">clubs &amp; roles</span></li>
-          <li><span class="num">2</span><span class="lbl">exchange programs</span></li>
-        </ol>
-      </div>
 
       <h3 class="sub-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>Roles &amp; Clubs</h3>
       <div class="org-grid">
@@ -276,17 +242,6 @@
       </div>
 
       </div>
-      <aside class="era-skills reveal">
-        <h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m13 2-3 7h5l-3 7"/><circle cx="12" cy="12" r="9"/></svg>Skills used in this chapter</h4>
-        <div class="chips">
-          <span class="chip-x">Debate &amp; Training</span>
-          <span class="chip-x">Treasury / Finance</span>
-          <span class="chip-x">Graphics &amp; Layout</span>
-          <span class="chip-x">Photography</span>
-          <span class="chip-x">Choir / Performance</span>
-          <span class="chip-x">Public Speaking</span>
-        </div>
-      </aside>
       </div>
 
       </div>
@@ -310,8 +265,8 @@
 <script src="js/main.js"></script>
 <script src="js/quest.js"></script>
 <script src="js/items.js"></script>
-<script src="js/notebook.js?v=4"></script>
-<script src="js/guide.js?v=13"></script>
+<script src="js/notebook.js?v=5"></script>
+<script src="js/guide.js?v=14"></script>
 <script src="js/motion.js"></script>
 </body>
 </html>
