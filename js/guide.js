@@ -21,7 +21,7 @@
   var TOPICS = [
     { id: 'about', chip: 'Who is Sky?',
       keywords: ['who is sky', 'about sky', 'tell me about sky', 'tell me about yourself', 'introduce', 'summary', 'background', 'sky parado', 'sky hannah', 'overview', 'who'],
-      reply: "Sky Hannah Parado is a Computer Science student at De La Salle University, majoring in Network & Information Security. Sky is President of DLSU's Information Security Organization, an ISC2 CC exam passer and a CTF champion. Sky builds web apps, tests them for security holes, and automates workflows, with internships in security operations, ethical hacking, AI application security and web maintenance.",
+      reply: "Sky Hannah Parado is a Computer Science student at De La Salle University, majoring in Network & Information Security. Sky is President of DLSU's Information Security Organization, ISC2 Certified in Cybersecurity and a CTF champion. Sky builds web apps, tests them for security holes, and automates workflows, with internships in security operations, ethical hacking, AI application security and web maintenance.",
       actions: [{ label: 'Show me', go: '#character' }], next: ['Projects', 'CTF wins', 'Experience'] },
 
     { id: 'projects', chip: 'Projects',
@@ -57,7 +57,7 @@
 
     { id: 'certs', chip: 'Certifications',
       keywords: ['cert', 'certs', 'certificate', 'certificates', 'certification', 'certifications', 'isc2', 'cc', 'vapt', 'credential', 'credentials', 'pentest', 'penetration'],
-      reply: "Sky passed the ISC2 Certified in Cybersecurity (CC) exam in March 2026 and became a Junior VAPT Practitioner in August 2026: recon, enumeration, controlled exploitation, privilege escalation, CVSS v3.1 scoring and technical reporting. In December 2026 Sky completed SOC Analyst, Ethical Hacking and Machine Learning internships. The trophy room has all 30 certificates.",
+      reply: "Sky holds the ISC2 Certified in Cybersecurity (CC) certification, valid through November 2029, and became a Junior VAPT Practitioner in August 2026: recon, enumeration, controlled exploitation, privilege escalation, CVSS v3.1 scoring and technical reporting. In December 2026 Sky completed SOC Analyst, Ethical Hacking and Machine Learning internships. The trophy room has all 30 certificates.",
       actions: [{ label: 'Show me', go: '#trophies' }, { label: 'All 30 →', href: 'certs.html' }], next: ['CTF wins', 'Skills'] },
 
     { id: 'experience', chip: 'Experience',
