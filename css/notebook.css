@@ -87,3 +87,20 @@
 .entry-photos a:hover{border-color:var(--accent)}
 .entry-photos img{position:absolute;inset:0;margin:auto;max-width:calc(100% - 24px);max-height:calc(100% - 24px);box-shadow:0 3px 10px #0005}
 @media(max-width:600px){.org-filter{display:grid;grid-template-columns:1fr 1fr;gap:6px}.org-filter button{min-height:44px;font-size:13px;gap:7px;padding:5px 4px}.org-filter :is(.org-logo,[data-item]){width:30px;height:30px}.entry-photos{grid-template-columns:1fr 1fr}}
+
+/* ---------- entry text on hover, focus or tap (js/notebook.js); without JavaScript it all stays visible ---------- */
+.entry-peek{align-self:center;justify-self:end;min-height:44px;padding:6px 4px;border:0;background:none;color:var(--paper-muted);font:500 14px/1.4 "IBM Plex Sans",sans-serif;text-align:left;cursor:pointer}
+.entry-peek::after{content:"+";margin-left:10px;color:var(--cyan);font:700 17px/1 "JetBrains Mono",monospace}
+.entry-peek[aria-expanded="true"]::after{content:"\2212"}
+.has-peek .experience-entry:not(.is-open) .entry-work{display:none}
+.experience-page .has-peek .experience-entry.is-open{z-index:6;border-color:var(--q)}
+@media(hover:hover) and (min-width:701px){
+  .experience-page .notebook-page .experience-entry:has(.entry-peek){grid-template-columns:minmax(0,1fr) auto;padding:20px 24px}
+  .experience-page .has-peek .entry-heading{max-width:340px}
+  .has-peek .entry-work{position:absolute;top:-2px;right:-2px;width:calc(100% - 390px);min-height:calc(100% + 4px);padding:20px 26px;border:2px solid var(--q);background:var(--panel);box-shadow:0 10px 26px -8px #000a}
+}
+@media(hover:none),(max-width:700px){
+  .experience-page .notebook-page .experience-entry:has(.entry-peek){grid-template-columns:minmax(0,1fr);gap:8px;cursor:pointer}
+  .entry-peek{justify-self:stretch;display:flex;justify-content:space-between;align-items:center;padding:6px 0}
+  .has-peek .entry-work{border-left:0;border-top:1px solid var(--line);padding:16px 0 0;cursor:auto}.has-peek .entry-work h5{display:none}
+}

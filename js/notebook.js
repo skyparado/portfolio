@@ -64,6 +64,34 @@
     }
     page.querySelector('.chapter-content').prepend(bar,status);
   });
+  /* entry text: opens beside the card on hover or keyboard focus; on phones it opens under it on tap */
+  const beside=matchMedia('(hover:hover) and (min-width:701px)');
+  const cards=[...book.querySelectorAll('.experience-entry')];
+  book.classList.add('has-peek');
+  function peek(card,open){
+    if(open&&beside.matches)cards.forEach(other=>{if(other!==card&&other.classList.contains('is-open'))peek(other,false)});
+    card.classList.toggle('is-open',open);
+    card.querySelector('.entry-peek').setAttribute('aria-expanded',String(open));
+    const work=card.querySelector('.entry-work');work.style.marginTop='';
+    if(!open||!beside.matches)return;
+    const box=work.getBoundingClientRect(),floor=(document.querySelector('.sky-walkway')?.getBoundingClientRect().top??innerHeight)-8;
+    work.style.marginTop=-Math.max(0,Math.min(box.bottom-floor,box.top-100))+'px';
+  }
+  cards.forEach((card,i)=>{
+    const work=card.querySelector('.entry-work'),title=work.querySelector('h5'),button=document.createElement('button');
+    work.id='entry-work-'+i;
+    button.type='button';button.className='entry-peek';button.setAttribute('aria-controls',work.id);button.setAttribute('aria-expanded','false');
+    button.setAttribute('aria-label',(title?title.textContent:'About this event')+': '+card.querySelector('h4').textContent);
+    button.textContent=title?title.textContent:'About this event';
+    work.before(button);
+    card.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'&&beside.matches)peek(card,true)});
+    card.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'&&beside.matches)peek(card,false)});
+    card.addEventListener('focusin',()=>{if(beside.matches&&button.matches(':focus-visible'))peek(card,true)});
+    card.addEventListener('focusout',e=>{if(beside.matches&&e.relatedTarget&&!card.contains(e.relatedTarget))peek(card,false)});
+    card.addEventListener('keydown',e=>{if(e.key==='Escape'&&card.classList.contains('is-open')){button.focus();peek(card,false)}});
+    card.addEventListener('click',e=>{if(e.target.closest('.entry-work'))return;const open=card.classList.contains('is-open');if(!beside.matches||!open)peek(card,!open)});
+  });
+  beside.addEventListener('change',()=>cards.forEach(card=>peek(card,false)));
   /* quest tally under each chapter title */
   pages.forEach(page=>{const all=page.querySelectorAll('.experience-entry:not(.is-next)').length,now=page.querySelectorAll('.experience-entry.is-now').length,copy=page.querySelector('.chapter-summary-copy');
     if(copy&&all)copy.insertAdjacentHTML('beforeend','<span class="quest-tally">'+(now?now+' ACTIVE \u00b7 ':'')+(all-now)+' CLEARED</span>');});
