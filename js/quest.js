@@ -231,7 +231,7 @@
     {name:'Facebook', url:'https://www.facebook.com/skyhannah.parado.875/', color:'#acc9ef', icon:'<path d="M14 21v-8h3l1-4h-4V7c0-1 1-2 2-2h2V2h-3c-4 0-5 2-5 5v2H7v4h3v8z"/>'},
     {name:'GitHub', url:'https://github.com/skyparado', color:'#d6c0ee', icon:'<path d="M5 8 4 3l5 3h6l5-3-1 5c2 2 2 7-1 9-1 1-3 1-4 1v4h-4v-4c-4 1-6-1-7-4l2-1c1 2 2 3 5 2-4-1-6-4-5-7z"/>'},
     {name:'Instagram', url:'https://www.instagram.com/sky.parado/', color:'#f1bad3', icon:'<rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="18" cy="6" r="1.5"/>'},
-    {name:'LinkedIn', url:'https://linkedin.com/in/sky-hannah-parado-3a9218256', color:'#a9dcd9', icon:'<path d="M3 9h4v12H3zM9 9h4v2c2-4 8-3 8 2v8h-4v-7c0-3-4-3-4 0v7H9z"/><circle cx="5" cy="5" r="2"/>'},
+    {name:'LinkedIn', url:'https://www.linkedin.com/in/sky-hannah-parado/', color:'#a9dcd9', icon:'<path d="M3 9h4v12H3zM9 9h4v2c2-4 8-3 8 2v8h-4v-7c0-3-4-3-4 0v7H9z"/><circle cx="5" cy="5" r="2"/>'},
     {name:'Gmail', url:'mailto:sky.parado@gmail.com', color:'#f5d6a5', icon:'<path d="M3 6h18v13H3z" fill="none" stroke="currentColor" stroke-width="2"/><path d="m3 6 9 7 9-7" fill="none" stroke="currentColor" stroke-width="2"/>'}
   ];
   const tree=(x,pink=false)=>`<g transform="translate(${x} 0)"><path fill="#896779" d="M28 48h8v40h-8z"/><path fill="${pink?'#b9789d':'#4e897c'}" d="M12 22h40v10h8v29H4V32h8z"/><path fill="${pink?'#e7a9c8':'#87b99b'}" d="M20 10h24v8h10v25H10V26h10z"/><path fill="${pink?'#ffd1df':'#b7d5ad'}" d="M22 16h16v6H22zM14 29h9v6h-9z"/><path fill="${pink?'#f5c2d7':'#a1c6a2'}" d="M42 43h8v6h-8z"/></g>`;

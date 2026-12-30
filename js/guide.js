@@ -21,18 +21,18 @@
   var TOPICS = [
     { id: 'about', chip: 'Who is Sky?',
       keywords: ['who is sky', 'about sky', 'tell me about sky', 'tell me about yourself', 'introduce', 'summary', 'background', 'sky parado', 'sky hannah', 'overview', 'who'],
-      reply: "Sky Hannah Parado is a Computer Science student at De La Salle University, majoring in Network & Information Security. Sky is President of DLSU's Information Security Organization, an ISC2 CC exam passer and a CTF champion. Sky builds web apps, tests them for security holes, and automates workflows, with internships in security operations and web maintenance.",
+      reply: "Sky Hannah Parado is a Computer Science student at De La Salle University, majoring in Network & Information Security. Sky is President of DLSU's Information Security Organization, an ISC2 CC exam passer and a CTF champion. Sky builds web apps, tests them for security holes, and automates workflows, with internships in security operations, ethical hacking, AI application security and web maintenance.",
       actions: [{ label: 'Show me', go: '#character' }], next: ['Projects', 'CTF wins', 'Experience'] },
 
     { id: 'projects', chip: 'Projects',
       keywords: ['project', 'projects', 'portfolio', 'built', 'build', 'made', 'work samples', 'repos', 'repository', 'code'],
-      reply: "Ten projects so far. The featured four: an AI Web App Scanner (38 findings across 7 vulnerability classes), the CITO citation add-on for Google Docs, CampusCart (a campus marketplace, frontend lead + backend security), and hand-built networking utilities. There are also AI, systems and web side projects.",
+      reply: "26 projects so far. Four to start with: VibeCheck, an AI web app scanner (38 findings across 7 vulnerability classes), the CITO citation add-on for Google Docs, CampusCart (a campus marketplace, frontend lead + backend security), and hand-built networking utilities. There are also AI, systems and web side projects.",
       actions: [{ label: 'Show me', go: '#projects' }], next: ['The scanner', 'CampusCart', 'Skills'] },
 
     { id: 'scanner', chip: 'The scanner',
       keywords: ['scanner', 'scanners', 'fuzzer', 'fuzzing', 'ai web app', 'web app scanner', 'llm', 'investigatory', 'false positive'],
       reply: "The AI Web App Scanner audits web apps that were built with LLMs, looking for common security weaknesses. It turned up 38 findings across 7 vulnerability classes and recorded zero false positives against a hardened control app. Python, OWASP Top 10.",
-      actions: [{ label: 'Show me', go: '#proj-fuzzer' }, { label: 'Repo ↗', href: 'https://github.com/skyparado/InvestigatoryScanner' }], next: ['Certifications', 'Other projects'] },
+      actions: [{ label: 'Show me', go: '#proj-fuzzer' }, { label: 'Repo ↗', href: 'https://github.com/rdgonzaga/vibecheck' }], next: ['Certifications', 'Other projects'] },
 
     { id: 'cito', keywords: ['cito', 'citation', 'google docs', 'google doc', 'add-on', 'addon', 'apps script', 'oauth'],
       reply: "CITO lets you highlight text in a Google Doc and find supporting or opposing research without leaving the document. Sky built the first version of the add-on, including scoped OAuth permissions and secure token storage.",
@@ -51,18 +51,18 @@
       actions: [{ label: 'Show me', go: '#projects', filter: 'ai' }], next: ['The scanner', 'Skills'] },
 
     { id: 'ctf', chip: 'CTF wins',
-      keywords: ['ctf', 'ctfs', 'capture the flag', 'hackathon', 'iso', 'champion', 'win', 'wins', 'won', 'competition', 'competitions', 'k17', 'csctf', 'pink+', 'huawei', 'prompt patrol', 'achievement', 'achievements', 'award', 'awards', 'trophy', 'trophies', 'hackfest'],
+      keywords: ['ctf', 'ctfs', 'capture the flag', 'hackathon', 'iso', 'champion', 'win', 'wins', 'won', 'competition', 'competitions', 'k17', 'csctf', 'pink+', 'prompt patrol', 'achievement', 'achievements', 'award', 'awards', 'trophy', 'trophies'],
       reply: "Champion of DLSU Capture The Flag 2026 with Team Prompt Patrol. 2nd place at ISO CTF 2026. 44th of 609 teams at CSCTF 2026 (top 8%). 66th of 589 teams at PINK+ CTF (top 12%). Sky also played K17 CTF 2026, joined HackFest 2026, and is part of the pioneering batch of the Huawei Future Innovators Camp.",
       actions: [{ label: 'Show me', go: '#trophies' }, { label: 'Trophy room', href: 'certs.html' }], next: ['Certifications', 'Projects'] },
 
     { id: 'certs', chip: 'Certifications',
       keywords: ['cert', 'certs', 'certificate', 'certificates', 'certification', 'certifications', 'isc2', 'cc', 'vapt', 'credential', 'credentials', 'pentest', 'penetration'],
-      reply: "Sky passed the ISC2 Certified in Cybersecurity (CC) exam in March 2026 and became a Junior VAPT Practitioner in August 2026: recon, enumeration, controlled exploitation, privilege escalation, CVSS v3.1 scoring and technical reporting. The trophy room has all 25 certificates.",
-      actions: [{ label: 'Show me', go: '#trophies' }, { label: 'All 25 →', href: 'certs.html' }], next: ['CTF wins', 'Skills'] },
+      reply: "Sky passed the ISC2 Certified in Cybersecurity (CC) exam in March 2026 and became a Junior VAPT Practitioner in August 2026: recon, enumeration, controlled exploitation, privilege escalation, CVSS v3.1 scoring and technical reporting. In December 2026 Sky completed SOC Analyst, Ethical Hacking and Machine Learning internships. The trophy room has all 30 certificates.",
+      actions: [{ label: 'Show me', go: '#trophies' }, { label: 'All 30 →', href: 'certs.html' }], next: ['CTF wins', 'Skills'] },
 
     { id: 'experience', chip: 'Experience',
-      keywords: ['experience', 'work', 'job', 'jobs', 'hackercup', 'hacker cup', 'lscs', 'techbiz', 'soc', 'ahead', 'good trade', 'dataannotation', 'csg', 'archers', 'president', 'computer society', 'org', 'orgs', 'organization', 'organizations', 'officer', 'roles', 'role', 'uratex', 'immersion'],
-      reply: "Work: SOC Analyst and Ethical Hacking Intern at TechBiz Security. IT and Web Maintenance Intern at AHEAD Tutorial and Review Center. Web Developer at The Good Trade PH, automating their merchant applications with Google Apps Script. Analyst and AI Trainer at DataAnnotation. On campus: President of the Information Security Organization, Web Developer for the Computer Studies Government, and Assistant Manager at DLSU Archers Consulting Group.",
+      keywords: ['experience', 'work', 'job', 'jobs', 'hackercup', 'hacker cup', 'lscs', 'techbiz', 'nexlevr', 'flyrank', 'soc', 'ahead', 'good trade', 'dataannotation', 'csg', 'archers', 'president', 'computer society', 'org', 'orgs', 'organization', 'organizations', 'officer', 'roles', 'role', 'uratex', 'immersion'],
+      reply: "Now: IT and Web Maintenance Intern at AHEAD Tutorial and Review Center, and Lead Web Developer at The Good Trade PH, automating their merchant applications with Google Apps Script. Finished in December 2026: internships in SOC analysis and ethical hacking at TechBiz Security, AI application security at NEXLEVR and machine learning at FlyRank, plus AI training work at DataAnnotation. On campus: President of the Information Security Organization, Web Developer for the Computer Studies Government, and Assistant Manager at DLSU Archers Consulting Group.",
       actions: [{ label: 'Show me', go: '#experience' }, { label: 'Full journal', href: 'experience.html' }], next: ['Education', 'Leadership'] },
 
     { id: 'education', chip: 'Education',
@@ -76,30 +76,35 @@
       actions: [{ label: 'Show me', go: '#skills' }, { label: 'Skill garden', href: 'skills.html' }], next: ['Projects', 'Certifications'] },
 
     { id: 'leadership', chip: 'Leadership',
-      keywords: ['leadership', 'lead', 'leader', 'debate', 'debater', 'cida', 'public speaking', 'speaker', 'host', 'hosting', 'emcee', 'fundraising', 'fundraiser', 'event', 'events', 'volunteer', 'volunteering', 'community', 'interact'],
+      keywords: ['leadership', 'lead', 'leader', 'debate', 'debater', 'cida', 'public speaking', 'speaker', 'host', 'hosting', 'emcee', 'fundraising', 'fundraiser', 'volunteer', 'volunteering', 'community', 'interact'],
       reply: "Plenty. Sky is President of DLSU's Information Security Organization, leading five departments, 30+ officers and 100+ members. Before that, Sky was its Organization Development Officer and a Corporate Relations Assistant Team Lead for HackerCup 2026. As Vice President of the Cebu Inter-School Debate Association, Sky organized five debate competitions of 200+ participants each, at about PHP 100,000 per competition.",
       actions: [{ label: 'Full journal', href: 'experience.html' }], next: ['Experience', 'Hire Sky'] },
 
+    { id: 'events', chip: 'Events',
+      keywords: ['event', 'events', 'networking', 'hackforgov', 'hack4gov', 'camp', 'huawei', 'packet capture', 'meet the sector', 'conference', 'talk', 'talks', 'attended', 'hackfest', 'hackercup'],
+      reply: "Recent ones: HackForGov 5 (December 14, 2026), where Sky's team placed 4th in the NCR Qualifiers, the Huawei Future Innovators Camp (November 4 to 5, 2026) and Packet Capture: Beneath the Network (October 4, 2026), where Sky represented the Information Security Organization. Next is Meet the Sector, an online ISO event that is looking for speakers.",
+      actions: [{ label: 'All events', href: 'events.html' }], next: ['CTF wins', 'Hire Sky'] },
+
     { id: 'contact', chip: 'Hire Sky',
-      keywords: ['hire', 'hiring', 'contact', 'reach', 'email', 'mail', 'available', 'availability', 'recruit', 'recruiter', 'opportunity', 'internship', 'intern', 'ojt', 'work with', 'collaborate', 'message', 'talk'],
+      keywords: ['hire', 'hiring', 'contact', 'reach', 'email', 'mail', 'available', 'availability', 'recruit', 'recruiter', 'opportunity', 'internship', 'intern', 'ojt', 'work with', 'collaborate', 'message'],
       reply: "Good news: Sky is open to internships in security and software, based in Manila. Email is fastest (" + EMAIL + "), or use the form at the bottom of the page.",
       actions: [{ label: 'Email Sky', href: 'mailto:' + EMAIL + '?subject=Hello%20Sky' }, { label: 'Contact form', go: '#contact' }], next: ['Socials', 'Projects'] },
 
     { id: 'socials', chip: 'Socials',
       keywords: ['github', 'linkedin', 'social', 'socials', 'profile', 'profiles', 'online'],
       reply: "GitHub: github.com/skyparado. LinkedIn: in/sky-hannah-parado. Both are linked at the top and bottom of the page.",
-      actions: [{ label: 'GitHub ↗', href: 'https://github.com/skyparado' }, { label: 'LinkedIn ↗', href: 'https://linkedin.com/in/sky-hannah-parado-3a9218256' }], next: ['Hire Sky', 'Projects'] },
+      actions: [{ label: 'GitHub ↗', href: 'https://github.com/skyparado' }, { label: 'LinkedIn ↗', href: 'https://www.linkedin.com/in/sky-hannah-parado/' }], next: ['Hire Sky', 'Projects'] },
 
     { id: 'location', keywords: ['where', 'location', 'based', 'manila', 'cebu', 'from', 'live', 'philippines', 'city'],
       reply: "Sky is based in Manila for university and grew up in Cebu, where senior high, debate and most of the community work happened.",
       next: ['Education', 'Hire Sky'] },
 
     { id: 'resume', keywords: ['resume', 'résumé', 'cv', 'curriculum'],
-      reply: "The résumé isn't posted on the site. Send Sky a quick email and it'll come right back to you.",
-      actions: [{ label: 'Request résumé', href: 'mailto:' + EMAIL + '?subject=R%C3%A9sum%C3%A9%20request' }], next: ['Experience', 'Skills'] },
+      reply: "You can download a CV from the home page. Pick a class and the button gives you the matching version.",
+      actions: [{ label: 'Show me', go: '#classes' }], next: ['Experience', 'Skills'] },
 
     { id: 'site', keywords: ['this site', 'website', 'this page', 'pages', 'navigate', 'trophy room', 'skill garden', 'journal', 'workshop', 'explore'],
-      reply: "This page is the quick tour. For more: the Workshop has every project, the Trophy Room has all 25 certificates, the Journal covers the full story from junior high on, and the Skill Garden is an interactive toolkit.",
+      reply: "This page is the quick tour. For more: the Workshop has every project, the Trophy Room has all 30 certificates, Events lists talks, camps and competitions, the Journal covers the full story from junior high on, and the Skill Garden is an interactive toolkit.",
       actions: [{ label: 'Trophy room', href: 'certs.html' }, { label: 'Journal', href: 'experience.html' }, { label: 'Skill garden', href: 'skills.html' }], next: ['Projects', 'Hire Sky'] },
     { id: 'secret', keywords: ['secret', 'easter egg', 'hidden', 'parado world', 'map', 'game', 'konami', 'cheat'],
       reply: "Psst... there's a little world hidden on this site. Old-school gamers know the code (think up, up, down, down...). Or tap my heart logo on the home page a few times. 🤫",
