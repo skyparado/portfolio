@@ -269,17 +269,17 @@
 
 /* ---------- night to dawn: each section is one stretch of sky; its scenery is cut from the next section's colour ---------- */
 :root{--label-font:"IBM Plex Sans",sans-serif;--strip:180px;--px:3}
-:root{--s0:#35335f;--i0:url(../assets/scene/d0.png);--t0:url(../assets/scene/dt0.png);--s1:#443d75;--i1:url(../assets/scene/d1.png);--t1:url(../assets/scene/dt1.png);--s2:#574884;--i2:url(../assets/scene/d2.png);--t2:url(../assets/scene/dt2.png);--s3:#6b5088;--i3:url(../assets/scene/d3.png);--t3:url(../assets/scene/dt3.png);--s4:#7d5683;--i4:url(../assets/scene/d4.png);--t4:url(../assets/scene/dt4.png);--s5:#8c5c78;--i5:url(../assets/scene/d5.png);--t5:url(../assets/scene/dt5.png);--s6:#965f6b;--i6:url(../assets/scene/d6.png);--t6:url(../assets/scene/dt6.png);--s7:#54735f}
-[data-theme="light"]{--s0:#cfd2f3;--i0:url(../assets/scene/l0.png);--t0:url(../assets/scene/lt0.png);--s1:#d8d0f2;--i1:url(../assets/scene/l1.png);--t1:url(../assets/scene/lt1.png);--s2:#e4cff0;--i2:url(../assets/scene/l2.png);--t2:url(../assets/scene/lt2.png);--s3:#f0cfe6;--i3:url(../assets/scene/l3.png);--t3:url(../assets/scene/lt3.png);--s4:#f8d3da;--i4:url(../assets/scene/l4.png);--t4:url(../assets/scene/lt4.png);--s5:#fcdcca;--i5:url(../assets/scene/l5.png);--t5:url(../assets/scene/lt5.png);--s6:#fdeac2;--i6:url(../assets/scene/l6.png);--t6:url(../assets/scene/lt6.png);--s7:#bfdcb4}
+:root{--s0:#35335f;--i0:url(../assets/scene/d0.png);--t0:url(../assets/scene/dt0.png);--b0:none;--s1:#443d75;--i1:url(../assets/scene/d1.png);--t1:url(../assets/scene/dt1.png);--b1:url(../assets/scene/db1.png);--s2:#574884;--i2:url(../assets/scene/d2.png);--t2:url(../assets/scene/dt2.png);--b2:url(../assets/scene/db2.png);--s3:#6b5088;--i3:url(../assets/scene/d3.png);--t3:url(../assets/scene/dt3.png);--b3:url(../assets/scene/db3.png);--s4:#7d5683;--i4:url(../assets/scene/d4.png);--t4:url(../assets/scene/dt4.png);--b4:url(../assets/scene/db4.png);--s5:#8c5c78;--i5:url(../assets/scene/d5.png);--t5:url(../assets/scene/dt5.png);--b5:url(../assets/scene/db5.png);--s6:#965f6b;--i6:url(../assets/scene/d6.png);--t6:url(../assets/scene/dt6.png);--b6:url(../assets/scene/db6.png);--s7:#54735f}
+[data-theme="light"]{--s0:#cfd2f3;--i0:url(../assets/scene/l0.png);--t0:url(../assets/scene/lt0.png);--b0:none;--s1:#d8d0f2;--i1:url(../assets/scene/l1.png);--t1:url(../assets/scene/lt1.png);--b1:url(../assets/scene/lb1.png);--s2:#e4cff0;--i2:url(../assets/scene/l2.png);--t2:url(../assets/scene/lt2.png);--b2:url(../assets/scene/lb2.png);--s3:#f0cfe6;--i3:url(../assets/scene/l3.png);--t3:url(../assets/scene/lt3.png);--b3:url(../assets/scene/lb3.png);--s4:#f8d3da;--i4:url(../assets/scene/l4.png);--t4:url(../assets/scene/lt4.png);--b4:url(../assets/scene/lb4.png);--s5:#fcdcca;--i5:url(../assets/scene/l5.png);--t5:url(../assets/scene/lt5.png);--b5:url(../assets/scene/lb5.png);--s6:#fdeac2;--i6:url(../assets/scene/l6.png);--t6:url(../assets/scene/lt6.png);--b6:url(../assets/scene/lb6.png);--s7:#bfdcb4}
 html{overflow-x:clip}
-.rpg-site main>.sec,.project-workshop .project-browser{--sky:var(--s0);--scene:var(--i0);--tile:var(--t0)}
-#character{--sky:var(--s0);--scene:var(--i0);--tile:var(--t0)}
-#classes,.rpg-site main>.sec+.sec,.project-group{--sky:var(--s1)!important;--scene:var(--i1)!important;--tile:var(--t1)!important}
-#experience,.rpg-site main>.sec+.sec+.sec,.project-group+.project-group,.rpg-site .experience-page>.sec{--sky:var(--s2)!important;--scene:var(--i2)!important;--tile:var(--t2)!important}
-#projects,.networking{--sky:var(--s3)!important;--scene:var(--i3)!important;--tile:var(--t3)!important}
-#skills,.rpg-site .skills-page>.sec{--sky:var(--s4)!important;--scene:var(--i4)!important;--tile:var(--t4)!important}
-#trophies,.rpg-site .pixel-post>.sec{--sky:var(--s5)!important;--scene:var(--i5)!important;--tile:var(--t5)!important}
-#contact{--sky:var(--s6);--scene:var(--i6);--tile:var(--t6)}
+.rpg-site main>.sec,.project-workshop .project-browser{--sky:var(--s0);--scene:var(--i0);--tile:var(--t0);--bank:var(--b0);--glow:#b9a6ee}
+#character{--sky:var(--s0);--scene:var(--i0);--tile:var(--t0);--bank:var(--b0);--glow:#b9a6ee}
+#classes,.rpg-site main>.sec+.sec,.project-group{--sky:var(--s1)!important;--scene:var(--i1)!important;--tile:var(--t1)!important;--bank:var(--b1)!important;--glow:#c9a6ec!important}
+#experience,.rpg-site main>.sec+.sec+.sec,.project-group+.project-group,.rpg-site .experience-page>.sec{--sky:var(--s2)!important;--scene:var(--i2)!important;--tile:var(--t2)!important;--bank:var(--b2)!important;--glow:#e3a9dc!important}
+#projects,.networking{--sky:var(--s3)!important;--scene:var(--i3)!important;--tile:var(--t3)!important;--bank:var(--b3)!important;--glow:#f0aecb!important}
+#skills,.rpg-site .skills-page>.sec{--sky:var(--s4)!important;--scene:var(--i4)!important;--tile:var(--t4)!important;--bank:var(--b4)!important;--glow:#f7b7bd!important}
+#trophies,.rpg-site .pixel-post>.sec{--sky:var(--s5)!important;--scene:var(--i5)!important;--tile:var(--t5)!important;--bank:var(--b5)!important;--glow:#fbc8a8!important}
+#contact{--sky:var(--s6);--scene:var(--i6);--tile:var(--t6);--bank:var(--b6);--glow:#fcdca6}
 /* the ground under the last scene runs on below the footer */
 .rpg-site{background:var(--s3)!important}.rpg-site:has(#character){background:var(--s7)!important}
 .rpg-site:has(.project-workshop){background:var(--s4)!important}.rpg-site:has(.skills-page){background:var(--s5)!important}.rpg-site:has(.pixel-post){background:var(--s6)!important}
@@ -287,7 +287,8 @@ html{overflow-x:clip}
 .rpg-site main>.sec:has(>.page-banner){padding-top:4px}
 #character{position:relative;overflow:visible;margin-bottom:calc(var(--strip) + 48px)}
 .rpg-site main>:is(.sec,.one-sec,.cc)::before,.project-workshop .sec>:is(.project-group,.networking,.project-browser)::before{content:"";display:block;position:absolute;z-index:-1;inset:0 calc(50% - 50vw);width:auto;height:auto;image-rendering:pixelated;
-  background:var(--scene) 50% 100%/calc(640px*var(--px)) var(--strip) repeat-x,var(--tile) 50% 0/calc(96px*var(--px)) calc(96px*var(--px)),var(--sky)}
+  background:var(--scene) 50% 100%/calc(640px*var(--px)) var(--strip) repeat-x,var(--bank) 50% 0/calc(640px*var(--px)) calc(64px*var(--px)) repeat-x,var(--tile) 50% calc(50px*var(--px))/calc(640px*var(--px)) calc(400px*var(--px)),
+    linear-gradient(var(--sky) calc(30px*var(--px)),color-mix(in srgb,var(--sky) 80%,var(--glow)) calc(100% - var(--strip))),var(--sky)}
 .rpg-site main.hud-frame{margin-top:0;padding-top:30px}
 .rpg-site main>:first-child::before{top:-30px!important}
 .rpg-site .one-tabs button{background:var(--panel-2)}.rpg-site .one-tabs [aria-selected="true"]{background:var(--panel)}
