@@ -1,16 +1,16 @@
 ﻿/* SKY'S LITTLE WORLD — shared RPG design system. Loaded after component styles. */
 :root,:root:not([data-theme="light"]){
-  --bg:#202333;--bg-2:#272a3e;--panel:#30334b;--panel-2:#292d42;
-  --line:#4d5069;--line-2:#666980;--fg:#f5eddf;--fg-dim:#c4c1d0;--comment:#aba9bf;
-  --accent:#d3b7ed;--accent-dim:#877198;--accent-glow:transparent;
+  --bg:#12141f;--bg-2:#1a1d2b;--panel:#262a3e;--panel-2:#1e2132;
+  --line:#62668a;--line-2:#8b8fb0;--fg:#fffaf0;--fg-dim:#e2dfec;--comment:#c9c6da;
+  --accent:#e0c8f7;--accent-dim:#a88cbf;--accent-glow:transparent;
   --cyan:#a5d7d4;--purple:#efb5d0;--amber:#f2d297;--red:#efaaaa;
-  --radius:0px;--maxw:1180px;--shadow:none;--frame-light:#77768e;
+  --radius:0px;--maxw:1180px;--shadow:none;--frame-light:#9f9dbb;
   --pixel-font:"Pixelify Sans","Courier New",monospace;
 }
 :root[data-theme="light"]{
-  --bg:#eee7df;--bg-2:#e3dcdf;--panel:#fff9ef;--panel-2:#f8f0e6;
-  --line:#c3b4c6;--line-2:#a896af;--fg:#393448;--fg-dim:#5e566a;--comment:#70647a;
-  --accent:#775091;--accent-dim:#aa8abb;--cyan:#316f72;--purple:#9b4c75;--amber:#8c5c20;
+  --bg:#eee7df;--bg-2:#e3dcdf;--panel:#fffdf8;--panel-2:#fff9ef;
+  --line:#ab97b0;--line-2:#84708d;--fg:#393448;--fg-dim:#4a4356;--comment:#5a4f63;
+  --accent:#775091;--accent-dim:#aa8abb;--cyan:#316f72;--purple:#9b4c75;--amber:#7a4e17;
   --red:#ab444e;--frame-light:#d8c9da;
 }
 .rpg-site{background:radial-gradient(circle,var(--line) 1px,transparent 1px) 0 0/24px 24px,var(--bg);font-size:15px;line-height:1.7}
@@ -134,10 +134,10 @@
   background:
     radial-gradient(ellipse at 12% 8%,#69507944,transparent 48%),
     radial-gradient(ellipse at 90% 36%,#416b7e33,transparent 52%),
-    linear-gradient(180deg,#27283f 0%,#242b40 48%,#1c303c 100%);
+    linear-gradient(180deg,#171829 0%,#141a2a 48%,#101e27 100%);
   background-attachment:fixed;
 }
-.rpg-site::before{content:"";display:block;position:fixed;inset:0;z-index:0;pointer-events:none;opacity:1;animation:none;background:url('../assets/pixel-horizon.svg') center bottom/cover no-repeat}
+.rpg-site::before{content:"";display:block;position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.45;animation:none;background:url('../assets/pixel-horizon.svg') center bottom/cover no-repeat}
 :root[data-theme="light"] .rpg-site{background:radial-gradient(ellipse at 8% 5%,#ffe6cd99,transparent 48%),radial-gradient(ellipse at 95% 18%,#d2c3e899,transparent 50%),linear-gradient(180deg,#e6dce8,#e6e4e4 52%,#cfddd7);background-attachment:fixed}
 :root[data-theme="light"] .rpg-site::before{opacity:.19}
 .rpg-site .nav{background:linear-gradient(180deg,var(--panel),var(--bg-2));box-shadow:0 5px 14px -9px var(--depth-shadow),inset 0 1px var(--edge-light)}
@@ -271,3 +271,5 @@
 
 /* Six destinations keep a comfortable target size on narrow screens. */
 @media(max-width:600px){.rpg-site .nav-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;gap:4px}.rpg-site .nav-links a{font-size:17px;min-height:40px}.rpg-site .nav-links a svg{display:block;width:14px;height:14px}}
+/* Seven nav links: drop the icons where the row is too tight to hold them. */
+@media(min-width:601px) and (max-width:860px),(min-width:1051px) and (max-width:1370px){.nav-inner{gap:14px}.nav-links a{padding:8px 7px}.nav-links a svg{display:none}}

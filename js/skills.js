@@ -18,6 +18,8 @@
     ['OWASP Top 10','security','owasp application appsec web security','OWASP Top 10 is part of my application-security toolkit.','My AI web-app scanner project lists OWASP Top 10 and reports findings across seven vulnerability classes.','projects.html'],
     ['Nmap','security','network scanning enumeration','Nmap is included in my security-tool inventory.',...inventory],
     ['Burp Suite','security','burp web testing proxy','Burp Suite is included in my web-security toolkit.',...inventory],
+    ['Splunk','security','siem log analysis detection soc monitoring alerts','I have used Splunk to search logs and build alerts.','I practised it during my SOC Analyst internship.','experience.html#college'],
+    ['Metasploit','security','exploitation pentest penetration testing eternalblue','I have used Metasploit in a controlled lab.','I practised it during my Ethical Hacking internship.','experience.html#college'],
     ['CVSS v3.1','security','cvss scoring risk severity','CVSS scoring is part of my security training.','My Junior VAPT Practitioner training includes CVSS v3.1 scoring and technical reporting.','certs.html'],
     ['Secure coding','security','secure development application security input validation','I have applied secure-coding practices to a team-built web application.','CampusCart includes secure authentication, input sanitization, and parameterized SQL.','projects.html'],
     ['Secure SDLC','security','sdlc threat modeling threat modelling software development lifecycle','I worked with security considerations from design through release.','The CampusCart project describes threat modelling and backend hardening.','projects.html'],
