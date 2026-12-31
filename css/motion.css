@@ -68,8 +68,8 @@
   .section-title h2::before{animation:mSpin 4s steps(8) infinite}
   @keyframes mSpin{to{rotate:360deg}}
   .m-motes{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
-  .m-motes i{position:absolute;bottom:-12px;width:6px;height:6px;background:var(--accent);opacity:0;animation:mMote linear infinite}
-  .m-motes i:nth-child(3n){background:var(--cyan)}.m-motes i:nth-child(3n+1){background:var(--amber)}
+  .m-motes i{position:absolute;bottom:-12px;width:6px;height:6px;background:#fff;opacity:0;animation:mMote linear infinite}
+  .m-motes i:nth-child(3n){background:#f9c9dc}.m-motes i:nth-child(3n+1){background:#fbe6b0}
   @keyframes mMote{10%{opacity:.5}90%{opacity:.4}to{opacity:0;translate:var(--dx,20px) -105vh;rotate:180deg}}
 
   /* ---- cursor: a little trail of pixels (motion.js) ---- */

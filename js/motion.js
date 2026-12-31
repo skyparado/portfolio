@@ -73,7 +73,7 @@
 
   // cursor trail: small pixels pop off the pointer as it moves (mouse only, throttled)
   if (matchMedia('(pointer: fine)').matches) {
-    var COLORS = ['var(--accent)', 'var(--cyan)', 'var(--amber)', 'var(--purple)'], last = 0;
+    var COLORS = ['#fff', '#f9c9dc', '#fbe6b0', '#d9c6f5'], last = 0;
     document.addEventListener('pointermove', function (e) {
       var now = e.timeStamp;
       if (now - last < 40 || e.target.closest('p, h1, h2, h3, h4, li, a, button, input, textarea, article, dialog')) return; // never over things to read
