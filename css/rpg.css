@@ -159,9 +159,7 @@
 }
 .rpg-site .ach-grid .ach p,.rpg-site .org-card p{font-size:15px}
 .experience-page{--reading-font:"IBM Plex Sans",system-ui,sans-serif}
-.experience-page .page-banner h1{font-family:var(--reading-font);font-size:clamp(30px,4vw,44px);font-weight:600;line-height:1.2}
 .experience-page .page-banner p{font-size:16px;line-height:1.7}
-.experience-page .section-title h2{font:600 26px/1.4 var(--reading-font);text-shadow:none}
 .experience-jump{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0 32px}
 .experience-jump a{font:500 15px/1.5 var(--reading-font);padding:9px 16px;border:1px solid var(--line-2);background:var(--panel-2);text-decoration:none;color:var(--fg)}
 .experience-jump a:hover{border-color:var(--accent);background:var(--panel)}
@@ -178,7 +176,6 @@
 .experience-page .sum-nums .lbl{font:400 15px/1.5 var(--reading-font);color:var(--fg-dim);margin-top:5px}
 .experience-page .sub-label{font:600 21px/1.4 var(--reading-font);letter-spacing:0;text-transform:none;color:var(--fg);margin:30px 0 16px}
 .experience-page .org-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
-.experience-entry{display:grid;grid-template-columns:minmax(220px,.8fr) minmax(0,1.6fr);gap:30px;padding:26px 28px;background:var(--panel-2);border:1px solid var(--line-2);border-left:4px solid var(--accent-dim);box-shadow:0 5px 16px -12px var(--depth-shadow)}
 .entry-heading{min-width:0}.entry-period{font:500 14px/1.5 var(--reading-font);color:var(--fg-dim)}
 .entry-heading h4{font:600 23px/1.3 var(--reading-font);color:var(--fg);margin:7px 0 10px}
 .entry-heading .entry-role{font:600 16px/1.5 var(--reading-font);color:var(--cyan);margin:0 0 12px}
@@ -196,7 +193,7 @@
 .experience-page .honors{grid-template-columns:minmax(0,1fr)}
 .experience-page .honor-item{font:400 16px/1.6 var(--reading-font);padding:17px 20px;box-shadow:none;background:var(--panel-2)}
 .experience-page .honor-item .g{font:400 14px/1.4 var(--reading-font)}
-@media(max-width:700px){.experience-entry{grid-template-columns:minmax(0,1fr);gap:18px;padding:22px}.entry-work{border-left:0;border-top:1px solid var(--line);padding:18px 0 0}.entry-heading h4{font-size:22px}.experience-page .era-sum{padding:20px}.experience-page .sum-nums{grid-template-columns:minmax(0,1fr);gap:18px}.experience-page .sum-nums li{padding-left:14px}.experience-page .era-head .when{font-size:14px}.experience-page .honor-item{flex-wrap:wrap}.experience-page .honor-item>span:not(.g){flex:1;min-width:0}.experience-page .honor-item .g{margin-left:26px}.experience-page .era-skills{padding:20px}}
+@media(max-width:700px){.entry-work{border-left:0;border-top:1px solid var(--line);padding:18px 0 0}.entry-heading h4{font-size:22px}.experience-page .era-sum{padding:20px}.experience-page .sum-nums{grid-template-columns:minmax(0,1fr);gap:18px}.experience-page .sum-nums li{padding-left:14px}.experience-page .era-head .when{font-size:14px}.experience-page .honor-item{flex-wrap:wrap}.experience-page .honor-item>span:not(.g){flex:1;min-width:0}.experience-page .honor-item .g{margin-left:26px}.experience-page .era-skills{padding:20px}}
 
 /* Small transparent illustrations give each destination its own identity. */
 .rpg-site .page-banner{display:grid;grid-template-columns:minmax(0,1fr) 220px;align-items:center;padding-right:24px;overflow:visible}
@@ -227,10 +224,10 @@
 .experience-page .chapter-content>p{font-size:16px!important;line-height:1.7}
 .experience-page .chapter-content .era-grid{margin-top:22px}
 .experience-page .chapter-content .era-sum{background:var(--panel);border:1px solid var(--line);box-shadow:none}
-.experience-page .chapter-content .experience-entry{background:var(--panel);box-shadow:none}
+
 .experience-page .chapter-content .era-skills{background:var(--panel)}
 @media(max-width:800px){.chapter-summary{flex-wrap:wrap;gap:12px;padding:20px}.chapter-summary-copy{flex-basis:calc(100% - 120px)}.chapter-date{margin-left:0}.chapter-toggle{margin-left:auto}.chapter-content{padding:20px}}
-@media(max-width:480px){.chapter-summary{padding:16px}.chapter-summary .badge{font-size:13px}.chapter-title{font-size:22px}.chapter-preview{font-size:14px}.chapter-content{padding:14px}.experience-page .chapter-content .experience-entry{padding:18px}.experience-page .chapter-container{scroll-margin-top:16px}}
+@media(max-width:480px){.chapter-summary{padding:16px}.chapter-summary .badge{font-size:13px}.chapter-title{font-size:22px}.chapter-preview{font-size:14px}.chapter-content{padding:14px}.experience-page .chapter-container{scroll-margin-top:16px}}
 /* Daytime world: themed panels, controls, labels and scene accompany the map. */
 :root[data-theme="light"] .rpg-site .quest-dialog{
  --fg:#393448;--fg-dim:#62576c;--accent:#775091;--accent-dim:#aa8abb;--panel-2:#f3e9e2;
@@ -304,6 +301,5 @@ html{overflow-x:clip}
 .rpg-site .page-banner-copy>p{font-size:18px;line-height:1.65;color:var(--fg);max-width:52ch}
 @media(max-width:600px){:root{--strip:120px;--px:2}.rpg-site main>:is(.sec,.one-sec),.project-workshop>.sec>:is(.project-group,.networking){padding-top:36px}.rpg-site .section-title h2{font-size:24px}}
 /* pixel letters stay on big headings; names and numbers people need to read are plain (the pixel 5 and 2 look like S and 8) */
-.rpg-site .experience-page .notebook-page .entry-heading h4,.experience-page .notebook-page .experience-entry .entry-heading h4{font-family:"IBM Plex Sans",sans-serif;font-size:20px}
 .cc-stats dd,.inv a>b{font-family:"IBM Plex Sans",sans-serif!important;font-weight:600!important}
 .section-title a{color:var(--fg)}

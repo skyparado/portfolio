@@ -42,35 +42,6 @@
   }
   document.body.appendChild(motes);
 
-  // hover: one pixel frame glides to whichever card the mouse is on; the card itself never moves
-  if (matchMedia('(hover: hover)').matches) {
-    var CARD = '.one-timeline > li, .one-proj, .cls-quest, .work-card, .cert, .chan, .experience-entry, .trophy-slot, .inv a, .one-more, .home-win, .skill-orb, .tree-node';
-    var frame = document.createElement('div'), on = null;
-    frame.className = 'hv-frame';
-    frame.setAttribute('aria-hidden', 'true');
-    document.body.appendChild(frame);
-    var place = function () {
-      if (!on) return;
-      var r = on.getBoundingClientRect();
-      frame.style.width = r.width + 16 + 'px'; frame.style.height = r.height + 16 + 'px';
-      frame.style.translate = (r.left + scrollX - 8) + 'px ' + (r.top + scrollY - 8) + 'px';
-    };
-    var leave = function () { on = null; frame.style.opacity = 0; };
-    if ('ResizeObserver' in window) new ResizeObserver(place).observe(document.body); // a card that opens keeps its frame
-    document.addEventListener('pointerover', function (e) {
-      var card = e.target.closest(CARD);
-      if (card === on) return;
-      if (!card) return leave();
-      var fresh = getComputedStyle(frame).opacity === '0'; // appears in place, then glides
-      on = card;
-      if (fresh) frame.style.transition = 'opacity .25s ease';
-      place();
-      if (fresh) { void frame.offsetWidth; frame.style.transition = ''; }
-      frame.style.opacity = 1;
-    });
-    document.documentElement.addEventListener('pointerleave', leave);
-  }
-
   // cursor trail: small pixels pop off the pointer as it moves (mouse only, throttled)
   if (matchMedia('(pointer: fine)').matches) {
     var COLORS = ['#fff', '#f9c9dc', '#fbe6b0', '#d9c6f5'], last = 0;

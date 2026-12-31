@@ -106,13 +106,11 @@
 
   // wire up the cards: keyboard-reachable, a small "+ details" hint, and the click
   [].forEach.call(document.querySelectorAll(TARGETS), function (el) {
-    if (!el.matches('.work-card')) {
-      el.tabIndex = 0; el.setAttribute('role', 'button'); el.setAttribute('aria-haspopup', 'dialog');
-      el.setAttribute('aria-label', title(el) + ', show details');
-      var hint = document.createElement('span'); hint.className = 'zoom-hint'; hint.setAttribute('aria-hidden', 'true'); hint.textContent = '+ details';
-      el.appendChild(hint);
-      el.addEventListener('keydown', function (e) { if ((e.key === 'Enter' || e.key === ' ') && e.target === el) { e.preventDefault(); show(el); } });
-    }
+    el.tabIndex = 0; el.setAttribute('role', 'button'); el.setAttribute('aria-haspopup', 'dialog');
+    el.setAttribute('aria-label', title(el) + ', show details');
+    var hint = document.createElement('span'); hint.className = 'zoom-hint'; hint.setAttribute('aria-hidden', 'true'); hint.textContent = '+ details';
+    el.appendChild(hint);
+    el.addEventListener('keydown', function (e) { if ((e.key === 'Enter' || e.key === ' ') && e.target === el) { e.preventDefault(); show(el); } });
     el.addEventListener('click', function (e) {
       if (e.target.closest('a') || (e.target.closest('button') && !e.target.closest('summary'))) return; // links still go where they point
       if (e.target.closest('summary')) e.preventDefault(); // "Project details" zooms instead of dropping open

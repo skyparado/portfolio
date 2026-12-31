@@ -23,9 +23,7 @@
     if (tab && !tab.offsetParent) document.getElementById('tab-work').click();
     // skill tree counts follow what is visible
     var br = [].filter.call(document.querySelectorAll('.tree-br'), function (b) { return b.offsetParent; });
-    var nodes = br.reduce(function (n, b) { return n + parseInt(b.dataset.hint, 10); }, 0);
-    var cmd = document.querySelector('#skills .one-cmd'), count = document.querySelector('.tree-count');
-    if (cmd) cmd.textContent = nodes + ' nodes \u00b7 ' + br.length + ' branches';
+    var count = document.querySelector('.tree-count');
     if (count) count.textContent = br.length + ' BRANCHES \u00b7 CLICK A BRANCH';
   }
 

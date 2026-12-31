@@ -70,7 +70,6 @@ html{scroll-padding-top:104px}
 /* ---------- sections ---------- */
 .one-sec{margin:56px 0 0}
 .one-sec .section-title{margin-top:0}
-.one-cmd{font:13px/1.6 var(--label-font);color:var(--fg-dim)}
 .one-when{font:13px/1.6 var(--label-font);color:var(--fg-dim);white-space:nowrap}
 
 /* ---------- "view more": a wooden signpost into the full page ---------- */
