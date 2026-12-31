@@ -1,4 +1,4 @@
-/* One-page home: scroll progress + active section in the nav, experience
+/* One-page home: experience
    tabs, project filters, mailto letter form, stepped reveal-on-scroll.
    Theme, boot screen, palette and footer year still come from main.js. */
 (function () {
@@ -7,32 +7,6 @@
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
   document.documentElement.classList.add('one-js');
-
-  /* ---------- scroll progress + active section ---------- */
-  var bar = $('.one-progress i');
-  var links = $$('.one-nav a');
-  /* nav links open the full pages; data-sec names the home section each one lights up for */
-  var sec = function (a) { return a.dataset.sec || a.getAttribute('href'); };
-  var sections = links.map(function (a) { return $(sec(a)); }).filter(Boolean);
-  var ticking = false;
-  function onScroll() {
-    ticking = false;
-    var h = document.documentElement;
-    var max = h.scrollHeight - h.clientHeight;
-    if (bar) bar.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, h.scrollTop / max) : 0) + ')';
-    var line = window.innerHeight * 0.35, current = sections[0];
-    sections.forEach(function (s) { if (s.offsetParent && s.getBoundingClientRect().top <= line) current = s; }); // sections hidden by the chosen class don't count
-    var last = sections[sections.length - 1];
-    if (last && last.getBoundingClientRect().top < window.innerHeight * 0.6) current = last;
-    links.forEach(function (a) {
-      var on = current && sec(a) === '#' + current.id;
-      a.classList.toggle('active', !!on);
-      if (on) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current');
-    });
-  }
-  window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
-  window.addEventListener('resize', onScroll);
-  onScroll();
 
   /* ---------- experience tabs (WAI-ARIA tabs pattern) ---------- */
   var tabs = $$('.one-tabs [role="tab"]');

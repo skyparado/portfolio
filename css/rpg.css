@@ -27,11 +27,14 @@
 .brand .logo{width:38px;height:38px;background:var(--panel);border:2px solid var(--accent-dim);box-shadow:inset 0 0 0 3px var(--bg-2);color:var(--purple)}
 .brand .logo svg{width:23px;height:23px}.brand .nm{font:600 22px/1 var(--pixel-font);letter-spacing:.02em}
 .brand small{font:13px/1.8 var(--label-font);letter-spacing:.12em;color:var(--fg-dim);margin-top:5px}
-.nav-links{gap:6px;flex-wrap:nowrap}.nav-links a{min-height:44px;padding:8px 11px;font:500 18px/1 var(--pixel-font);color:var(--fg-dim);border:2px solid transparent}
-.nav-links a svg{width:16px;height:16px}.nav-links a .key{display:none}
-.nav-links a.active{border-color:var(--accent-dim);background:var(--panel);color:var(--fg);box-shadow:inset 0 -3px var(--accent-dim)}
-.nav-links a:hover{background:var(--panel);border-color:var(--line-2);color:var(--fg)}
-.theme-btn{min-height:44px;border:2px solid var(--line);background:var(--panel);box-shadow:none;padding:8px;color:var(--fg)}
+.nav-links{gap:4px;flex-wrap:nowrap}
+/* same six links in the same places on every page; only the colour and the underline mark where you are */
+.nav-links a{position:relative;min-height:44px;padding:8px 11px;border:0;background:none;font:500 18px/1 var(--pixel-font);color:var(--fg-dim)}
+.nav-links a svg{width:16px;height:16px}
+.nav-links a:hover,.nav-links a.active{background:none;color:var(--accent)}
+.nav-links a::after{content:"";position:absolute;left:11px;right:11px;bottom:4px;height:3px;background:var(--accent);scale:0 1;transition:scale .28s var(--m-ease,ease)}
+.nav-links a.active::after{scale:1}
+.theme-btn{min-width:84px;justify-content:center;min-height:44px;border:2px solid var(--line);background:var(--panel);box-shadow:none;padding:8px;color:var(--fg)}
 /* Chapter title screens. */
 .page-banner{display:grid;grid-template-columns:minmax(0,1fr) 260px;align-items:stretch;border:3px solid var(--line-2);background:var(--panel-2);margin:0 0 32px;box-shadow:inset 0 0 0 3px var(--bg-2);overflow:hidden}
 .page-banner-copy{padding:30px 32px;align-self:center}.eyebrow,.pixel-post .eyebrow{font:13px/1.7 var(--label-font);letter-spacing:.1em;color:var(--accent)}
@@ -45,12 +48,12 @@
 .section-title>span{font:400 15px/1.6 "IBM Plex Sans",sans-serif;color:var(--fg-dim);text-align:right}
 /* Single frame language for every inventory, journal, and dialogue panel. */
 .rpg-site :is(.panel,.tile,.mission,.pcard,.ach,.cert,.org-card,.era-skills,.era-sum,.school,.log-row,.honor-item,.term,.chan,.quest-banner){border-radius:0;background:var(--panel-2);border:2px solid var(--line-2);box-shadow:inset 0 0 0 3px var(--bg-2);transition:background .25s var(--m-ease),border-color .25s var(--m-ease),transform .25s var(--m-ease)}
-.rpg-site :is(.tile,.mission,.pcard,.ach,.cert,.org-card,.log-row,.chan):hover{box-shadow:inset 0 0 0 3px var(--bg-2);border-color:var(--accent);transform:translateY(-2px)}
+.rpg-site :is(.tile,.mission,.pcard,.ach,.cert,.org-card,.log-row,.chan):hover{border-color:var(--accent)}
 .rpg-site :is(.org-card,.pcard,.cert)::before{box-shadow:none;border-radius:0;transform:none;width:6px;height:6px}
 .rpg-site .org-card::after,.rpg-site .cert .thumb:not(.pending)::before,.rpg-site .pc-holo,.rpg-site .pc-shine{display:none}
 .rpg-site :is(.btn,.gh-link,.m-more,.quest-button,.quest-motion,.quest-reset,.quest-controls button,.quest-destinations button,.deck-nav,.chip-x,.tag,.pill,.rarity,.badge,.honor-item,.school,.log-row .loc,.log-row .yr,.org-card .loc,.org-card .yr,.pc-type,.pc-art,.pc-orb,.lb img,.modal-box){border-radius:0;box-shadow:none}
 .rpg-site :is(.btn,.gh-link,.quest-button,.m-more,.quest-controls button){min-height:44px;border-width:2px;background:var(--panel);color:var(--fg)}
-.rpg-site :is(.btn,.gh-link,.quest-button):hover{box-shadow:none;transform:translateY(-2px);background:color-mix(in srgb,var(--accent) 15%,var(--panel))}
+.rpg-site :is(.btn,.gh-link,.quest-button):hover{background:color-mix(in srgb,var(--accent) 15%,var(--panel))}
 .rpg-site :is(.btn,.quest-button):active{transform:translateY(1px)}
 .rpg-site :is(.ic,.m-ico,.medal,.id-stats .ids){border-radius:0;box-shadow:none}
 .rpg-site :is(.m-sub,.pc-foot,.cert .meta .sub,.org-card .loc,.id-row .k){color:var(--fg-dim)}
@@ -82,12 +85,11 @@
 .pc-art .m-ico{border:3px double var(--type);background:var(--panel-2);box-shadow:none;border-radius:0;width:64px;height:64px}
 .pc-type,.pc-art .rarity{backdrop-filter:none;background:var(--panel-2);border-width:1px}
 .pcard .tag{font-size:13px}.pcard .status .dot{border-radius:0;box-shadow:none;animation:none}
-.pcard-tr{min-height:0!important}.rpg-site .tr-grid .pcard-tr:hover{box-shadow:inset 0 0 0 3px var(--bg-2)}
+.pcard-tr{min-height:0!important}
 /* Trophy shelves and certificate inventory. */
 .ach-grid{gap:18px}.rpg-site .ach-grid .ach{padding:24px;background:var(--panel-2);border:2px solid color-mix(in srgb,var(--achievement-color) 55%,var(--line));border-top:5px solid var(--achievement-color);box-shadow:inset 0 0 0 3px var(--bg-2);gap:17px}
 .ach-grid .ach h3{font:500 27px/1.15 var(--pixel-font);letter-spacing:0}.ach-grid .ach p{color:var(--fg-dim);font-size:14px;line-height:1.8}
-.ach-grid .ach .medal{background:var(--panel);border:2px solid var(--achievement-color);box-shadow:none;width:54px;height:54px}
-.rpg-site .ach:hover .medal{animation:none}.ach-grid .ach .unlocked{font-size:13px;background:var(--panel);padding:4px 7px}.ach-grid .ach .foot{border-top:2px dotted var(--line);font-size:13px}
+.ach-grid .ach .medal{background:var(--panel);border:2px solid var(--achievement-color);box-shadow:none;width:54px;height:54px}.ach-grid .ach .unlocked{font-size:13px;background:var(--panel);padding:4px 7px}.ach-grid .ach .foot{border-top:2px dotted var(--line);font-size:13px}
 .cert-cat{font:500 23px/1.4 var(--pixel-font);letter-spacing:0;text-transform:none;margin-top:34px}.cert-cat::before{width:10px;height:10px;transform:none;border:0;background:var(--amber)}
 .cert-grid{gap:20px;grid-template-columns:repeat(auto-fill,minmax(min(100%,245px),1fr))}
 .rpg-site .cert{padding:12px;gap:14px;background:var(--panel-2)}.cert .thumb{border:2px solid var(--line);background:var(--panel)}.cert .thumb img{object-fit:contain;transform:none!important}
@@ -96,13 +98,12 @@
 .era{margin:36px 0 54px}.era-head{background:var(--panel);padding:15px 18px;border:2px solid var(--line-2)}
 .era-head h2{font:500 30px var(--pixel-font)}.era-head .badge{font-size:13px;box-shadow:none}.era-line{height:0;margin:0 0 20px}.era-head .when{color:var(--fg-dim)}
 .era-skills{top:105px;padding:20px}.era-sum{padding:20px}.sum-nums .num{font:600 36px var(--pixel-font)}.sum-nums .lbl{font-size:14px;line-height:1.5}.sum-nums li{border-left:3px solid var(--accent-dim)}
-.org-card{padding:20px!important;gap:5px}.org-card h4{font:500 25px/1.15 var(--pixel-font)}.org-card p{font-size:14px;line-height:1.7}.org-card .role{font-size:13px;line-height:1.6}
-.rpg-site .org-card:hover{box-shadow:inset 0 0 0 3px var(--bg-2)}.honor-item{padding:14px;font-size:14px}.chip-x{padding:7px 10px;border-color:var(--line-2)}.sub-label{line-height:1.6}
+.org-card{padding:20px!important;gap:5px}.org-card h4{font:500 25px/1.15 var(--pixel-font)}.org-card p{font-size:14px;line-height:1.7}.org-card .role{font-size:13px;line-height:1.6}.honor-item{padding:14px;font-size:14px}.chip-x{padding:7px 10px;border-color:var(--line-2)}.sub-label{line-height:1.6}
 .log-row{padding:16px}.log-main .t{font-size:15px}.log-main p{font-size:14px}.rpg-site .log-row.open{box-shadow:inset 0 0 0 3px var(--bg-2)}
 /* Post office, overlays, and persistent garden. */
 .pixel-post .term{border-color:var(--accent-dim)}.pixel-post .term-bar{background:var(--panel);border-color:var(--accent-dim)}.post-letter-head h2{font:500 29px var(--pixel-font)}
 .pixel-post .chan{border-left:5px solid var(--channel);padding:17px}.pixel-post .chan .ic{background:var(--panel)}.pixel-post .post-status{border-bottom:2px solid var(--line)}
-.post-stamp{transform:none}.pixel-post .btn{font:500 19px var(--pixel-font);box-shadow:none}.pixel-post .btn:hover{box-shadow:none}
+.post-stamp{transform:none}.pixel-post .btn{font:500 19px var(--pixel-font);box-shadow:none}
 .pixel-post .field input,.pixel-post .field textarea{font-size:14px}.post-menu-title{margin-bottom:8px}
 .rpg-site .modal-box{border:3px solid var(--line-2);box-shadow:none}
 .rpg-site #palette .pal-box{border-radius:0;border:3px solid var(--line-2);box-shadow:none}.rpg-site #palette .pal-list li,.rpg-site #palette .pk{border-radius:0}
@@ -144,10 +145,6 @@
 .rpg-site .ach-grid .ach{--surface-tint:var(--achievement-color)}
 .rpg-site :is(.pcard,.org-card,.cert){--surface-tint:var(--type,var(--accent))}
 .rpg-site .pixel-post .chan{--surface-tint:var(--channel)}
-.rpg-site :is(.tile,.mission,.pcard,.cert,.org-card,.log-row,.chan):hover,
-.rpg-site .ach-grid .ach:hover,.rpg-site .tr-grid .pcard-tr:hover{
-  box-shadow:inset 0 1px var(--edge-light),inset 1px 0 var(--edge-light),inset 0 -3px var(--edge-shade),0 10px 22px -13px var(--depth-shadow);
-}
 .rpg-site :is(.btn,.gh-link,.theme-btn,.deck-nav){box-shadow:inset 0 2px var(--edge-light),inset 0 -2px var(--edge-shade)}
 .rpg-site :is(.btn,.gh-link,.theme-btn,.deck-nav):active{box-shadow:inset 0 2px var(--edge-shade)}
 .rpg-site .deck{background:linear-gradient(180deg,color-mix(in srgb,var(--bg) 82%,transparent),color-mix(in srgb,var(--panel) 60%,transparent));box-shadow:inset 0 2px 8px var(--edge-shade)}
@@ -248,7 +245,7 @@
 :root[data-theme="light"] .quest-dialog .quest-scene{border-color:#b795b0;background:#f3e5d8}
 :root[data-theme="light"] .quest-dialog .quest-preview-card{background:#e9dfe9;color:#443d50;border-color:#a786a9}
 :root[data-theme="light"] .quest-dialog :is(.quest-button,.quest-controls button,.quest-motion,.quest-reset,.quest-preview-card button){background:#fffaf2;color:#55425f;border:2px solid #aa96b5;box-shadow:inset 0 2px #ffffff}
-:root[data-theme="light"] .quest-dialog :is(.quest-button,.quest-controls button,.quest-motion,.quest-reset,.quest-preview-card button):hover{background:#e9dcec;color:#443d50;filter:none}
+:root[data-theme="light"] .quest-dialog :is(.quest-button,.quest-controls button,.quest-motion,.quest-reset,.quest-preview-card button):hover{background:#e9dcec;color:#443d50}
 :root[data-theme="light"] .quest-dialog button:disabled{color:#756b7e;background:#e7e1e6;border-color:#c5b9ca;opacity:1;cursor:default}
 :root[data-theme="light"] .quest-dialog .quest-journal [data-link]{background:#775091;color:#fffaf2;border-color:#775091;box-shadow:none}
 :root[data-theme="light"] .quest-dialog .quest-destinations button{background:color-mix(in srgb,var(--stop-color) 18%,#fffaf2);color:#443d50;border-color:color-mix(in srgb,var(--stop-color) 45%,#776580)}
@@ -263,9 +260,9 @@
 :root[data-theme="light"] .quest-dialog .quest-progress::-moz-progress-bar{background:repeating-linear-gradient(90deg,#88609e 0 12px,#e0d4e5 12px 15px)}
 
 /* Six destinations keep a comfortable target size on narrow screens. */
-@media(max-width:600px){.rpg-site .nav-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;gap:4px}.rpg-site .nav-links a{font-size:17px;min-height:40px}.rpg-site .nav-links a svg{display:block;width:14px;height:14px}}
+@media(max-width:600px){.rpg-site .nav-links{justify-content:space-between;gap:0}.rpg-site .nav-links a{flex:none;padding:7px 2px;font-size:clamp(13px,4.1vw,17px)}.rpg-site .nav-links a::after{left:2px;right:2px}}
 /* Drop the nav icons where the row is too tight to hold them. */
-@media(min-width:601px) and (max-width:860px),(min-width:1051px) and (max-width:1370px){.nav-inner{gap:14px}.nav-links a{padding:8px 7px}.nav-links a svg{display:none}}
+@media(min-width:601px) and (max-width:860px),(min-width:1051px) and (max-width:1370px){.nav-inner{gap:14px}.nav-links a{padding:8px 7px}.nav-links a::after{left:7px;right:7px}.nav-links a svg{display:none}}
 
 /* ---------- night to dawn: each section is one stretch of sky; its scenery is cut from the next section's colour ---------- */
 :root{--label-font:"IBM Plex Sans",sans-serif;--strip:180px;--px:3}

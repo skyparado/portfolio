@@ -49,7 +49,7 @@
 .experience-entry.is-now .entry-period::after{content:"\25A0  ACTIVE";margin-left:10px;border-color:var(--cyan);color:var(--cyan);animation:nb-blink 1.2s steps(2,end) infinite}
 @keyframes nb-blink{50%{opacity:.45}}
 .experience-page .notebook-page .chip-x{border:2px solid var(--paper-border);font:13px/1.6 var(--label-font);transition:transform .25s var(--m-ease)}
-.experience-page .notebook-page .chip-x:hover{transform:translateY(-2px);border-color:var(--accent)}
+.experience-page .notebook-page .chip-x:hover{border-color:var(--accent)}
 @media(max-width:600px){.notebook-tabs a{font-size:14px}.notebook-chapter-heading .chapter-title{font-size:28px}.notebook-chapter-heading .chapter-date{margin-left:0}}
 @media(prefers-reduced-motion:reduce){.chip-x{transition:none!important;transform:none!important}.experience-entry.is-now .entry-period::after{animation:none}}
 
@@ -60,7 +60,6 @@
 .org-filter button{position:relative;display:grid;place-items:center;min-width:56px;min-height:60px;padding:0;border:0;border-radius:0;background:none;color:var(--fg);font:500 18px/1.2 var(--pixel-font);cursor:pointer}
 /* the logo files carry their own outline; the stand-in pixel icons get a matching one here */
 .org-filter :is(.org-logo,[data-item]){display:block;width:auto;height:52px;max-width:78px;transition:scale .25s var(--m-spring)}
-.org-filter button[aria-label]:hover :is(.org-logo,[data-item]){scale:1.1}
 :is(.org-filter,.sum-tiles,.entry-heading) [data-item]>svg{filter:drop-shadow(1.5px 0 #f6f0e6) drop-shadow(-1.5px 0 #f6f0e6) drop-shadow(0 1.5px #f6f0e6) drop-shadow(0 -1.5px #f6f0e6)}
 [data-theme="light"] :is(.org-filter,.sum-tiles,.entry-heading) :is(.org-logo,[data-item]){filter:drop-shadow(0 1px 1.5px #39344899)}
 .org-filter [data-item]{width:46px;height:46px}.org-filter svg{display:block;width:100%;height:100%}
@@ -107,7 +106,6 @@
 .experience-page .notebook-page .entry-heading{display:grid;grid-template-columns:var(--logo) minmax(0,1fr);column-gap:18px;align-items:start}
 .entry-heading>:is(.org-logo,[data-item]){grid-column:1;grid-row:1/6;place-self:start center;display:block;width:auto;height:auto;max-width:var(--logo);max-height:66px;transition:scale .28s var(--m-spring),rotate .28s var(--m-spring)}
 .entry-heading>[data-item]{width:52px}
-.experience-entry:hover .entry-heading>:is(.org-logo,[data-item]){scale:1.08;rotate:-3deg}
 .experience-page .notebook-page .entry-heading h4{grid-column:2;grid-row:2;margin:0;font:600 23px/1.25 var(--pixel-font);transition:color .2s ease}
 .experience-page .notebook-page .experience-entry:is(:hover,.is-open):has(.entry-peek) h4{color:var(--accent)}
 .entry-result{color:var(--amber)}

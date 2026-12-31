@@ -1,4 +1,4 @@
-/* Class views. The home page shows the All-Rounder view; the class button in the nav opens the picker,
+/* Class views. The home page shows the All-Rounder view; the "change class" button opens the picker,
    and a pick is saved and shapes the home view until changed. */
 (function () {
   'use strict';
@@ -7,7 +7,6 @@
   if (!gate) return;
   var cards = [].slice.call(gate.querySelectorAll('.cls-card'));
   var sheets = [].slice.call(document.querySelectorAll('.cls-sheet'));
-  var navName = document.getElementById('clsNavName');
   var opener = null;
 
   function load() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
@@ -15,13 +14,9 @@
   function valid(k) { return cards.some(function (c) { return c.dataset.cls === k; }); }
 
   function apply(k) {
-    var name = 'class';
-    sheets.forEach(function (s) { var on = s.dataset.cls === k; s.hidden = !on; if (on) name = s.dataset.name; });
+    sheets.forEach(function (s) { var on = s.dataset.cls === k; s.hidden = !on; });
     var picked = valid(load()); // first-time visitors have no "last pick" to show
     cards.forEach(function (c) { c.classList.toggle('is-current', picked && c.dataset.cls === k); });
-    if (navName) navName.textContent = name;
-    var icon = document.querySelector('.cls-switch [data-item]'), sprite = document.querySelector('.cls-sheet:not([hidden]) .cls-sprite svg');
-    if (icon && sprite) icon.innerHTML = sprite.outerHTML; // nav shows the chosen class's sprite
     document.body.dataset.cls = k;
     // if the open experience chapter was just hidden, fall back to Work
     var tab = document.querySelector('.one-tabs [role="tab"][aria-selected="true"]');

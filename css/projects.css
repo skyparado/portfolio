@@ -16,7 +16,6 @@
 .work-banner::after{content:"";position:absolute;bottom:20px;left:50%;width:96px;height:5px;margin-left:-48px;background:color-mix(in srgb,var(--project-color) 45%,var(--line))}
 .work-banner [data-item]{display:block;position:relative;z-index:1;width:88px;transition:transform .25s var(--m-ease)}
 .work-banner [data-item]>svg{display:block;width:100%;height:auto}
-.work-card:hover .work-banner [data-item]{transform:translateY(-7px)}
 .work-card-small{--pad:22px}
 .work-card-small .work-banner{height:110px;margin-bottom:18px}
 .work-card-small .work-banner [data-item]{width:64px}
@@ -26,7 +25,7 @@
 .work-shot{display:block;width:calc(100% + 2*var(--pad));max-width:none;height:auto;aspect-ratio:16/10;margin:0 calc(-1*var(--pad)) 22px;object-fit:contain;background:#0d1117;border-bottom:3px solid var(--line-2)}
 .work-card-small .work-shot{margin-bottom:18px}
 @media(max-width:600px){.work-card,.work-card-small{--pad:20px}}
-@media(prefers-reduced-motion:reduce){.work-banner [data-item]{transition:none}.work-card:hover .work-banner [data-item]{transform:none}}
+@media(prefers-reduced-motion:reduce){.work-banner [data-item]{transition:none}}
 .work-card[data-category="security"]{--project-color:var(--amber)}
 .work-card[data-category="network"]{--project-color:var(--cyan)}
 .work-card[data-category="ai"]{--project-color:var(--pink,var(--purple))}
