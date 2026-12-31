@@ -4,8 +4,8 @@
   /* ---------- pixel items ----------
      Each item is a 12 x 12 grid; a letter is one pixel of that colour and '.' is empty.
      <i data-item="name"></i> anywhere on the page becomes that drawing. */
-  var INK = { G: '#edc778', g: '#bb864f', P: '#e7a8c6', p: '#9b729c', A: '#a9d8db', a: '#648da1', L: '#c9bfdc', l: '#9a829d',
-              M: '#a9d4bd', m: '#587c77', W: '#fff0dc', D: '#75658a', B: '#d9ab7a', b: '#9a6f47' };
+  var INK = { G: '#f5dc9a', g: '#cfa677', P: '#e7a8c6', p: '#9b729c', A: '#a9d8db', a: '#648da1', L: '#c9bfdc', l: '#9a829d',
+              M: '#a9d4bd', m: '#587c77', W: '#fff0dc', D: '#75658a', B: '#e8c6a0', b: '#b58e6c' };
   var ITEMS = {
     web:     ['............', '.llllllllll.', '.lPlGlMllll.', '.llllllllll.', '.lWWWWWWWWl.', '.lWLLLLWAAl.', '.lWWWWWWAAl.', '.lWLLLWWAAl.', '.lWWWWWWWWl.', '.lWLLLLLLWl.', '.llllllllll.', '............'],
     ai:      ['.....pp.....', '.....pp.....', '..PPPPPPPP..', '..PWWPPWWP..', '..PWDPPWDP..', '..PPPPPPPP..', '.pPPDDDDPPp.', '..PPPPPPPP..', '....pppp....', '..PPPPPPPP..', '..PWPPPPGP..', '..PPPPPPPP..'],

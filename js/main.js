@@ -160,14 +160,14 @@
       padding:16px 18px;font-size:14px;outline:none}
     .pal-list{list-style:none;margin:0;padding:6px;max-height:44vh;overflow:auto}
     .pal-list li{display:flex;align-items:center;gap:12px;padding:11px 13px;border-radius:8px;cursor:pointer}
-    .pal-list li .pt{font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--fg)}
-    .pal-list li .pd{font-size:11.5px;color:var(--fg-dim);margin-left:2px}
-    .pal-list li .pk{margin-left:auto;font-family:"JetBrains Mono",monospace;font-size:10px;color:var(--comment);
+    .pal-list li .pt{font-size:13px;color:var(--fg)}
+    .pal-list li .pd{font-size:13px;color:var(--fg-dim);margin-left:2px}
+    .pal-list li .pk{margin-left:auto;font-size:13px;color:var(--comment);
       border:1px solid var(--line);border-radius:4px;padding:1px 6px}
     .pal-list li.sel,.pal-list li:hover{background:color-mix(in srgb,var(--accent) 12%,transparent)}
     .pal-list li.sel .pt{color:var(--accent)}
     .pal-foot{display:flex;gap:16px;justify-content:center;padding:10px;border-top:1px solid var(--line);
-      font-size:10.5px;color:var(--comment)}`;
+      font-size:13px;color:var(--comment)}`;
   document.head.appendChild(palStyle);
   const palInput = $('.pal-input', pal), palList = $('.pal-list', pal);
   let sel = 0, filtered = pages;
@@ -286,39 +286,72 @@
     row.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } });
   });
 
-  /* ---------- certificate lightbox ---------- */
-  const lb = $('#lb');
-  if (lb) {
-    const lbImg = $('img', lb), lbCap = $('.cap', lb);
-    const cards = $$('.cert');
-    let idx = -1;
-    const show = (i) => {
-      idx = (i + cards.length) % cards.length;
-      const c = cards[idx];
-      lbImg.src = c.dataset.full;
-      lbImg.alt = c.dataset.cap || '';
-      lbCap.innerHTML = c.dataset.cap ? `<b>&#9873;</b> ${c.dataset.cap}` : '';
-      lb.classList.add('open');
-      lb.setAttribute('aria-hidden', 'false');
-      document.body.style.overflow = 'hidden';
-    };
-    const close = () => {
-      lb.classList.remove('open');
-      lb.setAttribute('aria-hidden', 'true');
-      document.body.style.overflow = '';
-    };
-    cards.forEach((c, i) => c.addEventListener('click', () => show(i)));
-    $('.x', lb).addEventListener('click', close);
-    $('.prev', lb).addEventListener('click', e => { e.stopPropagation(); show(idx - 1); });
-    $('.next', lb).addEventListener('click', e => { e.stopPropagation(); show(idx + 1); });
-    lb.addEventListener('click', e => { if (e.target === lb) close(); });
-    document.addEventListener('keydown', e => {
-      if (!lb.classList.contains('open')) return;
-      if (e.key === 'Escape') close();
-      else if (e.key === 'ArrowRight') show(idx + 1);
-      else if (e.key === 'ArrowLeft') show(idx - 1);
-    });
-  }
+  /* ---------- picture viewer: trophies, certificates, journal and project pictures ---------- */
+  const words = (root, sel) => { const n = root && $(sel, root); return n ? n.textContent.trim() : ''; };
+  const PICS = [ // [what is clicked, the group the arrows move through, what to show]
+    ['.trophy-slot', '.trophy-gallery', el => {
+      const info = $$('.trophy-info', el.closest('.trophy-case'))[$$('.trophy-slot', el.parentElement).indexOf(el)];
+      return { src: el.dataset.full, art: $('svg', el), title: words(info, 'h3'), meta: $$('.trophy-info-meta span', info).map(s => s.textContent).join(' · '), text: words(info, 'p') };
+    }],
+    ['.cert', 'main', el => ({ src: el.dataset.full, alt: $('img', el).alt, title: el.dataset.cap, meta: el.dataset.cap.includes(words(el, '.yr')) ? '' : words(el, '.yr') })],
+    ['.entry-photos a', '.entry-photos', el => { const card = el.closest('.experience-entry'); return { src: el.href, title: words(card, 'h4'), meta: words(card, '.entry-period'), text: $('img', el).alt }; }],
+    ['.sum-certs a', '.sum-certs', el => ({ src: el.href, title: el.textContent, meta: words(el.closest('div'), 'h4') })],
+    ['.quest-events img', '.quest-events', el => { const li = el.closest('li'); return { src: el.src, title: words(li, 'h3'), meta: words(li, '.quest-date'), text: el.alt }; }],
+    ['.zd-shot img', '.zd-shot', el => ({ src: el.src, alt: el.alt, title: words(el.closest('.zd'), 'h3'), text: words(el.closest('.zd'), '.zd-lead') })]
+  ];
+  let viewer, group, at, kind;
+  const showPic = i => {
+    at = (i + group.length) % group.length;
+    const pic = kind[2](group[at]), stage = $('.pic-stage', viewer);
+    if (pic.src) { const img = new Image(); img.src = pic.src; img.alt = pic.alt || pic.title; stage.replaceChildren(img); }
+    else stage.replaceChildren(pic.art.cloneNode(true));
+    $('.pic-meta', viewer).textContent = pic.meta || '';
+    $('.pic-title', viewer).textContent = pic.title;
+    $('.pic-text', viewer).textContent = pic.text || '';
+  };
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  const glide = (node, frames, duration) => calm.matches ? null : node.animate(frames, { duration, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'backwards' });
+  const slidePic = step => { showPic(at + step); glide($('.pic-stage', viewer).firstChild, [{ opacity: 0, translate: step * 40 + 'px 0' }, { opacity: 1, translate: '0 0' }], 300); };
+  const flyPic = el => { // the picture grows out of the thumbnail that was clicked
+    const node = $('.pic-stage', viewer).firstChild, from = ($('img, svg', el) || el).getBoundingClientRect();
+    const run = () => { const to = node.getBoundingClientRect(); if (from.width && to.width) glide(node, [{ transformOrigin: '0 0', transform: `translate(${from.left - to.left}px,${from.top - to.top}px) scale(${from.width / to.width},${from.height / to.height})`, opacity: .4 }, { transformOrigin: '0 0', transform: 'none', opacity: 1 }], 380); };
+    if (node.decode) node.decode().then(run, () => {}); else run();
+  };
+  const closePic = () => {
+    if (calm.matches) return viewer.close();
+    viewer.classList.add('is-closing');
+    setTimeout(() => { viewer.classList.remove('is-closing'); viewer.close(); }, 190);
+  };
+  const openPic = (el, k) => {
+    if (!viewer) {
+      viewer = document.createElement('dialog');
+      viewer.className = 'pic-view';
+      viewer.setAttribute('aria-labelledby', 'pic-title');
+      viewer.innerHTML = '<button class="x" type="button" aria-label="Close">&times;</button><button class="arw prev" type="button" aria-label="Previous picture">&#8249;</button><div class="pic-stage"></div><button class="arw next" type="button" aria-label="Next picture">&#8250;</button><div class="pic-cap" aria-live="polite"><span class="pic-meta"></span><strong class="pic-title" id="pic-title"></strong><p class="pic-text"></p></div>';
+      document.body.append(viewer);
+      viewer.addEventListener('click', e => {
+        if (e.target.closest('.prev')) slidePic(-1);
+        else if (e.target.closest('.next')) slidePic(1);
+        else if (!e.target.closest('img,.pic-cap')) closePic();
+      });
+      viewer.addEventListener('cancel', e => { e.preventDefault(); closePic(); });
+      viewer.addEventListener('keydown', e => {
+        e.stopPropagation(); // page shortcuts and the project card underneath stay quiet
+        if (group.length > 1 && e.key === 'ArrowRight') slidePic(1);
+        else if (group.length > 1 && e.key === 'ArrowLeft') slidePic(-1);
+      });
+    }
+    kind = k;
+    group = $$(k[0], el.closest(k[1]));
+    viewer.classList.toggle('is-single', group.length < 2);
+    showPic(group.indexOf(el));
+    viewer.showModal();
+    flyPic(el);
+  };
+  document.addEventListener('click', e => {
+    if (e.ctrlKey || e.metaKey || e.shiftKey) return; // still opens in a new tab
+    for (const k of PICS) { const el = e.target.closest(k[0]); if (el) { e.preventDefault(); return openPic(el, k); } }
+  });
 
   /* ---------- footer year / hint ---------- */
   $$('[data-year]').forEach(el => el.textContent = new Date().getFullYear());

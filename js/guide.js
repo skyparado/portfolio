@@ -57,8 +57,8 @@
 
     { id: 'certs', chip: 'Certifications',
       keywords: ['cert', 'certs', 'certificate', 'certificates', 'certification', 'certifications', 'isc2', 'cc', 'vapt', 'credential', 'credentials', 'pentest', 'penetration'],
-      reply: "Sky holds the ISC2 Certified in Cybersecurity (CC) certification, valid through November 2029, and became a Junior VAPT Practitioner in August 2026: recon, enumeration, controlled exploitation, privilege escalation, CVSS v3.1 scoring and technical reporting. In December 2026 Sky completed SOC Analyst, Ethical Hacking and Machine Learning internships. The trophy room has all 30 certificates.",
-      actions: [{ label: 'Show me', go: '#trophies' }, { label: 'All 30 →', href: 'certs.html' }], next: ['CTF wins', 'Skills'] },
+      reply: "Sky holds the ISC2 Certified in Cybersecurity (CC) certification, valid through November 2029, and became a Junior VAPT Practitioner in August 2026: recon, enumeration, controlled exploitation, privilege escalation, CVSS v3.1 scoring and technical reporting. In December 2026 Sky completed SOC Analyst, Ethical Hacking and Machine Learning internships. The trophy room has all 31 certificates.",
+      actions: [{ label: 'Show me', go: '#trophies' }, { label: 'All 31 →', href: 'certs.html' }], next: ['CTF wins', 'Skills'] },
 
     { id: 'experience', chip: 'Experience',
       keywords: ['experience', 'work', 'job', 'jobs', 'hackercup', 'hacker cup', 'lscs', 'techbiz', 'nexlevr', 'flyrank', 'soc', 'ahead', 'good trade', 'dataannotation', 'csg', 'archers', 'president', 'computer society', 'org', 'orgs', 'organization', 'organizations', 'officer', 'roles', 'role', 'uratex', 'immersion'],
@@ -104,7 +104,7 @@
       actions: [{ label: 'Show me', go: '#classes' }], next: ['Experience', 'Skills'] },
 
     { id: 'site', keywords: ['this site', 'website', 'this page', 'pages', 'navigate', 'trophy room', 'skill garden', 'journal', 'workshop', 'explore'],
-      reply: "This page is the quick tour. For more: the Workshop has every project, the Trophy Room has all 30 certificates, the Journal covers roles, events and competitions from junior high on, and the Skill Garden is an interactive toolkit.",
+      reply: "This page is the quick tour. For more: the Workshop has every project, the Trophy Room has all 31 certificates, the Journal covers roles, events and competitions from junior high on, and the Skill Garden is an interactive toolkit.",
       actions: [{ label: 'Trophy room', href: 'certs.html' }, { label: 'Journal', href: 'experience.html' }, { label: 'Skill garden', href: 'skills.html' }], next: ['Projects', 'Hire Sky'] },
     { id: 'secret', keywords: ['secret', 'easter egg', 'hidden', 'parado world', 'map', 'game', 'konami', 'cheat'],
       reply: "Psst... there's a little world hidden on this site. Old-school gamers know the code (think up, up, down, down...). Or tap my heart logo on the home page a few times. 🤫",
@@ -471,6 +471,7 @@
   if (state.open && !MOBILE.matches) open();
   if (!state.greeted && !state.log.length) {
     badge.hidden = false;
+    if (!document.getElementById('trophies')) return; // the speech bubble only greets on the home page, so it never covers a page's content
     setTimeout(function () { if (panel.hidden && !state.greeted) bubble.hidden = false; }, 3500);
   }
 })();
