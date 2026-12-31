@@ -1,7 +1,7 @@
 /* Scrapbook: every group of cards is one of four paper styles. Put class="scrap" and one of these on the group:
    scrap-string (photos pegged to a line), scrap-stick (sticker sheet), scrap-stamp (stamps, or ticket stubs for
-   jobs and events), scrap-collage (patterned paper and tape; add has-lead for one big card).
-   style="--n:5" sets how many fit in a row on a wide screen. Cards show a picture and a name; the rest opens on click. */
+   jobs and events), scrap-collage (patterned paper and tape).
+   style="--n:5" sets how many fit in a row on a wide screen. Pictures stay small everywhere and open bigger on click. Cards show a picture and a name; the rest opens on click. */
 
 /* ---------- words that wait for a click (still shown when scripts are off) ---------- */
 @media not (scripting:none){
@@ -53,6 +53,9 @@
 .rpg-site .scrap .entry-work li{font-size:15px;line-height:1.6}
 .rpg-site .scrap .is-open .entry-work>div{padding:0 8px 6px}
 .rpg-site .scrap>.is-open{width:min(100%,calc(var(--w)*2 + var(--gap)))}
+/* small everywhere: only ticket stubs and an opened Journal entry are wider */
+.rpg-site .scrap:not(.scrap-stamp:is(.org-grid,.one-timeline))>:not(.is-open){max-width:200px}
+.cls-quests{grid-template-columns:repeat(auto-fit,minmax(130px,1fr));max-width:636px}
 /* pictures fill a square; certificates and icons stay whole */
 .rpg-site .scrap:not(.scrap-stick) :is(.work-shot,.one-pic,.thumb){position:relative;display:block;width:100%;max-width:none;height:auto;aspect-ratio:1;margin:0 0 10px;border:0;object-fit:cover;object-position:left top;background:#fff}
 .rpg-site .scrap .one-pic{overflow:visible}
@@ -126,10 +129,6 @@
 .rpg-site .scrap-collage .entry-role{width:100%;margin:0;padding:2px 8px 8px;background:#fff}
 .rpg-site .scrap-collage .is-open .entry-work{background:#fff}
 .rpg-site .scrap-collage>li>div{margin-top:auto;padding:8px;background:#fff}
-.rpg-site .scrap-collage.has-lead:not(:has(>:first-child[hidden])){display:grid;grid-template-columns:2fr 1fr 1fr}
-.rpg-site .scrap-collage.has-lead:not(:has(>:first-child[hidden]))>*{width:auto}
-.rpg-site .scrap-collage.has-lead:not(:has(>:first-child[hidden]))>:first-child{grid-row:span 2}
-.rpg-site .scrap-collage.has-lead:not(:has(>:first-child[hidden]))>:first-child .work-shot{flex:1;min-height:0;aspect-ratio:auto}
 
 /* letters and contact cards get an airmail edge; skills sit on a sticker sheet */
 .rpg-site .pixel-post .term::before,.rpg-site .one-sec .term::before{content:"";display:block;height:10px;background:repeating-linear-gradient(-45deg,#f7b9cd 0 14px,#fff 14px 28px,#b9cdf3 28px 42px,#fff 42px 56px)}
@@ -148,9 +147,6 @@
 @media(max-width:760px){
   .rpg-site .scrap{--c:min(var(--n,4),3);--gap:18px}
   .rpg-site .scrap-stamp{padding:30px 16px}.rpg-site .scrap-collage{padding:28px 18px}.rpg-site .scrap-stick{padding:62px 16px 28px}
-  .rpg-site .scrap-collage.has-lead:not(:has(>:first-child[hidden])){grid-template-columns:1fr 1fr}
-  .rpg-site .scrap-collage.has-lead:not(:has(>:first-child[hidden]))>:first-child{grid-area:auto/1/auto/-1}
-  .rpg-site .scrap-collage.has-lead:not(:has(>:first-child[hidden]))>:first-child .work-shot{flex:none;aspect-ratio:16/10}
 }
 @media(max-width:560px){
   .rpg-site .scrap{--c:2;--gap:16px}
