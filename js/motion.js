@@ -42,23 +42,9 @@
   }
   document.body.appendChild(motes);
 
-  // every few seconds a random visible icon or sticker does a little wiggle
-  var WIGGLE = '[data-item], .work-icon, .trophy-object, .one-sticker, .cls-sprite, .tag';
-  setInterval(function () {
-    if (document.hidden) return;
-    var seen = [].filter.call(document.querySelectorAll(WIGGLE), function (el) {
-      var r = el.getBoundingClientRect();
-      return r.width && r.bottom > 0 && r.top < innerHeight && !el.closest('dialog:not([open]), [hidden]');
-    });
-    var el = seen[Math.floor(Math.random() * seen.length)];
-    if (!el) return;
-    el.classList.remove('m-wiggle'); void el.offsetWidth; el.classList.add('m-wiggle');
-    el.addEventListener('animationend', function () { el.classList.remove('m-wiggle'); }, { once: true });
-  }, 2200);
-
   // cursor trail: small pixels pop off the pointer as it moves (mouse only, throttled)
   if (matchMedia('(pointer: fine)').matches) {
-    var COLORS = ['var(--accent)', 'var(--cyan)', 'var(--amber)', 'var(--purple)'], last = 0;
+    var COLORS = ['#fff', '#f9c9dc', '#fbe6b0', '#d9c6f5'], last = 0;
     document.addEventListener('pointermove', function (e) {
       var now = e.timeStamp;
       if (now - last < 40 || e.target.closest('p, h1, h2, h3, h4, li, a, button, input, textarea, article, dialog')) return; // never over things to read

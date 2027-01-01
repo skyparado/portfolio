@@ -132,11 +132,11 @@
   /* ---------- COMMAND PALETTE (Ctrl/Cmd + K) ---------- */
   const pages = [
     { t: 'Home',       d: 'character sheet & overview', u: 'index.html',      k: '1' },
-    { t: 'Projects',   d: 'missions & builds',          u: 'projects.html',   k: '2' },
-    { t: 'Certs',      d: 'achievements unlocked',      u: 'certs.html',      k: '3' },
-    { t: 'Experience', d: 'campaign log',               u: 'experience.html', k: '4' },
-    { t: 'Contact',    d: 'open an uplink',             u: 'contact.html',    k: '5' },
-    { t: 'Skills', d: 'search the skill garden', u: 'skills.html', k: '6' },
+    { t: 'Experience', d: 'campaign log',               u: 'experience.html', k: '2' },
+    { t: 'Projects',   d: 'missions & builds',          u: 'projects.html',   k: '3' },
+    { t: 'Skills', d: 'search the skill garden', u: 'skills.html', k: '4' },
+    { t: 'Certs',      d: 'achievements unlocked',      u: 'certs.html',      k: '5' },
+    { t: 'Contact',    d: 'open an uplink',             u: 'contact.html',    k: '6' },
     { t: 'Toggle theme', d: 'switch night / light',     act: () => setTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark') },
     { t: 'GitHub',     d: 'github.com/skyparado',       u: 'https://github.com/skyparado', ext: true },
   ];
@@ -208,7 +208,7 @@
     if (e.ctrlKey || e.metaKey || e.altKey) return;
     const tag = (e.target.tagName || '').toLowerCase();
     if (tag === 'input' || tag === 'textarea' || pal.classList.contains('open')) return;
-    const map = { '1': 'index.html', '2': 'projects.html', '3': 'certs.html', '4': 'experience.html', '5': 'contact.html', '6': 'skills.html' };
+    const map = { '1': 'index.html', '2': 'experience.html', '3': 'projects.html', '4': 'skills.html', '5': 'certs.html', '6': 'contact.html' };
     if (map[e.key]) window.location.href = map[e.key];
     if (e.key === '?') toast('shortcuts: 1-6 pages · Ctrl+K palette · T theme');
     if (e.key.toLowerCase() === 't') setTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');

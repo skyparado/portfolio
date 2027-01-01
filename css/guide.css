@@ -31,7 +31,7 @@
   touch-action:manipulation;
 }
 .guide-launch svg{width:40px;height:40px}
-@media (hover:hover){.guide-launch:hover{transform:translateY(-3px);border-color:var(--g-pink)}}
+@media (hover:hover){.guide-launch:hover{border-color:var(--g-pink)}}
 .guide-launch:active{transform:scale(.96)}
 .guide.is-open .guide-launch{border-color:var(--g-pink)}
 .guide-badge{

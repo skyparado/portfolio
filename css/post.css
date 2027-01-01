@@ -12,7 +12,6 @@
 
 /* the stamp: tilts on hover, thunks down when the letter is sent */
 .pixel-post .post-stamp{transform:rotate(4deg);transition:transform .25s var(--m-ease)}
-.pixel-post .post-letter-head:hover .post-stamp{transform:rotate(-6deg) translateY(-3px)}
 .pixel-post .term.is-ready .post-stamp{color:var(--amber)}
 .pixel-post .term.is-sent .post-stamp{animation:post-thunk .6s steps(5,end)}
 @keyframes post-thunk{0%{transform:scale(2.2) rotate(-18deg);opacity:.2}60%{transform:scale(.9) rotate(4deg);opacity:1}100%{transform:rotate(4deg)}}
@@ -34,9 +33,7 @@
 .pixel-post .chan .k{font:700 13px/1.6 var(--label-font);letter-spacing:.12em;text-transform:uppercase;color:var(--fg-dim)}
 .pixel-post .chan .v{font:600 16px/1.5 "IBM Plex Sans",sans-serif;color:var(--fg)}
 .pixel-post .chan .arrow{transition:transform .25s var(--m-ease)}
-.rpg-site .pixel-post a.chan:hover{transform:translateX(6px);background:var(--panel);border-color:var(--channel,var(--accent))}
-.pixel-post a.chan:hover .ic [data-item]{transform:translateY(-4px) rotate(-6deg)}
-.pixel-post a.chan:hover .arrow{transform:translate(3px,-3px)}
+.rpg-site .pixel-post a.chan:hover{background:var(--panel);border-color:var(--channel,var(--accent))}
 
 @media (prefers-reduced-motion:reduce){
   .pixel-post .post-stamp,.pixel-post .chan,.pixel-post .chan *,.post-meter i{transition:none!important;animation:none!important}

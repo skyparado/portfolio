@@ -57,11 +57,11 @@
 
     { id: 'certs', chip: 'Certifications',
       keywords: ['cert', 'certs', 'certificate', 'certificates', 'certification', 'certifications', 'isc2', 'cc', 'vapt', 'credential', 'credentials', 'pentest', 'penetration'],
-      reply: "Sky holds the ISC2 Certified in Cybersecurity (CC) certification, valid through November 2029, and became a Junior VAPT Practitioner in August 2026: recon, enumeration, controlled exploitation, privilege escalation, CVSS v3.1 scoring and technical reporting. In December 2026 Sky completed SOC Analyst, Ethical Hacking and Machine Learning internships. The trophy room has all 31 certificates.",
-      actions: [{ label: 'Show me', go: '#trophies' }, { label: 'All 31 →', href: 'certs.html' }], next: ['CTF wins', 'Skills'] },
+      reply: "Sky holds the ISC2 Certified in Cybersecurity (CC) certification, valid through November 2029, and became a Junior VAPT Practitioner in August 2026: recon, enumeration, controlled exploitation, privilege escalation, CVSS v3.1 scoring and technical reporting. In December 2026 Sky completed SOC Analyst, Ethical Hacking and Machine Learning internships. The trophy room has all 29 certificates.",
+      actions: [{ label: 'Show me', go: '#trophies' }, { label: 'All 29 →', href: 'certs.html' }], next: ['CTF wins', 'Skills'] },
 
     { id: 'experience', chip: 'Experience',
-      keywords: ['experience', 'work', 'job', 'jobs', 'hackercup', 'hacker cup', 'lscs', 'techbiz', 'nexlevr', 'flyrank', 'soc', 'ahead', 'good trade', 'dataannotation', 'csg', 'archers', 'president', 'computer society', 'org', 'orgs', 'organization', 'organizations', 'officer', 'roles', 'role', 'uratex', 'immersion'],
+      keywords: ['experience', 'work', 'job', 'jobs', 'hackercup', 'hacker cup', 'techbiz', 'nexlevr', 'flyrank', 'soc', 'ahead', 'good trade', 'dataannotation', 'csg', 'archers', 'president', 'org', 'orgs', 'organization', 'organizations', 'officer', 'roles', 'role', 'uratex', 'immersion'],
       reply: "Now: IT and Web Maintenance Intern at AHEAD Tutorial and Review Center, and Lead Web Developer at The Good Trade PH, automating their merchant applications with Google Apps Script. Finished in December 2026: internships in SOC analysis and ethical hacking at TechBiz Security, AI application security at NEXLEVR and machine learning at FlyRank, plus AI training work at DataAnnotation. On campus: President of the Information Security Organization, Web Developer for the Computer Studies Government, and Assistant Manager at DLSU Archers Consulting Group. Sky is also a member of CyberPH, the Global Digital Forensics Association, Greyhawk Manila and For Girls Who Build PH.",
       actions: [{ label: 'Show me', go: '#experience' }, { label: 'Full journal', href: 'experience.html' }], next: ['Education', 'Leadership'] },
 
@@ -104,7 +104,7 @@
       actions: [{ label: 'Show me', go: '#classes' }], next: ['Experience', 'Skills'] },
 
     { id: 'site', keywords: ['this site', 'website', 'this page', 'pages', 'navigate', 'trophy room', 'skill garden', 'journal', 'workshop', 'explore'],
-      reply: "This page is the quick tour. For more: the Workshop has every project, the Trophy Room has all 31 certificates, the Journal covers roles, events and competitions from junior high on, and the Skill Garden is an interactive toolkit.",
+      reply: "This page is the quick tour. For more: the Workshop has every project, the Trophy Room has all 29 certificates, the Journal covers roles, events and competitions from junior high on, and the Skill Garden is an interactive toolkit.",
       actions: [{ label: 'Trophy room', href: 'certs.html' }, { label: 'Journal', href: 'experience.html' }, { label: 'Skill garden', href: 'skills.html' }], next: ['Projects', 'Hire Sky'] },
     { id: 'secret', keywords: ['secret', 'easter egg', 'hidden', 'parado world', 'map', 'game', 'konami', 'cheat'],
       reply: "Psst... there's a little world hidden on this site. Old-school gamers know the code (think up, up, down, down...). Or tap my heart logo on the home page a few times. 🤫",

@@ -6,7 +6,7 @@
 .quest-mini{font-size:36px;color:var(--accent);text-shadow:3px 3px 0 var(--accent-dim)}
 .quest-button,.quest-controls button,.quest-destinations button,.quest-reset{font:14px var(--label-font);border:2px solid var(--accent-dim);background:var(--panel-2);color:var(--fg);padding:10px 13px;cursor:pointer;border-radius:0;text-decoration:none;min-height:44px}
 .quest-launch{margin-left:auto;white-space:nowrap;background:var(--accent);color:var(--bg);font-weight:700;box-shadow:4px 4px 0 var(--accent-dim)}
-.quest-button:hover,.quest-controls button:hover,.quest-destinations button:hover,.quest-reset:hover{border-color:var(--accent);filter:brightness(1.15)}
+.quest-button:hover,.quest-controls button:hover,.quest-destinations button:hover,.quest-reset:hover{border-color:var(--accent)}
 .quest-banner :focus-visible,.quest-dialog :focus-visible{outline:3px solid var(--cyan);outline-offset:4px}
 body.quest-playing{overflow:hidden}
 .quest-dialog{--accent:#c5a7ff;--accent-dim:#6b509b;--panel-2:#192233;--fg:#edf0ff;--fg-dim:#bac3d9;box-sizing:border-box;width:min(1020px,calc(100% - 28px));max-height:calc(100dvh - 28px);padding:24px;color:var(--fg);background:#101725;border:3px solid #8f71c0;box-shadow:8px 8px 0 #080c16;font:14px/1.7 var(--label-font)}
@@ -84,13 +84,10 @@ body::after{background:repeating-linear-gradient(0deg,transparent 0 5px,rgba(0,0
 .quest-motion{font:13px var(--label-font);cursor:pointer;min-height:44px;padding:8px 10px;color:var(--fg-dim);background:var(--panel-2);border:2px solid var(--line-2);white-space:nowrap}
 .quest-map{position:relative}
 .quest-map::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,transparent 0 5px,#070e1b18 5px 6px)}
-.quest-destinations button:hover{transform:translateX(3px)}
 .quest-progress::-webkit-progress-value{background:repeating-linear-gradient(90deg,#b899ff 0 12px,#263148 12px 15px)}
 .quest-progress::-moz-progress-bar{background:repeating-linear-gradient(90deg,#b899ff 0 12px,#263148 12px 15px)}
 @media(hover:hover){
-  :is(.tile,.mission,.ach,.cert,.log-row):hover{transform:translate(-3px,-3px);box-shadow:7px 7px 0 var(--accent-dim);border-color:var(--accent)}
-  :is(.btn,.theme-btn,.quest-button):hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--accent-dim)}
-  .ach:hover .medal,.tile:hover .ic,.mission:hover .m-ico{animation:pixel-float .8s steps(3,end) infinite}
+  :is(.tile,.mission,.ach,.cert,.log-row):hover{border-color:var(--accent)}
 }
 @keyframes pixel-drift{from{transform:translateY(0)}to{transform:translateY(64px)}}
 @keyframes pixel-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
@@ -166,7 +163,7 @@ html:has(.sky-walkway){scroll-padding-bottom:calc(146px + env(safe-area-inset-bo
 .garden-social{position:relative;display:flex;align-items:center;flex-direction:column;gap:4px;min-width:46px;min-height:58px;padding:0;border:0;background:none;color:#f6e8ec;text-decoration:none;font:13px/1.3 var(--label-font);cursor:pointer}
 .garden-icon{display:grid;place-items:center;width:35px;height:33px;border:2px solid var(--social-color);background:#343347;box-shadow:none;color:var(--social-color);transition:transform .25s var(--m-ease),background .18s}
 .garden-icon svg{width:21px;height:21px;fill:currentColor}
-.garden-social:hover .garden-icon,.garden-social:focus-visible .garden-icon{transform:translateY(-3px);background:#51425e}
+.garden-social:hover .garden-icon,.garden-social:focus-visible .garden-icon{background:#51425e}
 .garden-social:focus-visible{outline:2px dashed #ffe2a5;outline-offset:4px}
 .garden-social[aria-disabled="true"]{cursor:default}
 .garden-soon{position:absolute;top:24px;right:-3px;background:#efcbd8;color:#403346;font-size:12px;padding:1px 3px;border:1px solid #403346}
@@ -205,7 +202,7 @@ html:has(.sky-walkway){scroll-padding-bottom:calc(146px + env(safe-area-inset-bo
 .ach-grid .ach .unlocked{top:20px;right:20px;color:var(--achievement-color);border-color:color-mix(in srgb,var(--achievement-color) 45%,transparent);background:color-mix(in srgb,var(--achievement-color) 9%,var(--panel));padding:4px 8px}
 .ach-grid .ach .foot{padding-top:16px;border-top:1px solid color-mix(in srgb,var(--achievement-color) 20%,var(--line));font-size:13px}
 .ach-grid .ach .foot .yr{color:var(--fg-dim)}
-.ach-grid .ach:hover{border-color:var(--achievement-color);box-shadow:0 7px 16px -8px rgba(12,15,26,.35)}
+.ach-grid .ach:hover{border-color:var(--achievement-color)}
 @media(max-width:639px){.ach-grid .ach{padding:20px}.ach-grid .ach h3{font-size:19px}}
 
 /* Contact: the village post office. */
@@ -232,7 +229,7 @@ html:has(.sky-walkway){scroll-padding-bottom:calc(146px + env(safe-area-inset-bo
 .pixel-post .field input:focus,.pixel-post .field textarea:focus{outline:2px solid var(--accent);outline-offset:3px;border-color:var(--accent-dim)}
 .pixel-post .field textarea{min-height:130px}
 .pixel-post .btn{background:var(--post-pink);border:2px solid #b17f9d;color:#30283e;font-weight:700;min-height:46px;box-shadow:2px 2px 0 #765d83}
-.pixel-post .btn:hover{background:#f6ccdf;box-shadow:2px 2px 0 #765d83;transform:translateY(-1px)}
+.pixel-post .btn:hover{background:#f6ccdf}
 .pixel-post .form-note{color:var(--fg-dim);line-height:1.7;font-size:13px}
 .post-menu-title{font:13px var(--label-font);letter-spacing:.12em;color:var(--fg-dim);margin:0 0 4px}
 .pixel-post .channels{gap:12px}
@@ -243,8 +240,7 @@ html:has(.sky-walkway){scroll-padding-bottom:calc(146px + env(safe-area-inset-bo
 .pixel-post .chan .k{color:var(--fg-dim);font-size:13px}.pixel-post .chan .v{font-size:14px;overflow-wrap:anywhere;word-break:normal}
 .pixel-post .chan>span:nth-child(2){min-width:0}
 .pixel-post .chan .arrow{color:var(--channel);opacity:1}
-.pixel-post a.chan:hover{transform:translateX(3px);background:color-mix(in srgb,var(--channel) 14%,var(--panel-2));box-shadow:none}
-.pixel-post div.chan:hover{transform:none;box-shadow:none}
+.pixel-post a.chan:hover{background:color-mix(in srgb,var(--channel) 14%,var(--panel-2))}
 .pixel-post a.chan:focus-visible{outline:2px dashed var(--accent);outline-offset:4px}
 @media(max-width:480px){.pixel-post .term-body{padding:18px}.pixel-post .post-status{flex-wrap:wrap;gap:10px}.pixel-post .post-status .out{margin-left:0;width:100%}.pixel-post .chan{padding:13px}.post-stamp{width:48px;height:54px}.post-letter-head h2{font-size:18px}}
 /* footer door to the secret world, shown only after it has been found */

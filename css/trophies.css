@@ -12,10 +12,9 @@
 .trophy-plaque strong{font:600 15px/1.3 "IBM Plex Sans",sans-serif}.trophy-plaque>span{font:13px/1.5 var(--label-font);color:var(--fg-dim)}
 .trophy-slot:is(:hover,:focus-visible){background:linear-gradient(180deg,color-mix(in srgb,var(--amber) 12%,transparent),transparent);border-top-color:var(--amber)}
 .trophy-slot:is(:hover,:focus-visible) .trophy-plaque strong{color:var(--amber)}
-.trophy-slot:hover .trophy-object,.trophy-slot:focus-visible .trophy-object{transform:translateY(-5px)}
 .trophy-slot:focus-visible{outline:3px solid var(--accent);outline-offset:-5px;z-index:2}
 @media(max-width:700px){.trophy-gallery{grid-template-columns:repeat(6,minmax(0,1fr));padding:14px 6px 0}.trophy-slot:nth-last-child(-n+2){grid-column:span 3}.trophy-slot{min-height:190px;padding:12px 5px 10px}.trophy-object{height:95px}.trophy-object svg{width:80px;height:84px}.trophy-plaque strong{font-size:14px}.trophy-plaque>span{font-size:13px}.trophy-case-top{flex-wrap:wrap;padding:12px;font-size:17px}.trophy-case-count{font-size:13px}}
-@media(prefers-reduced-motion:reduce){.trophy-object{transition:none}.trophy-slot:hover .trophy-object,.trophy-slot:focus-visible .trophy-object{transform:none}}
+@media(prefers-reduced-motion:reduce){.trophy-object{transition:none}}
 
 /* ---------- one picture format: the whole certificate on an even mat ---------- */
 .rpg-site .cert{padding:0;gap:0;overflow:hidden;box-shadow:none}

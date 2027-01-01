@@ -46,7 +46,7 @@
   function fromHash(){const i=pages.findIndex(p=>p.id===location.hash.slice(1));show(i<0?0:i);if(i>=0)requestAnimationFrame(()=>book.scrollIntoView({block:'start'}));}
   window.addEventListener('hashchange',fromHash);
   /* logo filter: one button per group named in the chapter's data-org attributes */
-  const GROUPS={iso:'Information Security Organization',lscs:'La Salle Computer Society',csg:'Computer Studies Government',cyberph:'CyberPH',gdfa:'Global Digital Forensics Association',greyhawk:'Greyhawk Manila',fgwb:'For Girls Who Build PH',arcg:'Archers Consulting Group',nexlevr:'NEXLEVR',techbiz:'TechBiz',flyrank:'FlyRank',ahead:'AHEAD','good-trade':'The Good Trade PH',dataannotation:'DataAnnotation',cida:'CIDA','ateneo-de-cebu':'Ateneo de Cebu',interact:'Interact Metro Mandaue',uratex:'Uratex',debate:'Debate',publications:'Publications',community:'Community projects',events:'Events',competitions:'Competitions',awards:'Awards'};
+  const GROUPS={iso:'Information Security Organization',csg:'Computer Studies Government',cyberph:'CyberPH',gdfa:'Global Digital Forensics Association',greyhawk:'Greyhawk Manila',fgwb:'For Girls Who Build PH',arcg:'Archers Consulting Group',nexlevr:'NEXLEVR',techbiz:'TechBiz',flyrank:'FlyRank',ahead:'AHEAD','good-trade':'The Good Trade PH',dataannotation:'DataAnnotation',cida:'CIDA','ateneo-de-cebu':'Ateneo de Cebu',interact:'Interact Metro Mandaue',uratex:'Uratex',debate:'Debate',publications:'Publications',community:'Community projects',events:'Events',competitions:'Competitions',awards:'Awards'};
   pages.forEach(page=>{
     const entries=[...page.querySelectorAll('.experience-entry[data-org]')],groups=e=>e.dataset.org.split(' ');
     if(!entries.length)return;
