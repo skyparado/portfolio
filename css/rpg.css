@@ -27,12 +27,11 @@
 .brand .logo{width:38px;height:38px;background:var(--panel);border:2px solid var(--accent-dim);box-shadow:inset 0 0 0 3px var(--bg-2);color:var(--purple)}
 .brand .logo svg{width:23px;height:23px}.brand .nm{font:600 22px/1 var(--pixel-font);letter-spacing:.02em}
 .brand small{font:13px/1.8 var(--label-font);letter-spacing:.12em;color:var(--fg-dim);margin-top:5px}
-.nav-links{gap:4px;flex-wrap:nowrap}
+.nav-links{gap:0;flex-wrap:nowrap}
 /* same six links in the same places on every page; only the colour and the underline mark where you are */
-.nav-links a{position:relative;min-height:44px;padding:8px 11px;border:0;background:none;font:500 18px/1 var(--pixel-font);color:var(--fg-dim)}
-.nav-links a svg{width:16px;height:16px}
+.nav-links a{position:relative;justify-content:center;width:94px;min-height:44px;padding:0;border:0;background:none;font:600 16px/1 "IBM Plex Sans",sans-serif;color:var(--fg-dim)}
 .nav-links a:hover,.nav-links a.active{background:none;color:var(--accent)}
-.nav-links a::after{content:"";position:absolute;left:11px;right:11px;bottom:4px;height:3px;background:var(--accent);scale:0 1;transition:scale .28s var(--m-ease,ease)}
+.nav-links a::after{content:"";position:absolute;left:12px;right:12px;bottom:4px;height:3px;background:var(--accent);scale:0 1;transition:scale .28s var(--m-ease,ease)}
 .nav-links a.active::after{scale:1}
 .theme-btn{min-width:84px;justify-content:center;min-height:44px;border:2px solid var(--line);background:var(--panel);box-shadow:none;padding:8px;color:var(--fg)}
 /* Chapter title screens. */
@@ -257,9 +256,8 @@
 :root[data-theme="light"] .quest-dialog .quest-progress::-moz-progress-bar{background:repeating-linear-gradient(90deg,#88609e 0 12px,#e0d4e5 12px 15px)}
 
 /* Six destinations keep a comfortable target size on narrow screens. */
-@media(max-width:600px){.rpg-site .nav-links{justify-content:space-between;gap:0}.rpg-site .nav-links a{flex:none;padding:7px 2px;font-size:clamp(13px,3.75vw,17px)}.nav-me{display:none}.rpg-site .nav-links a::after{left:2px;right:2px}}
+@media(max-width:600px){.rpg-site .nav-links{justify-content:space-between}.rpg-site .nav-links a{flex:none;width:auto;padding:0 2px;font-size:clamp(13px,3.9vw,16px)}.rpg-site .nav-links a::after{left:0;right:0}}
 /* Drop the nav icons where the row is too tight to hold them. */
-@media(min-width:601px) and (max-width:860px),(min-width:1051px) and (max-width:1370px){.nav-inner{gap:14px}.nav-links a{padding:8px 7px}.nav-links a::after{left:7px;right:7px}.nav-links a svg{display:none}}
 
 /* ---------- night to dawn: each section is one stretch of sky; its scenery is cut from the next section's colour ---------- */
 *,::before,::after{font-variant-ligatures:none!important} /* the pixel font joins "fi" into something that reads as an A */

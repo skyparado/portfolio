@@ -137,7 +137,6 @@ img{max-width:100%}
   color:var(--fg-dim);padding:7px 12px;border-radius:7px;border:1px solid transparent;
   display:flex;align-items:center;gap:7px;transition:.16s;
 }
-.nav-links a svg{width:13px;height:13px}
 .nav-links a:hover{color:var(--fg);border-color:var(--line-2);background:var(--panel-2)}
 .nav-links a.active{color:var(--accent);border-color:var(--accent-dim);background:color-mix(in srgb,var(--accent) 9%,transparent)}
 .nav-links a .key{font-size:13px;color:var(--comment);border:1px solid var(--line);border-radius:3px;padding:0 4px;margin-left:2px}
