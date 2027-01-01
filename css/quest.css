@@ -169,6 +169,8 @@ html:has(.sky-walkway){scroll-padding-bottom:calc(146px + env(safe-area-inset-bo
 .garden-soon{position:absolute;top:24px;right:-3px;background:#efcbd8;color:#403346;font-size:12px;padding:1px 3px;border:1px solid #403346}
 [data-theme="light"] .sky-walkway{background:linear-gradient(180deg,#faf4fa,#f0e6f4 76%,#c3dfba 76%,#c3dfba 88%,#a3c7a8 88%)}
 [data-theme="light"] .garden-caption,[data-theme="light"] .garden-social{color:#50405e}
+[data-theme="light"] .garden-icon{background:color-mix(in srgb,var(--social-color) 45%,#fff);border-color:color-mix(in srgb,var(--social-color) 65%,#775091);color:#5b3f72}
+[data-theme="light"] .garden-social:is(:hover,:focus-visible) .garden-icon{background:var(--social-color)}
 @media(min-width:1400px){.garden-trees-left{left:14%}.garden-trees-right{right:14%}}
 @media(max-width:700px){.garden-trees-left{left:-90px}.garden-trees-right{right:-100px}.garden-trees{opacity:.6}.garden-social-links{gap:9px}.garden-sparkle.one{left:6%}.garden-sparkle.two{right:6%}.garden-mushroom{left:8%}.garden-mushroom.second{right:8%}}
 @media(max-width:360px){.garden-social-links{gap:4px}.garden-caption{font-size:13px}.garden-trees{opacity:.35}}

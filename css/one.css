@@ -172,9 +172,11 @@ html{scroll-padding-top:104px}
 .tree-bar{margin:14px 14px 10px;padding:9px 12px;background:var(--panel);border:2px solid var(--line-2);font:700 14px/1.4 var(--label-font);color:var(--fg-dim);text-align:center}
 /* the open branch lifts and wires down to the skill panel */
 .tree-root{cursor:pointer;transition:translate .2s var(--m-ease,ease),box-shadow .2s}
-[data-theme="light"] .tree-root{background:color-mix(in srgb,var(--k) 32%,#fff);color:var(--fg)}
+[data-theme="light"] .tree-root{background:color-mix(in srgb,var(--k) 20%,#fff);color:var(--fg);border-color:color-mix(in srgb,var(--k) 55%,#fff);box-shadow:0 4px 0 color-mix(in srgb,var(--k) 38%,#fff)}
+[data-theme="light"] .tree-core{background:color-mix(in srgb,#775091 20%,#fff);color:var(--fg);border-color:color-mix(in srgb,#775091 55%,#fff)}
 .tree-root:focus-visible{outline:3px solid var(--fg);outline-offset:3px}
 .tree-br.is-open .tree-root{translate:0 -4px;box-shadow:0 8px 0 color-mix(in srgb,var(--k) 55%,#000)}
+[data-theme="light"] .tree-br.is-open .tree-root{border-color:var(--k);box-shadow:0 8px 0 color-mix(in srgb,var(--k) 45%,#fff)}
 .tree-br.is-open::before{background:var(--k)}
 .tree-br::after{content:"\25BE  " attr(data-hint);display:block;margin-top:10px;font:700 13px/1.4 var(--label-font);letter-spacing:.08em;color:var(--fg-dim)}
 .tree-br.is-open::after{content:"\25B4  OPEN";color:var(--k)}
