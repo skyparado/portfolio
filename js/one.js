@@ -32,19 +32,6 @@
     });
   });
 
-  /* ---------- character card: labels show in the dialog box ---------- */
-  var card = $('.cc'), say = $('#ccSay');
-  if (card && say) {
-    var idle = say.textContent;
-    var tell = function (e) {
-      var el = e.target.closest('[aria-label]');
-      say.textContent = el && card.contains(el) ? el.getAttribute('aria-label') : idle;
-    };
-    card.addEventListener('mouseover', tell);
-    card.addEventListener('focusin', tell);
-    card.addEventListener('mouseleave', function () { say.textContent = idle; });
-  }
-
   /* ---------- skill tree: hover names the path, click marks a node learned ---------- */
   var treeBar = $('#treeBar'), nodes = $$('.tree-node');
   function trace(n, verb) {

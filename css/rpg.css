@@ -257,7 +257,7 @@
 :root[data-theme="light"] .quest-dialog .quest-progress::-moz-progress-bar{background:repeating-linear-gradient(90deg,#88609e 0 12px,#e0d4e5 12px 15px)}
 
 /* Six destinations keep a comfortable target size on narrow screens. */
-@media(max-width:600px){.rpg-site .nav-links{justify-content:space-between;gap:0}.rpg-site .nav-links a{flex:none;padding:7px 2px;font-size:clamp(13px,4.1vw,17px)}.rpg-site .nav-links a::after{left:2px;right:2px}}
+@media(max-width:600px){.rpg-site .nav-links{justify-content:space-between;gap:0}.rpg-site .nav-links a{flex:none;padding:7px 2px;font-size:clamp(13px,3.75vw,17px)}.nav-me{display:none}.rpg-site .nav-links a::after{left:2px;right:2px}}
 /* Drop the nav icons where the row is too tight to hold them. */
 @media(min-width:601px) and (max-width:860px),(min-width:1051px) and (max-width:1370px){.nav-inner{gap:14px}.nav-links a{padding:8px 7px}.nav-links a::after{left:7px;right:7px}.nav-links a svg{display:none}}
 
@@ -301,5 +301,5 @@ html{overflow-x:clip}
 .rpg-site .page-banner-copy>p{font-size:18px;line-height:1.65;color:var(--fg);max-width:52ch}
 @media(max-width:600px){:root{--strip:120px;--px:2}.rpg-site main>:is(.sec,.one-sec),.project-workshop>.sec>:is(.project-group,.networking){padding-top:36px}.rpg-site .section-title h2{font-size:24px}}
 /* pixel letters stay on big headings; names and numbers people need to read are plain (the pixel 5 and 2 look like S and 8) */
-.cc-stats dd,.inv a>b{font-family:"IBM Plex Sans",sans-serif!important;font-weight:600!important}
+.cc-stats dd{font-family:"IBM Plex Sans",sans-serif!important;font-weight:600!important}
 .section-title a{color:var(--fg)}

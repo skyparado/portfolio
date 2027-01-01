@@ -7,7 +7,7 @@
 @media not (scripting:none){
   .scrap :is(.work-description,.work-highlight,.work-tags,.work-details,.work-card-top,.work-card-footer,.one-proj-top,.one-desc,.one-link,.one-when),
   .scrap>:not(.is-open) :is(.entry-period,.entry-tags,.entry-context),
-  .scrap .cert .meta :is(.sub,.yr),.scrap.one-timeline ul,.one-school>div>p,.cls-sheet-copy>p,.cls-tag{display:none}
+  .scrap .cert .meta :is(.sub,.yr),.cls-sheet-copy>p,.cls-tag{display:none}
 }
 .scrap .zoom-hint,.scrap .cert .thumb::after,.scrap .work-banner::after,.scrap .one-pic::before,.scrap h4::after{display:none!important}
 .rpg-site .page-banner{grid-template-columns:minmax(0,1fr) 130px;margin-bottom:22px}
@@ -16,11 +16,11 @@
 .rpg-site .page-vignette{width:120px;height:84px}
 @media(max-width:560px){.rpg-site .page-banner{grid-template-columns:minmax(0,1fr) 84px}.rpg-site .page-banner-copy{padding:12px 16px}.rpg-site .page-vignette{width:76px;height:60px}}
 
-/* section names on a strip of torn washi tape */
-.rpg-site .section-title{width:max-content;max-width:100%;gap:24px;padding:11px 46px 11px 30px;border:0;rotate:-.7deg;color:#393448;background:repeating-linear-gradient(90deg,#fbdce6 0 12px,#fde9ef 12px 24px);
+/* section names on a strip of torn washi tape (the home page keeps its plain boxes) */
+.rpg-site .section-title:not(.one-sec *){width:max-content;max-width:100%;gap:24px;padding:11px 46px 11px 30px;border:0;rotate:-.7deg;color:#393448;background:repeating-linear-gradient(90deg,#fbdce6 0 12px,#fde9ef 12px 24px);
   clip-path:polygon(0 0,100% 0,calc(100% - 9px) 12.5%,100% 25%,calc(100% - 9px) 37.5%,100% 50%,calc(100% - 9px) 62.5%,100% 75%,calc(100% - 9px) 87.5%,100% 100%,0 100%,9px 87.5%,0 75%,9px 62.5%,0 50%,9px 37.5%,0 25%,9px 12.5%)}
-.rpg-site .section-title:is(:nth-of-type(even),section:nth-of-type(even) *){rotate:.6deg}
-.rpg-site .section-title :is(h2,a){color:#393448}
+.rpg-site .section-title:not(.one-sec *):is(:nth-of-type(even),section:nth-of-type(even) *){rotate:.6deg}
+.rpg-site .section-title:not(.one-sec *) :is(h2,a){color:#393448}
 
 /* ---------- the sheet and its cards; paper is always light, so it brings its own light colours ---------- */
 .rpg-site .scrap{--c:var(--n,4);--gap:24px;--w:calc((100% - (var(--c) - 1)*var(--gap))/var(--c));
@@ -37,8 +37,8 @@
 .rpg-site .scrap>:hover,.rpg-site .scrap>:focus-within,.rpg-site .scrap>:focus-visible{z-index:5}
 .rpg-site .scrap>:focus-visible,.rpg-site .scrap>:has(.entry-peek:focus-visible){outline:3px solid #775091;outline-offset:5px}
 .rpg-site .scrap>*::before,.rpg-site .scrap>*::after{display:none;position:absolute;inset:auto;width:auto;height:auto;margin:0;border-radius:0;opacity:1;transform:none;box-shadow:none;animation:none}
-.rpg-site .scrap :is(.work-card h3,.one-proj h3,.meta h4,.entry-heading h4),.rpg-site .scrap.one-timeline h4,.rpg-site .scrap.quest-events h3{display:block;max-width:100%;margin:0;padding:0;font:600 16px/1.3 "IBM Plex Sans",sans-serif;color:#393448;text-align:center;overflow-wrap:break-word}
-.rpg-site .scrap :is(.entry-role,.quest-date),.rpg-site .scrap.one-timeline h4 span{display:block;margin:3px 0 0;padding:0;border:0;background:none;font:500 14px/1.35 "IBM Plex Sans",sans-serif;color:#2f6664}
+.rpg-site .scrap :is(.work-card h3,.one-proj h3,.meta h4,.entry-heading h4),.rpg-site .scrap.quest-events h3{display:block;max-width:100%;margin:0;padding:0;font:600 16px/1.3 "IBM Plex Sans",sans-serif;color:#393448;text-align:center;overflow-wrap:break-word}
+.rpg-site .scrap :is(.entry-role,.quest-date){display:block;margin:3px 0 0;padding:0;border:0;background:none;font:500 14px/1.35 "IBM Plex Sans",sans-serif;color:#2f6664}
 .rpg-site .scrap .entry-result{display:block;color:#7d5526;font-size:14px}
 .rpg-site .scrap .entry-tags{justify-content:center}
 .rpg-site .scrap .meta{display:block;padding:0}
@@ -54,7 +54,7 @@
 .rpg-site .scrap .is-open .entry-work>div{padding:0 8px 6px}
 .rpg-site .scrap>.is-open{width:min(100%,calc(var(--w)*2 + var(--gap)))}
 /* small everywhere: only ticket stubs and an opened Journal entry are wider */
-.rpg-site .scrap:not(.scrap-stamp:is(.org-grid,.one-timeline))>:not(.is-open){max-width:200px}
+.rpg-site .scrap:not(.scrap-stamp.org-grid)>:not(.is-open){max-width:200px}
 .cls-quests{grid-template-columns:repeat(auto-fit,minmax(130px,1fr));max-width:636px}
 /* pictures fill a square; certificates and icons stay whole */
 .rpg-site .scrap:not(.scrap-stick) :is(.work-shot,.one-pic,.thumb){position:relative;display:block;width:100%;max-width:none;height:auto;aspect-ratio:1;margin:0 0 10px;border:0;object-fit:cover;object-position:left top;background:#fff}
@@ -92,19 +92,17 @@
 .rpg-site .scrap-stamp>*::before{content:"";display:block;z-index:-1;inset:0;background:#fff;--m:linear-gradient(#000 0 0) 50%/calc(100% - 11px) calc(100% - 11px) no-repeat,radial-gradient(circle,#000 4px,#0000 4.6px) 0 0/11px 11px round;-webkit-mask:var(--m);mask:var(--m)}
 .rpg-site .scrap-stamp>:nth-child(3n+1)::after{content:"";display:block;z-index:3;right:-14px;top:-12px;width:96px;height:54px;rotate:10deg;opacity:.55;pointer-events:none;background:url('data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 90 50%27%3E%3Cg fill=%27none%27 stroke=%27%238a6aa8%27 stroke-width=%272%27%3E%3Ccircle cx=%2725%27 cy=%2725%27 r=%2721%27/%3E%3Ccircle cx=%2725%27 cy=%2725%27 r=%2715%27/%3E%3Cpath d=%27M48 12q7-6 14 0t14 0t14 0M48 21q7-6 14 0t14 0t14 0M48 30q7-6 14 0t14 0t14 0M48 39q7-6 14 0t14 0t14 0%27/%3E%3C/g%3E%3Cpath fill=%27%238a6aa8%27 d=%27M25 31l-6-6 3-4 3 2 3-2 3 4z%27/%3E%3C/svg%3E') 0 0/100% 100% no-repeat}
 .rpg-site .scrap-stamp>:hover{rotate:0deg;scale:1.05}
-.rpg-site .scrap-stamp:is(.org-grid,.one-timeline)>*{--gap:20px;padding:0;rotate:none}
-.rpg-site .scrap-stamp:is(.org-grid,.one-timeline)>*::after{display:none}
-.rpg-site .scrap-stamp:is(.org-grid,.one-timeline)>*::before{background:linear-gradient(#0000 50%,#fff 50%) 91px 0/2px 10px repeat-y,linear-gradient(90deg,var(--t) 92px,#fff 0);
+.rpg-site .scrap-stamp.org-grid>*{--gap:20px;padding:0;rotate:none}
+.rpg-site .scrap-stamp.org-grid>*::after{display:none}
+.rpg-site .scrap-stamp.org-grid>*::before{background:linear-gradient(#0000 50%,#fff 50%) 91px 0/2px 10px repeat-y,linear-gradient(90deg,var(--t) 92px,#fff 0);
   --m:radial-gradient(circle 9px at 92px 0,#0000 97%,#000) 0 0/100% 51% no-repeat,radial-gradient(circle 9px at 92px 100%,#0000 97%,#000) 0 100%/100% 51% no-repeat}
-.rpg-site .scrap-stamp.one-timeline>li,.rpg-site .scrap-stamp .entry-heading{display:grid;grid-template-columns:92px minmax(0,1fr);align-items:center;min-height:96px}
+.rpg-site .scrap-stamp .entry-heading{display:grid;grid-template-columns:92px minmax(0,1fr);align-items:center;min-height:96px}
 .rpg-site .scrap-stamp .entry-heading{align-content:center;row-gap:0;padding:8px 12px 8px 0}
 .rpg-site .scrap-stamp .entry-heading>:is(img,i){grid-area:1/1/3/2;height:50px;max-width:70px}
-.rpg-site .scrap-stamp.one-timeline>li>i{height:54px}
-.rpg-site .scrap-stamp.one-timeline>li>div{padding:8px 12px 8px 16px}
 .rpg-site .scrap-stamp .entry-heading>:is(h4,.entry-role){grid-column:2;padding-left:16px}
 .rpg-site .scrap-stamp .entry-heading>:is(.entry-period,.entry-tags){grid-column:2;margin-left:16px;justify-self:start;justify-content:flex-start}
 .rpg-site .scrap-stamp .entry-heading>h4:last-child{grid-row:1/3}
-.rpg-site .scrap-stamp :is(.entry-heading h4,.entry-role),.rpg-site .scrap-stamp.one-timeline h4{text-align:left}
+.rpg-site .scrap-stamp :is(.entry-heading h4,.entry-role){text-align:left}
 .rpg-site .scrap-stamp .is-open .entry-work>div{padding:0 14px 14px 104px}
 
 /* ---------- 4. paper collage ---------- */
@@ -142,7 +140,7 @@
 /* ---------- smaller screens ---------- */
 @media(max-width:1000px){
   .rpg-site .scrap{--c:min(var(--n,4),4)}
-  .rpg-site .scrap-stamp:is(.org-grid,.one-timeline){--c:2}
+  .rpg-site .scrap-stamp.org-grid{--c:2}
 }
 @media(max-width:760px){
   .rpg-site .scrap{--c:min(var(--n,4),3);--gap:18px}
@@ -150,7 +148,7 @@
 }
 @media(max-width:560px){
   .rpg-site .scrap{--c:2;--gap:16px}
-  .rpg-site .scrap-stamp:is(.org-grid,.one-timeline){--c:1}
+  .rpg-site .scrap-stamp.org-grid{--c:1}
   .rpg-site .scrap-stick.project-grid{--c:3;--gap:10px}
   .rpg-site .scrap>*{--rot:0}
   .rpg-site .scrap-string{padding-inline:0}
@@ -158,6 +156,6 @@
   .rpg-site .scrap-stamp{padding-inline:12px}.rpg-site .scrap-stamp>*{padding:12px 12px 14px}
   .rpg-site .scrap-collage>*{padding:14px 10px 12px}
   .rpg-site .scrap>.is-open{width:100%}
-  .rpg-site .scrap :is(.work-card h3,.one-proj h3,.meta h4,.entry-heading h4),.rpg-site .scrap.one-timeline h4,.rpg-site .scrap.quest-events h3{font-size:15px}
+  .rpg-site .scrap :is(.work-card h3,.one-proj h3,.meta h4,.entry-heading h4),.rpg-site .scrap.quest-events h3{font-size:15px}
 }
 @media(prefers-reduced-motion:reduce){.rpg-site .scrap *,.rpg-site .scrap>*{transition:none}}
